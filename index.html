@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto AI Trader · 多策略组合看板</title>
+  <style>
+    :root {
+      --bg-root: #0a0e17;
+      --bg-card: #111827;
+      --bg-card-2: #161f32;
+      --bg-hover: #1c263b;
+      --border: #1f2b42;
+      --border-strong: #2d3e5e;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.15);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167, 139, 250, 0.15);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-root);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .warn { color: var(--amber); }
+    .muted { color: var(--text-muted); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+    .header-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+    .pill.ok { border-color: rgba(34, 197, 94, 0.35); color: #86efac; background: var(--green-dim); }
+    .pill.ok .dot { background: var(--green); }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; background: var(--amber-dim); }
+    .pill.warn .dot { background: var(--amber); }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { background: var(--bg-hover); border-color: var(--accent); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+
+    main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      header, main { padding-left: 14px; padding-right: 14px; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .grid-4 .card, .grid-2 .card { margin-bottom: 0; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .card-sub { font-size: 12px; color: var(--text-muted); }
+
+    .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
+    .kpi-foot { margin-top: 6px; font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .filter-pill.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+    .seg-group {
+      display: inline-flex;
+      background: #0d1320;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+    .seg-btn:hover { background: rgba(28, 38, 59, 0.6); border-color: transparent; }
+    .seg-btn.active { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .legend-pill.off { opacity: 0.42; border-style: dashed; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .chart-box-tall { width: 100%; height: 290px; position: relative; }
+    .chart-box-tall svg { width: 100%; height: 100%; display: block; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(31, 43, 66, 0.55);
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: rgba(28, 38, 59, 0.45); }
+    .empty-row { text-align: center; color: var(--text-muted); padding: 28px 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .b-long { background: var(--green-dim); color: #86efac; }
+    .b-short { background: var(--red-dim); color: #fca5a5; }
+    .b-s4 { background: rgba(167, 139, 250, 0.18); color: #ddd6fe; }
+    .b-c5 { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .b-s6 { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .b-s7 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .b-m4 { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .b-exec { background: var(--green-dim); color: #86efac; }
+    .b-neu { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+
+    .event-list { display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; }
+    .event-row {
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #cbd5e1;
+    }
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+      color: var(--text-muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">CA</div>
+      <div>
+        <h1>Crypto AI Trader · 多策略组合看板</h1>
+        <div class="brand-sub">GitHub Pages 只读静态快照 · 覆盖 S7 / C5 / S6 / S4 / M4</div>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <span id="pill-fresh" class="pill"><span class="dot"></span><span id="fresh-text">加载快照中...</span></span>
+      <span id="pill-engines" class="pill"><span class="dot"></span><span>引擎 --</span></span>
+      <button id="btn-refresh" class="btn-primary" onclick="loadSnapshot(true)">刷新快照</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div>
+        <div style="font-size:15px; font-weight:700;">策略仓位与资金曲线总览</div>
+        <div class="card-sub">服务器每 10 分钟自动校验并在有变化时推送脱敏后的模拟盘快照</div>
+      </div>
+      <div class="seg-group" id="port-total-mode">
+        <button class="seg-btn active" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (50/25/15/10)</button>
+        <button class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">模拟账户合计</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="kpi-label" id="kpi-eq-label">组合净值 (按推荐配比归一化)</div>
+        <div id="kpi-equity" class="kpi-val mono">--</div>
+        <div class="kpi-foot">
+          <span>基准/本金: <span id="kpi-init" class="mono">--</span></span>
+          <span id="kpi-ret" class="mono">--</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">总持仓 &amp; 净敞口</div>
+        <div id="kpi-open" class="kpi-val mono">--</div>
+        <div class="kpi-foot">
+          <span>多/空: <span id="kpi-ls" class="mono">--</span></span>
+          <span>净: <span id="kpi-net" class="mono">--</span></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">浮动盈亏 &amp; 策略更新</div>
+        <div id="kpi-upnl" class="kpi-val mono">--</div>
+        <div class="kpi-foot">
+          <span>最新策略同步: <span id="kpi-strat-ts" class="mono">--</span></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">组合最大回撤 &amp; 已平仓</div>
+        <div id="kpi-dd" class="kpi-val mono">--</div>
+        <div class="kpi-foot">
+          <span>累计平仓: <span id="kpi-closed" class="mono">0</span> 笔</span>
+          <span id="kpi-gross" class="mono">总敞口 --</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">多策略资金曲线对比</div>
+          <div class="card-sub">时间轴对齐各策略已实现净值与服务器 MTM 快照 · 点击图例可单独显隐曲线</div>
+        </div>
+        <div class="seg-group" id="port-chart-mode">
+          <button class="seg-btn active" data-mode="pct" onclick="setChartMode('pct')">收益率对比 (%)</button>
+          <button class="seg-btn" data-mode="usd" onclick="setChartMode('usd')">组合净值 (USDT)</button>
+        </div>
+      </div>
+      <div id="chart-legend" class="legend-bar"></div>
+      <div id="equity-chart" class="chart-box-tall"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">分策略账户与运行状态</div>
+          <div class="card-sub">S7 账本 equity 已含浮盈；C5 / S6 / M4 展示已实现+实时浮动 MTM 净值</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>策略 / 定位</th>
+              <th>状态 &amp; 更新时间</th>
+              <th>初始本金</th>
+              <th>当前 MTM 净值</th>
+              <th>累计收益</th>
+              <th>浮动盈亏</th>
+              <th>最大回撤</th>
+              <th>持仓 / 平仓</th>
+              <th>最近动态</th>
+            </tr>
+          </thead>
+          <tbody id="strategies-body">
+            <tr><td colspan="9" class="empty-row">正在加载...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">全策略当前持仓明细</div>
+          <div class="card-sub">展示当前开立的多空仓位、名义价值、标记现价、未实现盈亏与止损触发价</div>
+        </div>
+        <div class="filter-group" id="pos-filters">
+          <button class="filter-pill active" data-strategy="" onclick="setPosFilter('')">全部</button>
+          <button class="filter-pill" data-strategy="S7" onclick="setPosFilter('S7')">S7</button>
+          <button class="filter-pill" data-strategy="C5" onclick="setPosFilter('C5')">C5</button>
+          <button class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
+          <button class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
+          <button class="filter-pill" data-strategy="M4" onclick="setPosFilter('M4')">M4</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>策略</th>
+              <th>标的</th>
+              <th>方向</th>
+              <th>数量 / 名义价值</th>
+              <th>开仓均价</th>
+              <th>当前标记价</th>
+              <th>未实现盈亏</th>
+              <th>止损 / 保护模式</th>
+              <th>开仓/调仓时间</th>
+            </tr>
+          </thead>
+          <tbody id="open-positions-body">
+            <tr><td colspan="9" class="empty-row">当前所有策略均空仓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">单币跨策略净敞口汇总</div>
+            <div class="card-sub">汇总同币种多空叠加或对冲抵消情况</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>标的</th>
+                <th>多头名义</th>
+                <th>空头名义</th>
+                <th>净敞口</th>
+                <th>总敞口</th>
+                <th>来源策略明细</th>
+              </tr>
+            </thead>
+            <tbody id="net-exposure-body">
+              <tr><td colspan="6" class="empty-row">当前无持仓敞口</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">最近已平仓成交 &amp; 云端日志</div>
+            <div class="card-sub">按平仓时间倒序 · 下方为最近云端策略事件</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>平仓时间</th>
+                <th>策略 / 标的</th>
+                <th>方向</th>
+                <th>入场 → 离场</th>
+                <th>净盈亏</th>
+                <th>离场原因</th>
+              </tr>
+            </thead>
+            <tbody id="closed-trades-body">
+              <tr><td colspan="6" class="empty-row">暂无历史平仓成交</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:12px;">
+          <div class="card-title" style="font-size:13px; margin-bottom:8px;">云端最近事件流</div>
+          <div id="events-list" class="event-list">
+            <div class="muted" style="font-size:12px;">暂无云端事件</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>只读静态展示页 · 不含任何 API 密钥或控制接口</span>
+    <span class="mono" id="footer-ts">快照生成时间: --</span>
+  </footer>
+
+  <script>
+    const state = {
+      data: null,
+      totalMode: 'recommended',
+      chartMode: 'pct',
+      posFilter: '',
+      visibleSeries: {
+        combined_recommended: true,
+        combined_equal: false,
+        S7: true,
+        C5: true,
+        S6: true,
+        S4: true,
+        M4: false,
+      },
+    };
+
+    const SERIES_META = [
+      { key: 'combined_recommended', label: '推荐组合 (50/25/15/10)', color: '#f8fafc', width: 2.8, dash: '' },
+      { key: 'combined_equal', label: '账户合计', color: '#94a3b8', width: 2.2, dash: '5,4' },
+      { key: 'S7', label: 'S7 中性', color: '#38bdf8', width: 2.0, dash: '' },
+      { key: 'C5', label: 'C5 点火', color: '#10b981', width: 2.0, dash: '' },
+      { key: 'S6', label: 'S6 趋势', color: '#f59e0b', width: 2.0, dash: '' },
+      { key: 'S4', label: 'S4 R2-nPOC', color: '#a78bfa', width: 2.0, dash: '' },
+      { key: 'M4', label: 'M4 (拟停)', color: '#64748b', width: 1.6, dash: '3,3' },
+    ];
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function fmtNum(n, digits = 2) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return '--';
+      return Number(n).toLocaleString('en-US', {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+    }
+
+    function fmtPrice(n) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return '--';
+      const v = Number(n);
+      if (Math.abs(v) >= 1000) return fmtNum(v, 2);
+      if (Math.abs(v) >= 1) return fmtNum(v, 3);
+      return fmtNum(v, 5);
+    }
+
+    function fmtSigned(n, suffix = '', digits = 2) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return '--';
+      const v = Number(n);
+      const sign = v > 0 ? '+' : '';
+      return `${sign}${fmtNum(v, digits)}${suffix}`;
+    }
+
+    function fmtVol(v) {
+      const n = Number(v || 0);
+      if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
+      if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
+      if (n >= 1e3) return `$${(n / 1e3).toFixed(1)}K`;
+      return `$${n.toFixed(0)}`;
+    }
+
+    function fmtBjt(iso) {
+      if (!iso) return '--';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('zh-CN', {
+        timeZone: 'Asia/Shanghai',
+        month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+      });
+    }
+
+    function fmtRelAge(iso) {
+      if (!iso) return '';
+      const ms = Date.now() - new Date(iso).getTime();
+      if (Number.isNaN(ms) || ms < 0) return '刚刚';
+      const mins = Math.floor(ms / 60000);
+      if (mins < 1) return '刚刚';
+      if (mins < 60) return `${mins} 分钟前`;
+      const hrs = Math.floor(mins / 60);
+      return `${hrs} 小时 ${mins % 60} 分钟前`;
+    }
+
+    function stratBadge(s) {
+      if (s === 'S4' || s === 'S4_R2_NPOC') return '<span class="badge b-s4">S4 R2-nPOC</span>';
+      if (s === 'C5') return '<span class="badge b-c5">C5 点火</span>';
+      if (s === 'S6') return '<span class="badge b-s6">S6 趋势</span>';
+      if (s === 'S7') return '<span class="badge b-s7">S7 中性</span>';
+      if (s === 'M4') return '<span class="badge b-m4">M4 突破</span>';
+      return `<span class="badge b-neu">${esc(s)}</span>`;
+    }
+
+    function dirBadge(d) {
+      return d === 'LONG'
+        ? '<span class="badge b-long">做多 LONG</span>'
+        : '<span class="badge b-short">做空 SHORT</span>';
+    }
+
+    function setTotalMode(mode) {
+      state.totalMode = mode;
+      document.querySelectorAll('#port-total-mode .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      renderAll();
+    }
+
+    function setChartMode(mode) {
+      state.chartMode = mode;
+      document.querySelectorAll('#port-chart-mode .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      renderChart();
+    }
+
+    function setPosFilter(strategy) {
+      state.posFilter = strategy;
+      document.querySelectorAll('#pos-filters .filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.strategy === strategy);
+      });
+      renderPositions();
+    }
+
+    function toggleSeries(key) {
+      state.visibleSeries[key] = !state.visibleSeries[key];
+      renderChart();
+    }
+
+    function renderAll() {
+      const p = state.data;
+      if (!p) return;
+
+      const genAt = p.generated_at;
+      const ageMs = genAt ? (Date.now() - new Date(genAt).getTime()) : 0;
+      const isFresh = ageMs <= 25 * 60 * 1000;
+      const pillFresh = document.getElementById('pill-fresh');
+      pillFresh.className = `pill ${isFresh ? 'ok' : 'warn'}`;
+      document.getElementById('fresh-text').textContent = `快照 ${fmtBjt(genAt)} (BJT · ${fmtRelAge(genAt)})`;
+      document.getElementById('footer-ts').textContent = `快照生成时间: ${fmtBjt(genAt)} (Asia/Shanghai)`;
+
+      const totals = p.totals || {};
+      const activeCnt = totals.active_strategies_count ?? (p.strategies || []).filter(s => s.present).length;
+      const totalCnt = totals.total_strategies_count ?? (p.strategies || []).length;
+      const pillEng = document.getElementById('pill-engines');
+      pillEng.className = `pill ${activeCnt > 0 ? 'ok' : 'warn'}`;
+      pillEng.innerHTML = `<span class="dot"></span><span>在线引擎 ${activeCnt} / ${totalCnt}</span>`;
+
+      const isRec = state.totalMode === 'recommended';
+      const activeTotal = (isRec ? totals.recommended : totals.equal) || {};
+
+      document.getElementById('kpi-eq-label').textContent = isRec
+        ? '组合净值 (按推荐配比归一化)'
+        : '模拟账户合计净值 (USDT)';
+      document.getElementById('kpi-equity').textContent = fmtNum(activeTotal.equity_usdt, 2);
+      document.getElementById('kpi-init').textContent = fmtNum(activeTotal.initial_equity, 0);
+      const retPct = Number(activeTotal.return_pct || 0);
+      const retEl = document.getElementById('kpi-ret');
+      retEl.textContent = fmtSigned(retPct, '%', 2);
+      retEl.className = `mono ${retPct >= 0 ? 'pos' : 'neg'}`;
+
+      document.getElementById('kpi-open').textContent = `${activeTotal.open_positions_count ?? (p.open_positions || []).length} 笔`;
+      document.getElementById('kpi-ls').textContent = `${fmtVol(activeTotal.long_notional_usdt)} / ${fmtVol(activeTotal.short_notional_usdt)}`;
+      const netVal = Number(activeTotal.net_notional_usdt || 0);
+      const netEl = document.getElementById('kpi-net');
+      netEl.textContent = `${netVal >= 0 ? '+' : '-'}${fmtVol(Math.abs(netVal))}`;
+      netEl.className = `mono ${netVal >= 0 ? 'pos' : 'neg'}`;
+
+      const upnl = Number(activeTotal.unrealized_pnl_usdt || 0);
+      const upnlEl = document.getElementById('kpi-upnl');
+      upnlEl.textContent = fmtSigned(upnl, ' USDT', 2);
+      upnlEl.className = `kpi-val mono ${upnl >= 0 ? 'pos' : 'neg'}`;
+      const latestUpdates = (p.strategies || []).map(s => s.updated_at).filter(Boolean).sort();
+      document.getElementById('kpi-strat-ts').textContent = latestUpdates.length
+        ? fmtBjt(latestUpdates[latestUpdates.length - 1])
+        : '--';
+
+      document.getElementById('kpi-dd').textContent = `${fmtNum(activeTotal.max_drawdown_pct, 2)}%`;
+      document.getElementById('kpi-closed').textContent = activeTotal.closed_trades_count ?? 0;
+      document.getElementById('kpi-gross').textContent = `总敞口 ${fmtVol(activeTotal.gross_notional_usdt)}`;
+
+      renderStrategies();
+      renderChart();
+      renderPositions();
+      renderNetExposure();
+      renderClosedAndEvents();
+    }
+
+    function renderStrategies() {
+      const p = state.data;
+      const tbody = document.getElementById('strategies-body');
+      const list = p.strategies || [];
+      tbody.innerHTML = list.map(s => {
+        const pill = s.present ? '<span class="badge b-exec">在线</span>' : '<span class="badge b-neu">未部署</span>';
+        const ret = Number(s.return_pct || 0);
+        const upnl = Number(s.unrealized_pnl_usdt || 0);
+        const recPct = Math.round(Number(s.recommended_weight || 0) * 100);
+        const extraNote = s.strategy === 'S7' && s.extra && s.extra.rebalance_count !== undefined
+          ? `调仓 ${s.extra.rebalance_count} 次 · 费 ${fmtSigned(s.extra.fee_pnl, 'U', 1)}`
+          : (s.latest_event || '--');
+        return `
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${stratBadge(s.strategy)}
+                <span class="badge b-neu">${esc(s.role)}${recPct > 0 ? ` ${recPct}%` : ''}</span>
+              </div>
+              <div class="card-sub mono" style="margin-top:3px;">${esc(s.timeframe)}</div>
+            </td>
+            <td>
+              <div>${pill}</div>
+              <div class="card-sub mono" style="margin-top:3px;">${esc(fmtBjt(s.updated_at))}</div>
+            </td>
+            <td class="mono">${fmtNum(s.initial_equity, 0)}</td>
+            <td class="mono" style="font-weight:700;">${fmtNum(s.equity_usdt, 2)}</td>
+            <td class="mono ${ret >= 0 ? 'pos' : 'neg'}" style="font-weight:600;">${fmtSigned(ret, '%', 2)}</td>
+            <td class="mono ${upnl >= 0 ? 'pos' : 'neg'}">${fmtSigned(upnl, ' U', 2)}</td>
+            <td class="mono neg">${fmtNum(s.max_dd_pct, 2)}%</td>
+            <td class="mono">${s.open_positions_count} 持 / ${s.closed_trades_count} 平</td>
+            <td style="font-size:12px; color:#cbd5e1; max-width:260px;">${esc(extraNote)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderChart() {
+      const p = state.data;
+      const box = document.getElementById('equity-chart');
+      const legend = document.getElementById('chart-legend');
+      if (!p || !p.equity_curves) {
+        box.innerHTML = '<div class="empty-row" style="padding-top:110px;">暂无组合曲线数据</div>';
+        return;
+      }
+
+      const curves = p.equity_curves;
+      const isPct = state.chartMode === 'pct';
+
+      legend.innerHTML = SERIES_META.map(meta => {
+        const pts = curves[meta.key] || [];
+        const lastPt = pts.length ? pts[pts.length - 1] : null;
+        const valText = lastPt
+          ? (isPct ? fmtSigned(lastPt.return_pct, '%', 2) : `$${fmtNum(lastPt.equity_usdt, 0)}`)
+          : '无数据';
+        const isOn = !!state.visibleSeries[meta.key] && pts.length > 0;
+        return `
+          <button type="button" class="legend-pill ${isOn ? '' : 'off'}" onclick="toggleSeries('${esc(meta.key)}')">
+            <span class="legend-dot" style="background:${meta.color};"></span>
+            <span>${esc(meta.label)}</span>
+            <span class="mono" style="color:${lastPt ? (Number(lastPt.return_pct) >= 0 ? '#86efac' : '#fca5a5') : '#64748b'};">${esc(valText)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeSeries = SERIES_META
+        .filter(meta => state.visibleSeries[meta.key] && (curves[meta.key] || []).length > 0)
+        .map(meta => ({
+          ...meta,
+          pts: curves[meta.key].map(pt => ({
+            t: new Date(pt.recorded_at).getTime(),
+            iso: pt.recorded_at,
+            v: isPct ? Number(pt.return_pct) : Number(pt.equity_usdt),
+            eq: Number(pt.equity_usdt),
+            ret: Number(pt.return_pct),
+          })).filter(pt => !Number.isNaN(pt.t)),
+        }))
+        .filter(s => s.pts.length > 0);
+
+      if (!activeSeries.length) {
+        box.innerHTML = '<div class="empty-row" style="padding-top:110px;">请至少勾选一条策略曲线</div>';
+        return;
+      }
+
+      const allTimes = activeSeries.flatMap(s => s.pts.map(pt => pt.t));
+      let minT = Math.min(...allTimes);
+      let maxT = Math.max(...allTimes);
+      if (maxT <= minT) {
+        minT -= 3600 * 1000;
+        maxT += 3600 * 1000;
+      }
+
+      const allVals = activeSeries.flatMap(s => s.pts.map(pt => pt.v));
+      if (isPct) allVals.push(0);
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      if (Math.abs(maxV - minV) < 1e-6) {
+        minV -= isPct ? 1 : 100;
+        maxV += isPct ? 1 : 100;
+      } else {
+        const margin = (maxV - minV) * 0.14;
+        minV -= margin;
+        maxV += margin;
+      }
+
+      const W = 960, H = 280;
+      const padL = 68, padR = 92, padT = 18, padB = 28;
+      const xFor = t => padL + ((t - minT) / (maxT - minT)) * (W - padL - padR);
+      const yFor = v => padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB);
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(frac => {
+        const y = padT + frac * (H - padT - padB);
+        const val = maxV - frac * (maxV - minV);
+        const lbl = isPct ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}%` : fmtNum(val, 0);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e293b" stroke-dasharray="3,4" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">${esc(lbl)}</text>
+        `;
+      }).join('');
+
+      let zeroLine = '';
+      if (isPct && minV <= 0 && maxV >= 0) {
+        const zy = yFor(0);
+        zeroLine = `<line x1="${padL}" y1="${zy.toFixed(1)}" x2="${W - padR}" y2="${zy.toFixed(1)}" stroke="#475569" stroke-width="1.1" stroke-dasharray="5,4" />`;
+      }
+
+      const pathsHtml = activeSeries.map(s => {
+        const pts = s.pts.length === 1 ? [{ ...s.pts[0], t: minT }, s.pts[0]] : s.pts;
+        const coords = pts.map(pt => [xFor(pt.t), yFor(pt.v), pt]);
+        const d = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+        const dashAttr = s.dash ? `stroke-dasharray="${s.dash}"` : '';
+        const last = coords[coords.length - 1];
+        const endLbl = isPct ? `${last[2].ret >= 0 ? '+' : ''}${last[2].ret.toFixed(2)}%` : `$${fmtNum(last[2].eq, 0)}`;
+        const dots = coords.length <= 40
+          ? coords.map(c => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.8" fill="${s.color}" stroke="#0a0e17" stroke-width="1.2"><title>${esc(s.label)} · ${esc(fmtBjt(c[2].iso))}: $${fmtNum(c[2].eq, 2)} (${fmtSigned(c[2].ret, '%', 2)})</title></circle>`).join('')
+          : `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.4" fill="${s.color}"><title>${esc(s.label)}: $${fmtNum(last[2].eq, 2)} (${fmtSigned(last[2].ret, '%', 2)})</title></circle>`;
+        return `
+          <path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${dashAttr} stroke-linejoin="round" stroke-linecap="round" />
+          ${dots}
+          <text x="${(last[0] + 6).toFixed(1)}" y="${(last[1] + 4).toFixed(1)}" fill="${s.color}" font-size="11" font-weight="600" font-family="monospace">${esc(s.key.startsWith('combined') ? endLbl : `${s.key} ${endLbl}`)}</text>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          ${gridLines}
+          ${zeroLine}
+          ${pathsHtml}
+          <text x="${padL}" y="${H - 6}" fill="#64748b" font-size="10.5" font-family="monospace">${esc(fmtBjt(new Date(minT).toISOString()))}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#64748b" font-size="10.5" font-family="monospace">${esc(fmtBjt(new Date(maxT).toISOString()))}</text>
+        </svg>
+      `;
+    }
+
+    function renderPositions() {
+      const p = state.data;
+      const tbody = document.getElementById('open-positions-body');
+      const list = (p.open_positions || []).filter(item =>
+        !state.posFilter || item.strategy === state.posFilter
+      );
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty-row">当前筛选条件下无活跃持仓</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(pos => {
+        const upnl = Number(pos.unrealized_pnl_usdt || 0);
+        const upnlPct = Number(pos.unrealized_pnl_pct || 0);
+        return `
+          <tr>
+            <td>${stratBadge(pos.strategy)}</td>
+            <td class="mono" style="font-weight:700;">${esc(pos.symbol)}</td>
+            <td>${dirBadge(pos.direction)}</td>
+            <td class="mono" style="font-size:12px;">
+              <div>$${fmtNum(pos.notional_usdt, 1)} <span class="muted">(${fmtNum(pos.weight_pct, 1)}%)</span></div>
+              <div class="muted">${fmtNum(pos.qty, 4)} 币${pos.adds > 0 ? ` · +${pos.adds}加仓` : ''}</div>
+            </td>
+            <td class="mono">${fmtPrice(pos.entry_price)}</td>
+            <td class="mono">${fmtPrice(pos.mark_price)}</td>
+            <td class="mono ${upnl >= 0 ? 'pos' : 'neg'}">
+              <div style="font-weight:600;">${fmtSigned(upnl, ' U', 2)}</div>
+              <div style="font-size:11px;">${fmtSigned(upnlPct, '%', 2)}</div>
+            </td>
+            <td class="mono" style="font-size:12px;">
+              <div class="neg">${pos.stop_loss ? `SL ${fmtPrice(pos.stop_loss)}` : '无止损'}</div>
+              <div class="muted">${esc(pos.stop_mode || '--')}</div>
+            </td>
+            <td class="mono muted" style="font-size:12px; white-space:nowrap;">${esc(fmtBjt(pos.opened_at))}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderNetExposure() {
+      const p = state.data;
+      const tbody = document.getElementById('net-exposure-body');
+      const rows = p.net_exposure || [];
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">当前无持仓敞口</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const net = Number(r.net_notional || 0);
+        const contribs = (r.contributors || []).map(c =>
+          `<span class="badge ${c.direction === 'LONG' ? 'b-long' : 'b-short'}" style="margin:1px 2px;">${esc(c.strategy)} ${c.direction === 'LONG' ? '多' : '空'} $${fmtNum(c.notional_usdt, 0)}</span>`
+        ).join('');
+        return `
+          <tr>
+            <td class="mono" style="font-weight:700;">${esc(r.symbol)}</td>
+            <td class="mono pos">${r.long_notional > 0 ? `$${fmtNum(r.long_notional, 0)}` : '--'}</td>
+            <td class="mono neg">${r.short_notional > 0 ? `$${fmtNum(r.short_notional, 0)}` : '--'}</td>
+            <td class="mono ${net >= 0 ? 'pos' : 'neg'}" style="font-weight:600;">${net >= 0 ? '+' : '-'}$${fmtNum(Math.abs(net), 0)}</td>
+            <td class="mono">$${fmtNum(r.gross_notional, 0)}</td>
+            <td>${contribs}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderClosedAndEvents() {
+      const p = state.data;
+      const closedBody = document.getElementById('closed-trades-body');
+      const trades = (p.closed_trades || []).slice(0, 20);
+      if (!trades.length) {
+        closedBody.innerHTML = '<tr><td colspan="6" class="empty-row">暂无历史平仓成交</td></tr>';
+      } else {
+        closedBody.innerHTML = trades.map(tr => {
+          const pnl = Number(tr.pnl_usdt || 0);
+          return `
+            <tr>
+              <td class="mono muted" style="font-size:12px; white-space:nowrap;">${esc(fmtBjt(tr.exit_at))}</td>
+              <td><div>${stratBadge(tr.strategy)}</div><div class="mono" style="font-weight:600; margin-top:2px;">${esc(tr.symbol)}</div></td>
+              <td>${dirBadge(tr.direction)}</td>
+              <td class="mono" style="font-size:12px;">${fmtPrice(tr.entry_price)} → ${fmtPrice(tr.exit_price)}</td>
+              <td class="mono ${pnl >= 0 ? 'pos' : 'neg'}" style="font-weight:600;">${fmtSigned(pnl, ' U', 2)}</td>
+              <td style="font-size:12px; color:#cbd5e1; max-width:200px;">${esc(tr.reason || '--')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const evBox = document.getElementById('events-list');
+      const events = p.recent_events || [];
+      if (!events.length) {
+        evBox.innerHTML = '<div class="muted" style="font-size:12px;">暂无云端事件</div>';
+      } else {
+        evBox.innerHTML = events.map(ev => `
+          <div class="event-row">
+            ${stratBadge(ev.strategy)}
+            <span class="mono" style="word-break:break-all;">${esc(ev.message)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function loadSnapshot(manual = false) {
+      const btn = document.getElementById('btn-refresh');
+      if (manual) {
+        btn.disabled = true;
+        btn.textContent = '刷新中...';
+      }
+      try {
+        const res = await fetch(`./data/portfolio.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.data = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById('pill-fresh').className = 'pill warn';
+        document.getElementById('fresh-text').textContent = `加载失败: ${err.message}`;
+      } finally {
+        if (manual) {
+          btn.disabled = false;
+          btn.textContent = '刷新快照';
+        }
+      }
+    }
+
+    loadSnapshot(false);
+    setInterval(() => loadSnapshot(false), 60000);
+  </script>
+</body>
+</html>
