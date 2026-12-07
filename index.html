@@ -242,6 +242,7 @@
     .b-c5 { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .b-s6 { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
     .b-s7 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .b-mr3 { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
     .b-m4 { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
     .b-exec { background: var(--green-dim); color: #86efac; }
     .b-neu { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
@@ -277,7 +278,7 @@
       <div class="brand-logo">CA</div>
       <div>
         <h1>Crypto AI Trader · 多策略组合看板</h1>
-        <div class="brand-sub">GitHub Pages 只读静态快照 · 覆盖 S7 / C5 / S6 / S4 / M4</div>
+        <div class="brand-sub">GitHub Pages 只读静态快照 · 覆盖 C5 / S4 / MR3 / S6 / S7 / M4</div>
       </div>
     </div>
 
@@ -295,7 +296,7 @@
         <div class="card-sub">服务器每 10 分钟自动校验并在有变化时推送脱敏后的模拟盘快照</div>
       </div>
       <div class="seg-group" id="port-total-mode">
-        <button class="seg-btn active" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (50/25/15/10)</button>
+        <button class="seg-btn active" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (C5/S4/MR3/S6)</button>
         <button class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">模拟账户合计</button>
       </div>
     </div>
@@ -386,10 +387,11 @@
         </div>
         <div class="filter-group" id="pos-filters">
           <button class="filter-pill active" data-strategy="" onclick="setPosFilter('')">全部</button>
-          <button class="filter-pill" data-strategy="S7" onclick="setPosFilter('S7')">S7</button>
           <button class="filter-pill" data-strategy="C5" onclick="setPosFilter('C5')">C5</button>
-          <button class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
           <button class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
+          <button class="filter-pill" data-strategy="MR3" onclick="setPosFilter('MR3')">MR3</button>
+          <button class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
+          <button class="filter-pill" data-strategy="S7" onclick="setPosFilter('S7')">S7</button>
           <button class="filter-pill" data-strategy="M4" onclick="setPosFilter('M4')">M4</button>
         </div>
       </div>
@@ -490,21 +492,23 @@
       visibleSeries: {
         combined_recommended: true,
         combined_equal: false,
-        S7: true,
         C5: true,
-        S6: true,
         S4: true,
+        MR3: true,
+        S6: true,
+        S7: true,
         M4: false,
       },
     };
 
     const SERIES_META = [
-      { key: 'combined_recommended', label: '推荐组合 (50/25/15/10)', color: '#f8fafc', width: 2.8, dash: '' },
+      { key: 'combined_recommended', label: '推荐组合 (C5/S4/MR3/S6)', color: '#f8fafc', width: 2.8, dash: '' },
       { key: 'combined_equal', label: '账户合计', color: '#94a3b8', width: 2.2, dash: '5,4' },
-      { key: 'S7', label: 'S7 中性', color: '#38bdf8', width: 2.0, dash: '' },
       { key: 'C5', label: 'C5 点火', color: '#10b981', width: 2.0, dash: '' },
-      { key: 'S6', label: 'S6 趋势', color: '#f59e0b', width: 2.0, dash: '' },
       { key: 'S4', label: 'S4 R2-nPOC', color: '#a78bfa', width: 2.0, dash: '' },
+      { key: 'MR3', label: 'MR3 震荡', color: '#f472b6', width: 2.0, dash: '' },
+      { key: 'S6', label: 'S6 趋势', color: '#f59e0b', width: 2.0, dash: '' },
+      { key: 'S7', label: 'S7 中性', color: '#38bdf8', width: 2.0, dash: '' },
       { key: 'M4', label: 'M4 (拟停)', color: '#64748b', width: 1.6, dash: '3,3' },
     ];
 
@@ -571,6 +575,7 @@
       if (s === 'C5') return '<span class="badge b-c5">C5 点火</span>';
       if (s === 'S6') return '<span class="badge b-s6">S6 趋势</span>';
       if (s === 'S7') return '<span class="badge b-s7">S7 中性</span>';
+      if (s === 'MR3') return '<span class="badge b-mr3">MR3 震荡</span>';
       if (s === 'M4') return '<span class="badge b-m4">M4 突破</span>';
       return `<span class="badge b-neu">${esc(s)}</span>`;
     }
