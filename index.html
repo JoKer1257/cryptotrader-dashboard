@@ -354,7 +354,7 @@
       <div class="card-header">
         <div>
           <div class="card-title">分策略账户与运行状态</div>
-          <div class="card-sub">S7 账本 equity 已含浮盈；C5 / S6 / M4 展示已实现+实时浮动 MTM 净值</div>
+          <div class="card-sub">C5 / S4 / MR3 / S6 实时模拟运行状态与已实现+浮动 MTM 净值</div>
         </div>
       </div>
       <div class="table-wrap">
@@ -391,8 +391,6 @@
           <button class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
           <button class="filter-pill" data-strategy="MR3" onclick="setPosFilter('MR3')">MR3</button>
           <button class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
-          <button class="filter-pill" data-strategy="S7" onclick="setPosFilter('S7')">S7</button>
-          <button class="filter-pill" data-strategy="M4" onclick="setPosFilter('M4')">M4</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -496,7 +494,7 @@
         S4: true,
         MR3: true,
         S6: true,
-        S7: true,
+        S7: false,
         M4: false,
       },
     };
@@ -628,8 +626,9 @@
       document.getElementById('footer-ts').textContent = `快照生成时间: ${fmtBjt(genAt)} (Asia/Shanghai)`;
 
       const totals = p.totals || {};
-      const activeCnt = totals.active_strategies_count ?? (p.strategies || []).filter(s => s.present).length;
-      const totalCnt = totals.total_strategies_count ?? (p.strategies || []).length;
+      const visibleStrats = (p.strategies || []).filter(s => s.present || Number(s.recommended_weight || 0) > 0);
+      const activeCnt = visibleStrats.filter(s => s.present).length;
+      const totalCnt = visibleStrats.length;
       const pillEng = document.getElementById('pill-engines');
       pillEng.className = `pill ${activeCnt > 0 ? 'ok' : 'warn'}`;
       pillEng.innerHTML = `<span class="dot"></span><span>在线引擎 ${activeCnt} / ${totalCnt}</span>`;
@@ -677,7 +676,7 @@
     function renderStrategies() {
       const p = state.data;
       const tbody = document.getElementById('strategies-body');
-      const list = p.strategies || [];
+      const list = (p.strategies || []).filter(s => s.present || Number(s.recommended_weight || 0) > 0);
       tbody.innerHTML = list.map(s => {
         const pill = s.present ? '<span class="badge b-exec">在线</span>' : '<span class="badge b-neu">未部署</span>';
         const ret = Number(s.return_pct || 0);
@@ -723,21 +722,23 @@
       const curves = p.equity_curves;
       const isPct = state.chartMode === 'pct';
 
-      legend.innerHTML = SERIES_META.map(meta => {
-        const pts = curves[meta.key] || [];
-        const lastPt = pts.length ? pts[pts.length - 1] : null;
-        const valText = lastPt
-          ? (isPct ? fmtSigned(lastPt.return_pct, '%', 2) : `$${fmtNum(lastPt.equity_usdt, 0)}`)
-          : '无数据';
-        const isOn = !!state.visibleSeries[meta.key] && pts.length > 0;
-        return `
-          <button type="button" class="legend-pill ${isOn ? '' : 'off'}" onclick="toggleSeries('${esc(meta.key)}')">
-            <span class="legend-dot" style="background:${meta.color};"></span>
-            <span>${esc(meta.label)}</span>
-            <span class="mono" style="color:${lastPt ? (Number(lastPt.return_pct) >= 0 ? '#86efac' : '#fca5a5') : '#64748b'};">${esc(valText)}</span>
-          </button>
-        `;
-      }).join('');
+      legend.innerHTML = SERIES_META
+        .filter(meta => !((meta.key === 'S7' || meta.key === 'M4') && (curves[meta.key] || []).length === 0))
+        .map(meta => {
+          const pts = curves[meta.key] || [];
+          const lastPt = pts.length ? pts[pts.length - 1] : null;
+          const valText = lastPt
+            ? (isPct ? fmtSigned(lastPt.return_pct, '%', 2) : `$${fmtNum(lastPt.equity_usdt, 0)}`)
+            : '无数据';
+          const isOn = !!state.visibleSeries[meta.key] && pts.length > 0;
+          return `
+            <button type="button" class="legend-pill ${isOn ? '' : 'off'}" onclick="toggleSeries('${esc(meta.key)}')">
+              <span class="legend-dot" style="background:${meta.color};"></span>
+              <span>${esc(meta.label)}</span>
+              <span class="mono" style="color:${lastPt ? (Number(lastPt.return_pct) >= 0 ? '#86efac' : '#fca5a5') : '#64748b'};">${esc(valText)}</span>
+            </button>
+          `;
+        }).join('');
 
       const activeSeries = SERIES_META
         .filter(meta => state.visibleSeries[meta.key] && (curves[meta.key] || []).length > 0)
