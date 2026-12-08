@@ -553,6 +553,19 @@
     .dd-meter-fill.warn { background: var(--warn); }
     .dd-meter-fill.critical { background: var(--down); }
 
+    /* OKX 统一全仓执行网关 */
+    .okx-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--line-hair);
+      gap: 1px;
+      border-bottom: 1px solid var(--line-hair);
+    }
+    @media (max-width: 960px) { .okx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .okx-strip { grid-template-columns: 1fr; } }
+    .okx-cell { background: var(--bg-header); padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .okx-actions { border-top: 1px solid var(--line-hair); max-height: 150px; overflow-y: auto; }
+
     footer {
       max-width: 1440px;
       margin: 0 auto;
@@ -578,6 +591,7 @@
     </div>
     <div class="status-bar">
       <div id="pill-engines" class="pill"><i class="dot-live"></i><span class="num">ENGINE --/--</span></div>
+      <div id="pill-okx-gw" class="pill num"><span id="okx-gw-pill-text">OKX GW --</span></div>
       <div id="pill-fresh" class="pill num"><span id="fresh-text">SYNC LOADING...</span></div>
       <button id="btn-refresh" onclick="loadSnapshot(true)">↻ 刷新快照</button>
     </div>
@@ -774,6 +788,43 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- OKX 统一全仓执行网关 -->
+    <section id="okx-gw-panel" class="panel">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <h2>OKX 统一全仓执行网关</h2>
+          <span class="panel-sub">单一全仓净持仓（Net Mode）· 策略子账本净额轧差与交易所端兜底止损</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="okx-gw-mode-badge" class="badge b-neu">--</span>
+          <span id="okx-gw-status-badge" class="badge badge-off">--</span>
+          <span id="okx-gw-sync-ts" class="num muted" style="font-size:11px;">--</span>
+        </div>
+      </div>
+      <div id="okx-gw-strip" class="okx-strip">
+        <div class="okx-cell"><span class="muted">LOADING OKX GATEWAY...</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>合约标的</th>
+              <th class="r">目标净张数 / 名义</th>
+              <th class="r">OKX 实持张数</th>
+              <th class="r">开仓均价 / 标记价</th>
+              <th class="r">未实现盈亏</th>
+              <th class="r">交易所端条件止损</th>
+              <th>对账状态</th>
+            </tr>
+          </thead>
+          <tbody id="okx-gw-body">
+            <tr><td colspan="7" class="empty-row">LOADING OKX POSITIONS...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="okx-gw-actions" class="okx-actions"></div>
     </section>
 
     <!-- 全策略当前持仓明细 -->
@@ -1280,6 +1331,7 @@
       renderAlertsAndMacro(p);
       renderStrategies(genMs);
       renderRiskGuardAndBenchmarks(p);
+      renderOkxGateway(p);
       renderCharts();
       renderPositions();
       renderNetExposure();
@@ -1365,6 +1417,8 @@
 
       if (pillEng && st === 'critical') {
         pillEng.className = 'pill crit';
+      } else if (pillEng && st === 'warn') {
+        pillEng.className = 'pill warn';
       }
 
       const macros = Array.isArray(p.upcoming_macro) ? p.upcoming_macro : [];
@@ -1474,7 +1528,7 @@
               <div class="dd-meter-track"><div class="dd-meter-fill ${ddFillCls}" style="width:${Math.min(100, ddUse).toFixed(1)}%"></div></div>
             </td>
             <td class="r num">
-              <span class="${h.streak_status === 'critical' ? 'neg' : (h.streak_status === 'warn' ? 'warn' : '')}">${h.current_consec_losses ?? 0}</span>
+              <span class="${h.streak_status === 'critical' ? 'neg' : (h.streak_status === 'warn' ? 'warn' : ((h.current_consec_losses ?? 0) === 0 ? 'zero' : ''))}">${h.current_consec_losses ?? 0}</span>
               <span class="muted">/ ${h.max_consec_losses ?? 0} / 警${b.consec_loss_warn ?? '-'}</span>
             </td>
             <td class="r num">${esc(pfTxt)} · ${esc(wrTxt)}</td>
@@ -1482,6 +1536,119 @@
           </tr>
         `;
       }).join('');
+    }
+
+    function renderOkxGateway(p) {
+      const stripEl = document.getElementById('okx-gw-strip');
+      const bodyEl = document.getElementById('okx-gw-body');
+      const actEl = document.getElementById('okx-gw-actions');
+      const modeBadge = document.getElementById('okx-gw-mode-badge');
+      const statusBadge = document.getElementById('okx-gw-status-badge');
+      const tsEl = document.getElementById('okx-gw-sync-ts');
+      const pill = document.getElementById('pill-okx-gw');
+      const pillTxt = document.getElementById('okx-gw-pill-text');
+      if (!stripEl || !bodyEl) return;
+
+      const gw = p.okx_gateway;
+      if (!gw) {
+        if (pill) pill.className = 'pill num';
+        if (pillTxt) pillTxt.textContent = 'OKX GW OFF';
+        if (modeBadge) modeBadge.textContent = 'UNDEPLOYED';
+        if (statusBadge) { statusBadge.className = 'badge badge-off'; statusBadge.textContent = 'NONE'; }
+        stripEl.innerHTML = '<div class="okx-cell"><span class="muted">暂无 OKX 网关遥测状态（仅模拟策略运行中）</span></div>';
+        bodyEl.innerHTML = '<tr><td colspan="7" class="empty-row">OKX GATEWAY NOT ATTACHED</td></tr>';
+        if (actEl) actEl.innerHTML = '';
+        return;
+      }
+
+      const mode = String(gw.mode || 'shadow').toUpperCase();
+      const st = String(gw.status || 'UNKNOWN').toUpperCase();
+      const healthSev = st === 'OK' ? 'ok' : (['ERROR', 'DRIFT', 'HALTED'].includes(st) ? 'critical' : (['AWAITING_API_KEYS', 'SHADOW'].includes(st) ? 'info' : 'warn'));
+
+      if (pill && pillTxt) {
+        pill.className = `pill num ${healthSev === 'ok' ? 'ok' : (healthSev === 'critical' ? 'crit' : (healthSev === 'warn' ? 'warn' : ''))}`;
+        pillTxt.textContent = `OKX ${mode} · ${st}`;
+      }
+      if (modeBadge) {
+        modeBadge.className = `badge ${mode === 'DEMO' ? 'badge-info' : 'b-neu'}`;
+        modeBadge.textContent = mode === 'DEMO' ? 'OKX DEMO · CROSS' : mode;
+      }
+      if (statusBadge) {
+        const cls = st === 'OK' ? 'badge-live' : (['ERROR', 'DRIFT', 'HALTED'].includes(st) ? 'badge-crit' : 'badge-idle');
+        statusBadge.className = `badge ${cls}`;
+        statusBadge.textContent = st;
+      }
+      if (tsEl) tsEl.textContent = `SYNC ${fmtBjt(gw.updated_at_utc).slice(0, 14)}`;
+
+      const cb = gw.circuit_breaker || {};
+      const upnl = Number(gw.u_pnl_usdt || 0);
+      const mgnTxt = gw.mgn_ratio !== null && gw.mgn_ratio !== undefined ? `${fmtNum(gw.mgn_ratio, 2)}x` : '--';
+      stripEl.innerHTML = `
+        <div class="okx-cell">
+          <span class="qm-label">OKX 账户净值 / 可用余额</span>
+          <span class="qm-val">$${fmtNum(gw.account_equity_usdt, 2)}</span>
+          <span class="qm-sub">Avail $${fmtNum(gw.avail_eq_usdt, 2)}</span>
+        </div>
+        <div class="okx-cell">
+          <span class="qm-label">OKX 实时浮盈 / 维持保证金率</span>
+          <span class="qm-val ${pnlClass(upnl)}">${fmtSigned(upnl, ' U', 2)}</span>
+          <span class="qm-sub">MgnRatio ${esc(mgnTxt)}</span>
+        </div>
+        <div class="okx-cell">
+          <span class="qm-label">实持净仓 / 交易所兜底止损</span>
+          <span class="qm-val">${gw.open_positions_count ?? 0} 仓 / ${gw.active_stops_count ?? 0} 止损</span>
+          <span class="qm-sub">Net Mode · Cross 1x~3.5x</span>
+        </div>
+        <div class="okx-cell">
+          <span class="qm-label">网关熔断监测 (日损 / 峰值回撤)</span>
+          <span class="qm-val ${cb.halted ? 'neg' : 'pos'}">${cb.halted ? 'HALTED 熔断' : 'ACTIVE 正常'}</span>
+          <span class="qm-sub">日损 ${fmtNum(cb.daily_loss_pct, 2)}% · 回撤 ${fmtNum(cb.drawdown_pct, 2)}%</span>
+        </div>
+      `;
+
+      const rows = Array.isArray(gw.positions) ? gw.positions : [];
+      if (!rows.length) {
+        bodyEl.innerHTML = '<tr><td colspan="7" class="empty-row">NO TRACKED INSTRUMENTS</td></tr>';
+      } else {
+        bodyEl.innerHTML = rows.map(r => {
+          const tgtNum = Number(r.target_contracts || 0);
+          const actNum = Number(r.actual_contracts || 0);
+          const dirTag = actNum > 0
+            ? '<span class="badge b-long">LONG 多</span>'
+            : (actNum < 0 ? '<span class="badge b-short">SHORT 空</span>' : '<span class="badge b-neu">FLAT</span>');
+          const slTxt = r.stop_trigger_px
+            ? `${String(r.stop_side || '').toUpperCase()} ${esc(r.stop_sz || '')} @ ${fmtPrice(r.stop_trigger_px)}`
+            : '--';
+          const syncBadge = Math.abs(tgtNum) < 1e-9 && Math.abs(actNum) < 1e-9
+            ? '<span class="badge b-neu">FLAT</span>'
+            : (r.synced ? '<span class="badge badge-live">SYNCED</span>' : '<span class="badge badge-crit">DELTA</span>');
+          return `
+            <tr>
+              <td><span class="num" style="font-weight:700;">${esc(r.inst_id)}</span> ${dirTag}</td>
+              <td class="r num">${esc(r.target_contracts)} 张 <span class="muted">($${fmtNum(r.target_notional_usdt, 2)})</span></td>
+              <td class="r num" style="font-weight:700;">${esc(r.actual_contracts)} 张</td>
+              <td class="r num">${r.avg_px ? fmtPrice(r.avg_px) : '--'} / ${r.mark_px ? fmtPrice(r.mark_px) : '--'}</td>
+              <td class="r num ${pnlClass(r.upl)}">${fmtSigned(r.upl, ' U', 2)}</td>
+              <td class="r num ${r.stop_trigger_px ? 'neg' : 'zero'}">${esc(slTxt)}</td>
+              <td>${syncBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (actEl) {
+        const logs = [];
+        if (gw.last_error) {
+          logs.push(`<div class="event-row">${statusBadgeHtml('critical')}<span class="num neg">${esc(gw.last_error)}</span></div>`);
+        }
+        (gw.warnings || []).forEach(w => {
+          logs.push(`<div class="event-row">${statusBadgeHtml('warn')}<span class="num warn">${esc(w)}</span></div>`);
+        });
+        (gw.recent_actions || []).slice(0, 6).forEach(a => {
+          logs.push(`<div class="event-row"><span class="badge badge-info">ACTION</span><span class="num">${esc(a)}</span></div>`);
+        });
+        actEl.innerHTML = logs.join('');
+      }
     }
 
     function renderCharts() {
