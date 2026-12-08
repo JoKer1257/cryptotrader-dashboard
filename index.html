@@ -1583,9 +1583,13 @@
       const cb = gw.circuit_breaker || {};
       const upnl = Number(gw.u_pnl_usdt || 0);
       const mgnTxt = gw.mgn_ratio !== null && gw.mgn_ratio !== undefined ? `${fmtNum(gw.mgn_ratio, 2)}x` : '--';
+      const levVals = Object.values(gw.leverage_by_inst || {});
+      const levTxt = levVals.length
+        ? `${[...new Set(levVals)].join('/')}x`
+        : (gw.target_leverage ? `${gw.target_leverage}x` : '5x');
       stripEl.innerHTML = `
         <div class="okx-cell">
-          <span class="qm-label">OKX 账户净值 / 可用余额</span>
+          <span class="qm-label">OKX USDT 保证金权益 / 可用余额</span>
           <span class="qm-val">$${fmtNum(gw.account_equity_usdt, 2)}</span>
           <span class="qm-sub">Avail $${fmtNum(gw.avail_eq_usdt, 2)}</span>
         </div>
@@ -1597,7 +1601,7 @@
         <div class="okx-cell">
           <span class="qm-label">实持净仓 / 交易所兜底止损</span>
           <span class="qm-val">${gw.open_positions_count ?? 0} 仓 / ${gw.active_stops_count ?? 0} 止损</span>
-          <span class="qm-sub">Net Mode · Cross 1x~3.5x</span>
+          <span class="qm-sub">Net Mode · Cross ${esc(levTxt)}</span>
         </div>
         <div class="okx-cell">
           <span class="qm-label">网关熔断监测 (日损 / 峰值回撤)</span>
