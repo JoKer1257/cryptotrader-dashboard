@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:08:01+00:00",
+  "generated_at": "2026-12-08T07:18:00+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 4.0,
+        "heartbeat_age_min": 14.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -64,15 +64,15 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10861.04,
-      "return_pct": 8.61,
-      "unrealized_pnl_usdt": -5.91,
+      "equity_usdt": 10893.69,
+      "return_pct": 8.94,
+      "unrealized_pnl_usdt": 26.74,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3407.97,
+      "gross_notional_usdt": 3375.33,
       "updated_at": "2026-12-04T22:49:31+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
       "extra": {},
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 0.8,
+        "heartbeat_age_min": 10.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 2.6,
+        "heartbeat_age_min": 12.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -261,15 +261,15 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3407.97,
+      "notional_usdt": 3375.33,
       "entry_price": 1445.857543,
-      "mark_price": 1448.368256,
-      "unrealized_pnl_usdt": -5.91,
-      "unrealized_pnl_pct": -0.17,
+      "mark_price": 1434.493636,
+      "unrealized_pnl_usdt": 26.74,
+      "unrealized_pnl_pct": 0.79,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
-      "weight_pct": 31.38,
+      "weight_pct": 30.98,
       "opened_at": "2026-12-07T17:00:34+00:00"
     }
   ],
@@ -321,14 +321,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3407.97,
-      "net_notional": -3407.97,
-      "gross_notional": 3407.97,
+      "short_notional": 3375.33,
+      "net_notional": -3375.33,
+      "gross_notional": 3375.33,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3407.97
+          "notional_usdt": 3375.33
         }
       ]
     }
@@ -1420,13 +1420,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40861.04,
-      "return_pct": 2.15,
-      "unrealized_pnl_usdt": -5.91,
+      "equity_usdt": 40893.69,
+      "return_pct": 2.23,
+      "unrealized_pnl_usdt": 26.74,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3407.97,
-      "net_notional_usdt": -3407.97,
-      "gross_notional_usdt": 3407.97,
+      "short_notional_usdt": 3375.33,
+      "net_notional_usdt": -3375.33,
+      "gross_notional_usdt": 3375.33,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
@@ -1440,13 +1440,13 @@
         "MR3": 35.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10258.31,
-      "return_pct": 2.58,
-      "unrealized_pnl_usdt": -1.77,
+      "equity_usdt": 10268.11,
+      "return_pct": 2.68,
+      "unrealized_pnl_usdt": 8.02,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1022.39,
-      "net_notional_usdt": -1022.39,
-      "gross_notional_usdt": 1022.39,
+      "short_notional_usdt": 1012.6,
+      "net_notional_usdt": -1012.6,
+      "gross_notional_usdt": 1012.6,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "max_drawdown_pct": 0.0
@@ -1489,7 +1489,7 @@
       "name": "FOMC Interest Rate Decision (Dec 8-9 Meeting)",
       "time_utc": "2026-12-09T19:00:00+00:00",
       "impact": "HIGH",
-      "hours_until": 35.9
+      "hours_until": 35.7
     }
   ],
   "health_summary": {
