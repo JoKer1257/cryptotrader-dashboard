@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T16:28:01+00:00",
+  "generated_at": "2026-12-08T16:38:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 24.0,
+        "heartbeat_age_min": 34.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 20.8,
+        "heartbeat_age_min": 30.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 22.6,
+        "heartbeat_age_min": 32.6,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -1894,13 +1894,13 @@
       "name": "FOMC Interest Rate Decision (Dec 8-9 Meeting)",
       "time_utc": "2026-12-09T19:00:00+00:00",
       "impact": "HIGH",
-      "hours_until": 26.5
+      "hours_until": 26.4
     },
     {
       "name": "US CPI Inflation Release",
       "time_utc": "2026-12-10T13:30:00+00:00",
       "impact": "HIGH",
-      "hours_until": 45.0
+      "hours_until": 44.9
     }
   ],
   "health_summary": {
@@ -1912,17 +1912,17 @@
   "okx_gateway": {
     "mode": "demo",
     "status": "OK",
-    "updated_at_utc": "2026-12-08T16:27:29+00:00",
+    "updated_at_utc": "2026-12-08T16:37:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "BTC-USDT-SWAP": 5,
       "SOL-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 52685.84,
-    "avail_eq_usdt": 51637.39,
-    "u_pnl_usdt": 91.32,
-    "mgn_ratio": 2233.3917,
+    "account_equity_usdt": 52687.32,
+    "avail_eq_usdt": 51639.17,
+    "u_pnl_usdt": 92.8,
+    "mgn_ratio": 2234.0874,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "circuit_breaker": {
@@ -1938,7 +1938,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 46380.4,
+        "mark_px": 46322.2,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -1951,10 +1951,10 @@
         "inst_id": "ETH-USDT-SWAP",
         "target_contracts": "-37.19",
         "actual_contracts": "-37.12",
-        "target_notional_usdt": -5251.97,
+        "target_notional_usdt": -5250.52,
         "avg_px": 1436.84,
-        "mark_px": 1412.24,
-        "upl": 91.32,
+        "mark_px": 1411.84,
+        "upl": 92.8,
         "mgn_mode": "cross",
         "stop_side": "buy",
         "stop_sz": "37.12",
@@ -1968,7 +1968,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 58.91,
+        "mark_px": 59.01,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
