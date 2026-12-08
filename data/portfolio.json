@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-08T04:18:01+00:00",
+  "generated_at": "2026-12-08T04:28:02+00:00",
   "strategies": [
     {
       "strategy": "C5",
       "label": "C5 压缩清算点火",
       "timeframe": "4H / BTC·ETH·SOL",
       "role": "主力进攻",
-      "recommended_weight": 0.4,
+      "recommended_weight": 0.35,
       "present": true,
       "exchange": "OKX_PUBLIC_PLUS_COINGLASS_PAPER",
       "initial_equity": 10000.0,
@@ -22,7 +22,37 @@
       "gross_notional_usdt": 0.0,
       "updated_at": "2026-12-08T04:04:01+00:00",
       "latest_event": null,
-      "extra": {}
+      "extra": {
+        "cg_degraded_symbols": []
+      },
+      "benchmark": {
+        "sample_label": "1Y OKX 1H",
+        "backtest_return_pct": 119.95,
+        "backtest_mdd_pct": 30.22,
+        "backtest_sharpe": 1.46,
+        "backtest_pf": null,
+        "backtest_win_rate_pct": null,
+        "backtest_trades_per_month": 5.3,
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_warn_min": 75.0,
+        "heartbeat_crit_min": 150.0,
+        "consec_loss_warn": 4,
+        "consec_loss_crit": 6
+      },
+      "health": {
+        "status": "ok",
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_age_min": 24.0,
+        "heartbeat_status": "ok",
+        "dd_usage_pct": 0.0,
+        "dd_status": "ok",
+        "current_consec_losses": 0,
+        "max_consec_losses": 0,
+        "streak_status": "ok",
+        "live_win_rate_pct": null,
+        "live_pf": null,
+        "cg_degraded_symbols": []
+      }
     },
     {
       "strategy": "S4",
@@ -34,25 +64,53 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10879.66,
-      "return_pct": 8.8,
-      "unrealized_pnl_usdt": 12.71,
+      "equity_usdt": 10879.32,
+      "return_pct": 8.79,
+      "unrealized_pnl_usdt": 12.37,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3389.36,
+      "gross_notional_usdt": 3389.7,
       "updated_at": "2026-12-04T22:49:31+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
-      "extra": {}
+      "extra": {},
+      "benchmark": {
+        "sample_label": "1Y 15m精确",
+        "backtest_return_pct": 37.0,
+        "backtest_mdd_pct": 6.25,
+        "backtest_sharpe": 1.99,
+        "backtest_pf": 1.56,
+        "backtest_win_rate_pct": null,
+        "backtest_trades_per_month": 10.4,
+        "heartbeat_mode": "in_process",
+        "heartbeat_warn_min": null,
+        "heartbeat_crit_min": null,
+        "consec_loss_warn": 5,
+        "consec_loss_crit": 8
+      },
+      "health": {
+        "status": "ok",
+        "heartbeat_mode": "in_process",
+        "heartbeat_age_min": 0.0,
+        "heartbeat_status": "ok",
+        "dd_usage_pct": 0.0,
+        "dd_status": "ok",
+        "current_consec_losses": 0,
+        "max_consec_losses": 0,
+        "streak_status": "ok",
+        "live_win_rate_pct": 100.0,
+        "live_pf": null,
+        "cg_degraded_symbols": []
+      }
     },
     {
       "strategy": "MR3",
       "label": "MR3 震荡假突破",
       "timeframe": "4H / ETH·SOL",
-      "role": "震荡补位",
-      "recommended_weight": 0.2,
+      "role": "震荡主力",
+      "recommended_weight": 0.35,
       "present": true,
       "exchange": "OKX_PUBLIC_PAPER",
       "initial_equity": 10000.0,
@@ -68,14 +126,42 @@
       "gross_notional_usdt": 0.0,
       "updated_at": "2026-12-08T04:07:12+00:00",
       "latest_event": null,
-      "extra": {}
+      "extra": {},
+      "benchmark": {
+        "sample_label": "2Y OOS ETH·SOL",
+        "backtest_return_pct": 57.7,
+        "backtest_mdd_pct": 11.97,
+        "backtest_sharpe": 1.47,
+        "backtest_pf": 1.35,
+        "backtest_win_rate_pct": 46.0,
+        "backtest_trades_per_month": 9.3,
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_warn_min": 75.0,
+        "heartbeat_crit_min": 150.0,
+        "consec_loss_warn": 5,
+        "consec_loss_crit": 8
+      },
+      "health": {
+        "status": "ok",
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_age_min": 20.8,
+        "heartbeat_status": "ok",
+        "dd_usage_pct": 0.0,
+        "dd_status": "ok",
+        "current_consec_losses": 0,
+        "max_consec_losses": 0,
+        "streak_status": "ok",
+        "live_win_rate_pct": null,
+        "live_pf": null,
+        "cg_degraded_symbols": []
+      }
     },
     {
       "strategy": "S6",
       "label": "S6 唐奇安趋势",
       "timeframe": "4H / BTC·ETH·SOL",
-      "role": "趋势备份",
-      "recommended_weight": 0.1,
+      "role": "趋势观察",
+      "recommended_weight": 0.0,
       "present": true,
       "exchange": "OKX_PUBLIC_PAPER",
       "initial_equity": 10000.0,
@@ -91,7 +177,35 @@
       "gross_notional_usdt": 0.0,
       "updated_at": "2026-12-08T04:05:29+00:00",
       "latest_event": null,
-      "extra": {}
+      "extra": {},
+      "benchmark": {
+        "sample_label": "1Y OKX 1H",
+        "backtest_return_pct": 30.68,
+        "backtest_mdd_pct": 34.1,
+        "backtest_sharpe": 0.76,
+        "backtest_pf": null,
+        "backtest_win_rate_pct": null,
+        "backtest_trades_per_month": 4.6,
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_warn_min": 75.0,
+        "heartbeat_crit_min": 150.0,
+        "consec_loss_warn": 4,
+        "consec_loss_crit": 6
+      },
+      "health": {
+        "status": "ok",
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_age_min": 22.6,
+        "heartbeat_status": "ok",
+        "dd_usage_pct": 0.0,
+        "dd_status": "ok",
+        "current_consec_losses": 0,
+        "max_consec_losses": 0,
+        "streak_status": "ok",
+        "live_win_rate_pct": null,
+        "live_pf": null,
+        "cg_degraded_symbols": []
+      }
     },
     {
       "strategy": "S7",
@@ -147,15 +261,15 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3389.36,
+      "notional_usdt": 3389.7,
       "entry_price": 1445.857543,
-      "mark_price": 1440.455155,
-      "unrealized_pnl_usdt": 12.71,
-      "unrealized_pnl_pct": 0.38,
+      "mark_price": 1440.6,
+      "unrealized_pnl_usdt": 12.37,
+      "unrealized_pnl_pct": 0.36,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
-      "weight_pct": 31.15,
+      "weight_pct": 31.16,
       "opened_at": "2026-12-07T17:00:34+00:00"
     }
   ],
@@ -207,14 +321,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3389.36,
-      "net_notional": -3389.36,
-      "gross_notional": 3389.36,
+      "short_notional": 3389.7,
+      "net_notional": -3389.7,
+      "gross_notional": 3389.7,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3389.36
+          "notional_usdt": 3389.7
         }
       ]
     }
@@ -1171,13 +1285,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40879.66,
+      "equity_usdt": 40879.32,
       "return_pct": 2.2,
-      "unrealized_pnl_usdt": 12.71,
+      "unrealized_pnl_usdt": 12.37,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3389.36,
-      "net_notional_usdt": -3389.36,
-      "gross_notional_usdt": 3389.36,
+      "short_notional_usdt": 3389.7,
+      "net_notional_usdt": -3389.7,
+      "gross_notional_usdt": 3389.7,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
@@ -1186,22 +1300,67 @@
     },
     "recommended": {
       "weights_pct": {
-        "C5": 40.0,
+        "C5": 35.0,
         "S4": 30.0,
-        "MR3": 20.0,
-        "S6": 10.0
+        "MR3": 35.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10263.9,
+      "equity_usdt": 10263.8,
       "return_pct": 2.64,
-      "unrealized_pnl_usdt": 3.81,
+      "unrealized_pnl_usdt": 3.71,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1016.81,
-      "net_notional_usdt": -1016.81,
-      "gross_notional_usdt": 1016.81,
+      "short_notional_usdt": 1016.91,
+      "net_notional_usdt": -1016.91,
+      "gross_notional_usdt": 1016.91,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "max_drawdown_pct": 0.0
     }
+  },
+  "alerts": [],
+  "risk_guard": {
+    "limits": {
+      "gross_leverage_warn": 2.5,
+      "gross_leverage_crit": 3.5,
+      "max_coin_net_warn": 1.2,
+      "max_coin_net_crit": 1.8,
+      "portfolio_dd_warn_pct": 8.0,
+      "portfolio_dd_crit_pct": 12.0
+    },
+    "recommended": {
+      "gross_leverage": 0.1,
+      "max_coin_net_leverage": 0.1,
+      "max_coin_symbol": "ETHUSDT",
+      "portfolio_dd_pct": 0.0,
+      "gross_status": "ok",
+      "coin_net_status": "ok",
+      "dd_status": "ok",
+      "overall_status": "ok"
+    },
+    "equal": {
+      "gross_leverage": 0.08,
+      "max_coin_net_leverage": 0.08,
+      "max_coin_symbol": "ETHUSDT",
+      "portfolio_dd_pct": 0.0,
+      "gross_status": "ok",
+      "coin_net_status": "ok",
+      "dd_status": "ok",
+      "overall_status": "ok"
+    },
+    "overall_status": "ok"
+  },
+  "upcoming_macro": [
+    {
+      "name": "FOMC Interest Rate Decision (Dec 8-9 Meeting)",
+      "time_utc": "2026-12-09T19:00:00+00:00",
+      "impact": "HIGH",
+      "hours_until": 38.5
+    }
+  ],
+  "health_summary": {
+    "status": "ok",
+    "critical_count": 0,
+    "warn_count": 0,
+    "info_count": 0
   }
 }
