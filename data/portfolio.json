@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:58:01+00:00",
+  "generated_at": "2026-12-08T04:08:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -20,7 +20,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-08T03:04:01+00:00",
+      "updated_at": "2026-12-08T04:04:01+00:00",
       "latest_event": null,
       "extra": {}
     },
@@ -34,15 +34,15 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10886.5,
-      "return_pct": 8.86,
-      "unrealized_pnl_usdt": 19.55,
+      "equity_usdt": 10884.55,
+      "return_pct": 8.85,
+      "unrealized_pnl_usdt": 17.59,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3382.52,
+      "gross_notional_usdt": 3384.47,
       "updated_at": "2026-12-04T22:49:31+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
       "extra": {}
@@ -66,7 +66,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-08T03:07:12+00:00",
+      "updated_at": "2026-12-08T04:07:12+00:00",
       "latest_event": null,
       "extra": {}
     },
@@ -89,7 +89,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-08T03:05:28+00:00",
+      "updated_at": "2026-12-08T04:05:29+00:00",
       "latest_event": null,
       "extra": {}
     },
@@ -147,15 +147,15 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3382.52,
+      "notional_usdt": 3384.47,
       "entry_price": 1445.857543,
-      "mark_price": 1437.550301,
-      "unrealized_pnl_usdt": 19.55,
-      "unrealized_pnl_pct": 0.58,
+      "mark_price": 1438.38,
+      "unrealized_pnl_usdt": 17.59,
+      "unrealized_pnl_pct": 0.52,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
-      "weight_pct": 31.07,
+      "weight_pct": 31.09,
       "opened_at": "2026-12-07T17:00:34+00:00"
     }
   ],
@@ -207,14 +207,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3382.52,
-      "net_notional": -3382.52,
-      "gross_notional": 3382.52,
+      "short_notional": 3384.47,
+      "net_notional": -3384.47,
+      "gross_notional": 3384.47,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3382.52
+          "notional_usdt": 3384.47
         }
       ]
     }
@@ -314,6 +314,11 @@
       },
       {
         "recorded_at": "2026-12-08T03:04:01+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-08T04:04:01+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -425,6 +430,11 @@
         "recorded_at": "2026-12-08T03:07:12+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-08T04:07:12+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
       }
     ],
     "S6": [
@@ -520,6 +530,11 @@
       },
       {
         "recorded_at": "2026-12-08T03:05:28+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-08T04:05:29+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -821,6 +836,21 @@
         "recorded_at": "2026-12-08T03:07:12+00:00",
         "equity_usdt": 40868.65,
         "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-08T04:04:01+00:00",
+        "equity_usdt": 40868.65,
+        "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-08T04:05:29+00:00",
+        "equity_usdt": 40868.65,
+        "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-08T04:07:12+00:00",
+        "equity_usdt": 40868.65,
+        "return_pct": 2.17
       }
     ],
     "combined_recommended": [
@@ -1118,6 +1148,21 @@
         "recorded_at": "2026-12-08T03:07:12+00:00",
         "equity_usdt": 10260.59,
         "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-08T04:04:01+00:00",
+        "equity_usdt": 10260.59,
+        "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-08T04:05:29+00:00",
+        "equity_usdt": 10260.59,
+        "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-08T04:07:12+00:00",
+        "equity_usdt": 10260.59,
+        "return_pct": 2.61
       }
     ]
   },
@@ -1126,13 +1171,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40886.5,
-      "return_pct": 2.22,
-      "unrealized_pnl_usdt": 19.55,
+      "equity_usdt": 40884.55,
+      "return_pct": 2.21,
+      "unrealized_pnl_usdt": 17.59,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3382.52,
-      "net_notional_usdt": -3382.52,
-      "gross_notional_usdt": 3382.52,
+      "short_notional_usdt": 3384.47,
+      "net_notional_usdt": -3384.47,
+      "gross_notional_usdt": 3384.47,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
@@ -1147,13 +1192,13 @@
         "S6": 10.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10265.95,
-      "return_pct": 2.66,
-      "unrealized_pnl_usdt": 5.87,
+      "equity_usdt": 10265.36,
+      "return_pct": 2.65,
+      "unrealized_pnl_usdt": 5.28,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1014.76,
-      "net_notional_usdt": -1014.76,
-      "gross_notional_usdt": 1014.76,
+      "short_notional_usdt": 1015.34,
+      "net_notional_usdt": -1015.34,
+      "gross_notional_usdt": 1015.34,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "max_drawdown_pct": 0.0
