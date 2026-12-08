@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:18:00+00:00",
+  "generated_at": "2026-12-08T07:20:57+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 14.0,
+        "heartbeat_age_min": 16.9,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -64,15 +64,15 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10893.69,
+      "equity_usdt": 10894.22,
       "return_pct": 8.94,
-      "unrealized_pnl_usdt": 26.74,
+      "unrealized_pnl_usdt": 27.27,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3375.33,
+      "gross_notional_usdt": 3374.8,
       "updated_at": "2026-12-04T22:49:31+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
       "extra": {},
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 10.8,
+        "heartbeat_age_min": 13.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 12.5,
+        "heartbeat_age_min": 15.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -261,11 +261,11 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3375.33,
+      "notional_usdt": 3374.8,
       "entry_price": 1445.857543,
-      "mark_price": 1434.493636,
-      "unrealized_pnl_usdt": 26.74,
-      "unrealized_pnl_pct": 0.79,
+      "mark_price": 1434.27,
+      "unrealized_pnl_usdt": 27.27,
+      "unrealized_pnl_pct": 0.81,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
@@ -321,14 +321,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3375.33,
-      "net_notional": -3375.33,
-      "gross_notional": 3375.33,
+      "short_notional": 3374.8,
+      "net_notional": -3374.8,
+      "gross_notional": 3374.8,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3375.33
+          "notional_usdt": 3374.8
         }
       ]
     }
@@ -1420,13 +1420,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40893.69,
-      "return_pct": 2.23,
-      "unrealized_pnl_usdt": 26.74,
+      "equity_usdt": 40894.22,
+      "return_pct": 2.24,
+      "unrealized_pnl_usdt": 27.27,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3375.33,
-      "net_notional_usdt": -3375.33,
-      "gross_notional_usdt": 3375.33,
+      "short_notional_usdt": 3374.8,
+      "net_notional_usdt": -3374.8,
+      "gross_notional_usdt": 3374.8,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
@@ -1440,13 +1440,13 @@
         "MR3": 35.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10268.11,
+      "equity_usdt": 10268.27,
       "return_pct": 2.68,
-      "unrealized_pnl_usdt": 8.02,
+      "unrealized_pnl_usdt": 8.18,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1012.6,
-      "net_notional_usdt": -1012.6,
-      "gross_notional_usdt": 1012.6,
+      "short_notional_usdt": 1012.44,
+      "net_notional_usdt": -1012.44,
+      "gross_notional_usdt": 1012.44,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "max_drawdown_pct": 0.0
@@ -1499,13 +1499,13 @@
     "info_count": 0
   },
   "okx_gateway": {
-    "mode": "shadow",
-    "status": "SHADOW",
-    "updated_at_utc": "2026-12-08T06:55:43+00:00",
-    "account_equity_usdt": 10000.0,
+    "mode": "demo",
+    "status": "OK",
+    "updated_at_utc": "2026-12-08T07:20:32+00:00",
+    "account_equity_usdt": 61684.63,
     "mgn_ratio": null,
-    "open_positions_count": 0,
-    "active_stops_count": 0,
+    "open_positions_count": 1,
+    "active_stops_count": 1,
     "last_error": null
   }
 }
