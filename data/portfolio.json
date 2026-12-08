@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:18:01+00:00",
+  "generated_at": "2026-12-08T03:28:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -34,15 +34,15 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10903.92,
-      "return_pct": 9.04,
-      "unrealized_pnl_usdt": 36.97,
+      "equity_usdt": 10892.68,
+      "return_pct": 8.93,
+      "unrealized_pnl_usdt": 25.73,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3365.1,
+      "gross_notional_usdt": 3376.33,
       "updated_at": "2026-12-04T22:49:31+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
       "extra": {}
@@ -147,15 +147,15 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3365.1,
+      "notional_usdt": 3376.33,
       "entry_price": 1445.857543,
-      "mark_price": 1430.147101,
-      "unrealized_pnl_usdt": 36.97,
-      "unrealized_pnl_pct": 1.1,
+      "mark_price": 1434.921147,
+      "unrealized_pnl_usdt": 25.73,
+      "unrealized_pnl_pct": 0.76,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
-      "weight_pct": 30.86,
+      "weight_pct": 31.0,
       "opened_at": "2026-12-07T17:00:34+00:00"
     }
   ],
@@ -207,14 +207,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3365.1,
-      "net_notional": -3365.1,
-      "gross_notional": 3365.1,
+      "short_notional": 3376.33,
+      "net_notional": -3376.33,
+      "gross_notional": 3376.33,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3365.1
+          "notional_usdt": 3376.33
         }
       ]
     }
@@ -1126,13 +1126,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40903.92,
-      "return_pct": 2.26,
-      "unrealized_pnl_usdt": 36.97,
+      "equity_usdt": 40892.68,
+      "return_pct": 2.23,
+      "unrealized_pnl_usdt": 25.73,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3365.1,
-      "net_notional_usdt": -3365.1,
-      "gross_notional_usdt": 3365.1,
+      "short_notional_usdt": 3376.33,
+      "net_notional_usdt": -3376.33,
+      "gross_notional_usdt": 3376.33,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
@@ -1147,13 +1147,13 @@
         "S6": 10.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10271.18,
-      "return_pct": 2.71,
-      "unrealized_pnl_usdt": 11.09,
+      "equity_usdt": 10267.8,
+      "return_pct": 2.68,
+      "unrealized_pnl_usdt": 7.72,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1009.53,
-      "net_notional_usdt": -1009.53,
-      "gross_notional_usdt": 1009.53,
+      "short_notional_usdt": 1012.9,
+      "net_notional_usdt": -1012.9,
+      "gross_notional_usdt": 1012.9,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "max_drawdown_pct": 0.0
