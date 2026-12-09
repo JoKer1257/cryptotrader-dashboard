@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:52:01+00:00",
+  "generated_at": "2026-12-09T11:02:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -20,7 +20,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-09T10:01:01+00:00",
+      "updated_at": "2026-12-09T11:01:02+00:00",
       "latest_event": null,
       "extra": {
         "cg_degraded_symbols": []
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.0,
+        "heartbeat_age_min": 1.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -64,16 +64,16 @@
       "exchange": "BINANCE_LOCAL_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10868.65,
-      "equity_usdt": 10868.51,
-      "return_pct": 8.69,
-      "unrealized_pnl_usdt": 1.56,
+      "equity_usdt": 10858.29,
+      "return_pct": 8.58,
+      "unrealized_pnl_usdt": -8.66,
       "max_dd_pct": 0.0,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "gross_notional_usdt": 3400.51,
-      "updated_at": "2026-12-09T10:51:57+00:00",
+      "gross_notional_usdt": 3410.73,
+      "updated_at": "2026-12-09T11:02:00+00:00",
       "latest_event": "CLOSE SOLUSDT SHORT +603.79U",
       "extra": {},
       "benchmark": {
@@ -124,7 +124,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-09T10:00:30+00:00",
+      "updated_at": "2026-12-09T11:00:30+00:00",
       "latest_event": null,
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.5,
+        "heartbeat_age_min": 1.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -175,7 +175,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-09T10:00:54+00:00",
+      "updated_at": "2026-12-09T11:00:54+00:00",
       "latest_event": null,
       "extra": {},
       "benchmark": {
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.1,
+        "heartbeat_age_min": 1.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -261,15 +261,15 @@
       "symbol": "ETHUSDT",
       "direction": "SHORT",
       "qty": 2.352975,
-      "notional_usdt": 3400.51,
+      "notional_usdt": 3410.73,
       "entry_price": 1445.857543,
-      "mark_price": 1445.194752,
-      "unrealized_pnl_usdt": 1.56,
-      "unrealized_pnl_pct": 0.05,
+      "mark_price": 1449.54,
+      "unrealized_pnl_usdt": -8.66,
+      "unrealized_pnl_pct": -0.25,
       "stop_loss": 1492.337871,
       "stop_mode": "硬止损",
       "adds": 0,
-      "weight_pct": 31.29,
+      "weight_pct": 31.41,
       "opened_at": "2026-12-07T17:00:34+00:00"
     }
   ],
@@ -321,14 +321,14 @@
     {
       "symbol": "ETHUSDT",
       "long_notional": 0.0,
-      "short_notional": 3400.51,
-      "net_notional": -3400.51,
-      "gross_notional": 3400.51,
+      "short_notional": 3410.73,
+      "net_notional": -3410.73,
+      "gross_notional": 3410.73,
       "contributors": [
         {
           "strategy": "S4",
           "direction": "SHORT",
-          "notional_usdt": 3400.51
+          "notional_usdt": 3410.73
         }
       ]
     }
@@ -585,6 +585,11 @@
         "recorded_at": "2026-12-09T10:01:01+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-09T11:01:02+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
       }
     ],
     "S4": [
@@ -609,9 +614,9 @@
         "return_pct": 8.69
       },
       {
-        "recorded_at": "2026-12-09T10:51:57+00:00",
-        "equity_usdt": 10868.51,
-        "return_pct": 8.69
+        "recorded_at": "2026-12-09T11:02:00+00:00",
+        "equity_usdt": 10858.29,
+        "return_pct": 8.58
       }
     ],
     "MR3": [
@@ -852,6 +857,11 @@
       },
       {
         "recorded_at": "2026-12-09T10:00:30+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-09T11:00:30+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -1104,6 +1114,11 @@
       },
       {
         "recorded_at": "2026-12-09T10:00:54+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-09T11:00:54+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -1872,9 +1887,24 @@
         "return_pct": 2.17
       },
       {
-        "recorded_at": "2026-12-09T10:51:57+00:00",
-        "equity_usdt": 40868.51,
+        "recorded_at": "2026-12-09T11:00:30+00:00",
+        "equity_usdt": 40868.65,
         "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-09T11:00:54+00:00",
+        "equity_usdt": 40868.65,
+        "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-09T11:01:02+00:00",
+        "equity_usdt": 40868.65,
+        "return_pct": 2.17
+      },
+      {
+        "recorded_at": "2026-12-09T11:02:00+00:00",
+        "equity_usdt": 40858.29,
+        "return_pct": 2.15
       }
     ],
     "combined_recommended": [
@@ -2639,9 +2669,24 @@
         "return_pct": 2.61
       },
       {
-        "recorded_at": "2026-12-09T10:51:57+00:00",
-        "equity_usdt": 10260.55,
+        "recorded_at": "2026-12-09T11:00:30+00:00",
+        "equity_usdt": 10260.59,
         "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-09T11:00:54+00:00",
+        "equity_usdt": 10260.59,
+        "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-09T11:01:02+00:00",
+        "equity_usdt": 10260.59,
+        "return_pct": 2.61
+      },
+      {
+        "recorded_at": "2026-12-09T11:02:00+00:00",
+        "equity_usdt": 10257.49,
+        "return_pct": 2.57
       }
     ]
   },
@@ -2650,18 +2695,18 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40868.51,
-      "return_pct": 2.17,
-      "unrealized_pnl_usdt": 1.56,
+      "equity_usdt": 40858.29,
+      "return_pct": 2.15,
+      "unrealized_pnl_usdt": -8.66,
       "long_notional_usdt": 0,
-      "short_notional_usdt": 3400.51,
-      "net_notional_usdt": -3400.51,
-      "gross_notional_usdt": 3400.51,
+      "short_notional_usdt": 3410.73,
+      "net_notional_usdt": -3410.73,
+      "gross_notional_usdt": 3410.73,
       "open_positions_count": 1,
       "closed_trades_count": 3,
       "win_count": 3,
       "loss_count": 0,
-      "max_drawdown_pct": 0.0
+      "max_drawdown_pct": 0.03
     },
     "recommended": {
       "weights_pct": {
@@ -2670,16 +2715,16 @@
         "MR3": 35.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10260.55,
-      "return_pct": 2.61,
-      "unrealized_pnl_usdt": 0.47,
+      "equity_usdt": 10257.49,
+      "return_pct": 2.57,
+      "unrealized_pnl_usdt": -2.6,
       "long_notional_usdt": 0.0,
-      "short_notional_usdt": 1020.15,
-      "net_notional_usdt": -1020.15,
-      "gross_notional_usdt": 1020.15,
+      "short_notional_usdt": 1023.22,
+      "net_notional_usdt": -1023.22,
+      "gross_notional_usdt": 1023.22,
       "open_positions_count": 1,
       "closed_trades_count": 3,
-      "max_drawdown_pct": 0.0
+      "max_drawdown_pct": 0.03
     }
   },
   "alerts": [
@@ -2688,7 +2733,7 @@
       "severity": "info",
       "category": "macro",
       "strategy": "MACRO",
-      "title": "高影响宏观事件临近 (+8.1h)",
+      "title": "高影响宏观事件临近 (+8.0h)",
       "detail": "FOMC Interest Rate Decision (Dec 8-9 Meeting) · 2026-12-09T19:00:00+00:00"
     }
   ],
@@ -2705,7 +2750,7 @@
       "gross_leverage": 0.1,
       "max_coin_net_leverage": 0.1,
       "max_coin_symbol": "ETHUSDT",
-      "portfolio_dd_pct": 0.0,
+      "portfolio_dd_pct": 0.03,
       "gross_status": "ok",
       "coin_net_status": "ok",
       "dd_status": "ok",
@@ -2715,7 +2760,7 @@
       "gross_leverage": 0.08,
       "max_coin_net_leverage": 0.08,
       "max_coin_symbol": "ETHUSDT",
-      "portfolio_dd_pct": 0.0,
+      "portfolio_dd_pct": 0.03,
       "gross_status": "ok",
       "coin_net_status": "ok",
       "dd_status": "ok",
@@ -2728,13 +2773,13 @@
       "name": "FOMC Interest Rate Decision (Dec 8-9 Meeting)",
       "time_utc": "2026-12-09T19:00:00+00:00",
       "impact": "HIGH",
-      "hours_until": 8.1
+      "hours_until": 8.0
     },
     {
       "name": "US CPI Inflation Release",
       "time_utc": "2026-12-10T13:30:00+00:00",
       "impact": "HIGH",
-      "hours_until": 26.6
+      "hours_until": 26.5
     }
   ],
   "health_summary": {
@@ -2746,22 +2791,22 @@
   "okx_gateway": {
     "mode": "demo",
     "status": "OK",
-    "updated_at_utc": "2026-12-09T10:51:29+00:00",
+    "updated_at_utc": "2026-12-09T11:01:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "BTC-USDT-SWAP": 5,
       "SOL-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 52564.7,
-    "avail_eq_usdt": 51491.94,
-    "u_pnl_usdt": -30.25,
-    "mgn_ratio": 2177.7541,
+    "account_equity_usdt": 52553.41,
+    "avail_eq_usdt": 51478.39,
+    "u_pnl_usdt": -41.54,
+    "mgn_ratio": 2172.7156,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "circuit_breaker": {
-      "daily_loss_pct": 0.24,
-      "drawdown_pct": 0.3,
+      "daily_loss_pct": 0.26,
+      "drawdown_pct": 0.32,
       "halted": false,
       "reasons": []
     },
@@ -2772,7 +2817,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 48578.1,
+        "mark_px": 48633.0,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -2783,12 +2828,12 @@
       },
       {
         "inst_id": "ETH-USDT-SWAP",
-        "target_contracts": "-37.1",
+        "target_contracts": "-37.09",
         "actual_contracts": "-37.12",
-        "target_notional_usdt": -5360.84,
+        "target_notional_usdt": -5371.41,
         "avg_px": 1436.84,
-        "mark_px": 1444.99,
-        "upl": -30.25,
+        "mark_px": 1448.03,
+        "upl": -41.54,
         "mgn_mode": "cross",
         "stop_side": "buy",
         "stop_sz": "37.12",
@@ -2802,7 +2847,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 60.47,
+        "mark_px": 60.57,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
