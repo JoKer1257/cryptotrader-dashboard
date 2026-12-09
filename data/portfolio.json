@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T14:42:01+00:00",
+  "generated_at": "2026-12-09T14:52:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 41.0,
+        "heartbeat_age_min": 51.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,7 +73,7 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-09T14:41:59+00:00",
+      "updated_at": "2026-12-09T14:51:59+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 41.5,
+        "heartbeat_age_min": 51.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 41.1,
+        "heartbeat_age_min": 51.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -615,7 +615,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-09T14:41:59+00:00",
+        "recorded_at": "2026-12-09T14:51:59+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -1983,7 +1983,7 @@
         "return_pct": 1.88
       },
       {
-        "recorded_at": "2026-12-09T14:41:59+00:00",
+        "recorded_at": "2026-12-09T14:51:59+00:00",
         "equity_usdt": 40751.25,
         "return_pct": 1.88
       }
@@ -2815,7 +2815,7 @@
         "return_pct": 2.25
       },
       {
-        "recorded_at": "2026-12-09T14:41:59+00:00",
+        "recorded_at": "2026-12-09T14:51:59+00:00",
         "equity_usdt": 10225.38,
         "return_pct": 2.25
       }
@@ -2864,7 +2864,7 @@
       "severity": "warn",
       "category": "macro",
       "strategy": "MACRO",
-      "title": "高影响宏观事件临近 (+4.3h)",
+      "title": "高影响宏观事件临近 (+4.1h)",
       "detail": "FOMC Interest Rate Decision (Dec 8-9 Meeting) · 2026-12-09T19:00:00+00:00"
     },
     {
@@ -2872,7 +2872,7 @@
       "severity": "info",
       "category": "macro",
       "strategy": "MACRO",
-      "title": "高影响宏观事件临近 (+22.8h)",
+      "title": "高影响宏观事件临近 (+22.6h)",
       "detail": "US CPI Inflation Release · 2026-12-10T13:30:00+00:00"
     }
   ],
@@ -2912,13 +2912,13 @@
       "name": "FOMC Interest Rate Decision (Dec 8-9 Meeting)",
       "time_utc": "2026-12-09T19:00:00+00:00",
       "impact": "HIGH",
-      "hours_until": 4.3
+      "hours_until": 4.1
     },
     {
       "name": "US CPI Inflation Release",
       "time_utc": "2026-12-10T13:30:00+00:00",
       "impact": "HIGH",
-      "hours_until": 22.8
+      "hours_until": 22.6
     }
   ],
   "health_summary": {
@@ -2930,7 +2930,7 @@
   "okx_gateway": {
     "mode": "demo",
     "status": "OK",
-    "updated_at_utc": "2026-12-09T14:41:29+00:00",
+    "updated_at_utc": "2026-12-09T14:51:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "BTC-USDT-SWAP": 5,
@@ -2956,7 +2956,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 50055.6,
+        "mark_px": 50422.7,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -2971,7 +2971,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1496.49,
+        "mark_px": 1517.59,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -2986,7 +2986,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 62.26,
+        "mark_px": 62.87,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
