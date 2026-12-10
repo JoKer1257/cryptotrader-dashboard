@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:22:01+00:00",
+  "generated_at": "2026-12-10T13:32:02+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.0,
+        "heartbeat_age_min": 31.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,7 +73,7 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-10T13:21:58+00:00",
+      "updated_at": "2026-12-10T13:31:58+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.5,
+        "heartbeat_age_min": 31.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.6,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.1,
+        "heartbeat_age_min": 31.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -753,7 +753,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-10T13:21:58+00:00",
+        "recorded_at": "2026-12-10T13:31:58+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -2716,7 +2716,7 @@
         "return_pct": 2.25
       },
       {
-        "recorded_at": "2026-12-10T13:21:58+00:00",
+        "recorded_at": "2026-12-10T13:31:58+00:00",
         "equity_usdt": 40901.73,
         "return_pct": 2.25
       }
@@ -3903,7 +3903,7 @@
         "return_pct": 3.31
       },
       {
-        "recorded_at": "2026-12-10T13:21:58+00:00",
+        "recorded_at": "2026-12-10T13:31:58+00:00",
         "equity_usdt": 10330.65,
         "return_pct": 3.31
       }
@@ -3941,6 +3941,11 @@
       },
       {
         "recorded_at": "2026-12-10T12:58:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-10T13:28:29+00:00",
         "equity_usdt": 3004.14,
         "return_pct": 0.0
       }
@@ -3989,7 +3994,7 @@
       "severity": "warn",
       "category": "macro",
       "strategy": "MACRO",
-      "title": "高影响宏观事件临近 (+0.1h)",
+      "title": "高影响宏观事件临近 (-0.0h)",
       "detail": "US CPI Inflation Release · 2026-12-10T13:30:00+00:00"
     }
   ],
@@ -4029,7 +4034,7 @@
       "name": "US CPI Inflation Release",
       "time_utc": "2026-12-10T13:30:00+00:00",
       "impact": "HIGH",
-      "hours_until": 0.1
+      "hours_until": -0.0
     }
   ],
   "health_summary": {
@@ -4041,7 +4046,7 @@
   "okx_gateway": {
     "mode": "live",
     "status": "MACRO_GUARD",
-    "updated_at_utc": "2026-12-10T13:21:29+00:00",
+    "updated_at_utc": "2026-12-10T13:31:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
@@ -4067,7 +4072,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 48450.1,
+        "mark_px": 48012.2,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -4082,7 +4087,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1477.19,
+        "mark_px": 1464.76,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -4097,7 +4102,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 60.22,
+        "mark_px": 59.7,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -4108,7 +4113,7 @@
       }
     ],
     "warnings": [
-      "MACRO_BLACKOUT: US CPI Inflation Release 公布前 9m (禁开窗口 -60m/+15m)，暂停新开/加仓（平仓与止损不受影响）"
+      "MACRO_BLACKOUT: US CPI Inflation Release 公布后 1m (禁开窗口 -60m/+15m)，暂停新开/加仓（平仓与止损不受影响）"
     ],
     "recent_actions": [
       "MODE_TRANSITION_RESET: demo -> live (已重置熔断基准、止损锁与待结算队列)",
@@ -4124,10 +4129,10 @@
     "macro_blackout": {
       "enabled": true,
       "active": true,
-      "reason": "US CPI Inflation Release 公布前 9m (禁开窗口 -60m/+15m)",
+      "reason": "US CPI Inflation Release 公布后 1m (禁开窗口 -60m/+15m)",
       "event": "US CPI Inflation Release",
       "time_utc": "2026-12-10T13:30:00Z",
-      "delta_minutes": 8.5
+      "delta_minutes": -1.5
     },
     "last_error": null,
     "live_initial_equity_usdt": 3004.14,
