@@ -1195,6 +1195,7 @@
       chartMode: 'pct',
       posFilter: '',
       visibleSeries: {
+        okx_live: true,
         combined_recommended: true,
         combined_equal: false,
         C5: true,
@@ -1208,6 +1209,7 @@
 
     /* 1:1 严格绑定 Allocation Strip / Chart / Table Swatches 的色盘 */
     const SERIES_META = [
+      { key: 'okx_live', label: 'OKX 实盘', shortLabel: 'OKX 实盘', color: '#F472B6', width: 2.6, dash: '', isPrimary: true },
       { key: 'combined_recommended', label: '推荐组合', shortLabel: '推荐组合', color: '#F8FAFC', width: 2.5, dash: '', isPrimary: true },
       { key: 'combined_equal', label: '账户合计', shortLabel: '账户合计', color: '#A3B3C6', width: 1.8, dash: '5,4', isPrimary: false },
       { key: 'C5', label: 'C5 点火', shortLabel: 'C5 点火', color: '#38BDF8', width: 2.0, dash: '' },
@@ -1499,7 +1501,12 @@
       pillEng.innerHTML = `<i class="${activeCnt > 0 ? 'dot-live' : 'dot-warn'}"></i><span class="num">ENGINE ${activeCnt}/${totalCnt}</span>`;
 
       const okxBtn = document.querySelector('#port-total-mode .seg-btn[data-mode="okx"]');
-      if (okxBtn) okxBtn.style.display = p.okx_gateway ? '' : 'none';
+      if (okxBtn) {
+        okxBtn.style.display = p.okx_gateway ? '' : 'none';
+        if (p.okx_gateway) {
+          okxBtn.textContent = String(p.okx_gateway.mode || 'demo').toUpperCase() === 'LIVE' ? 'OKX 实盘' : 'OKX 模拟实盘';
+        }
+      }
       const effMode = (state.totalMode === 'okx' && !p.okx_gateway) ? 'recommended' : state.totalMode;
       document.querySelectorAll('#port-total-mode .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.mode === effMode);
@@ -1531,6 +1538,9 @@
           const mr = Number(mgnR);
           retEl.textContent = `MgnRatio ${fmtNum(mr, 1)}x`;
           retEl.className = `num ${mr < 1.5 ? 'neg' : (mr < 3 ? 'warn' : 'pos')}`;
+        } else if (String(gw.mode || '').toUpperCase() === 'LIVE' && gw.live_return_pct !== null && gw.live_return_pct !== undefined) {
+          retEl.textContent = `实盘 ${fmtSigned(gw.live_return_pct, '%', 2)} · ${String(gw.status || '--')}`;
+          retEl.className = `num ${pnlClass(gw.live_return_pct)}`;
         } else {
           retEl.textContent = `状态 ${String(gw.status || '--')}`;
           retEl.className = 'num muted';
@@ -2033,7 +2043,7 @@
       const isPct = state.chartMode === 'pct';
 
       legend.innerHTML = SERIES_META
-        .filter(meta => !((meta.key === 'S7' || meta.key === 'M4') && (curves[meta.key] || []).length === 0))
+        .filter(meta => !((meta.key === 'S7' || meta.key === 'M4' || meta.key === 'okx_live') && (curves[meta.key] || []).length === 0))
         .map(meta => {
           const pts = curves[meta.key] || [];
           const lastPt = pts.length ? pts[pts.length - 1] : null;
@@ -2120,14 +2130,20 @@
         baseRefLine = `<line x1="${padL}" y1="${y10k.toFixed(1)}" x2="${W - padR}" y2="${y10k.toFixed(1)}" stroke="rgba(148, 163, 184, 0.38)" stroke-width="1.1" stroke-dasharray="5,4" />`;
       }
 
-      const primaryKey = state.totalMode === 'recommended' ? 'combined_recommended' : 'combined_equal';
+      const primaryKey = state.totalMode === 'equal'
+        ? 'combined_equal'
+        : ((state.totalMode === 'okx' && (curves.okx_live || []).length >= 2 && state.visibleSeries.okx_live)
+            ? 'okx_live'
+            : 'combined_recommended');
       const areaSeries = activeSeries.find(s => s.key === primaryKey)
         || activeSeries.find(s => s.key === 'combined_recommended')
         || activeSeries.find(s => s.key === 'combined_equal')
         || null;
       let areaHtml = '';
       if (areaSeries) {
-        const pts = areaSeries.pts.length === 1 ? [{ ...areaSeries.pts[0], t: minT }, areaSeries.pts[0]] : [...areaSeries.pts];
+        const pts = (areaSeries.pts.length === 1 && areaSeries.key !== 'okx_live')
+          ? [{ ...areaSeries.pts[0], t: minT }, areaSeries.pts[0]]
+          : [...areaSeries.pts];
         const lastPt = pts[pts.length - 1];
         if (lastPt.t < maxT) pts.push({ ...lastPt, t: maxT });
         const coords = pts.map(pt => [xFor(pt.t), yFor(pt.v)]);
@@ -2138,7 +2154,7 @@
       }
 
       const pathsHtml = activeSeries.map(s => {
-        const pts = s.pts.length === 1 ? [{ ...s.pts[0], t: minT }, s.pts[0]] : s.pts;
+        const pts = (s.pts.length === 1 && s.key !== 'okx_live') ? [{ ...s.pts[0], t: minT }, s.pts[0]] : s.pts;
         const coords = pts.map(pt => [xFor(pt.t), yFor(pt.v), pt]);
         const d = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
         const dashAttr = s.dash ? `stroke-dasharray="${s.dash}"` : '';
