@@ -593,6 +593,220 @@
       border-top: 1px solid var(--line-hair);
     }
 
+
+    /* === Institutional Terminal v2.2 Visual Elevation & Bento Hierarchy === */
+    body {
+      background:
+        radial-gradient(ellipse 80% 380px at 50% -110px, rgba(56, 189, 248, 0.095), transparent 72%),
+        radial-gradient(ellipse 50% 240px at 85% -40px, rgba(167, 139, 250, 0.055), transparent 68%),
+        var(--bg-canvas);
+    }
+
+    .topbar, header {
+      background: rgba(7, 9, 13, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--accent), #A78BFA);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+      flex-shrink: 0;
+    }
+
+    .topbar .pill, .header-meta .pill {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 8px;
+      color: var(--text-2);
+    }
+    .topbar .pill:hover, button.pill:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(148, 163, 184, 0.16);
+      color: var(--text-1);
+    }
+    .topbar .pill.ok, .header-meta .pill.ok {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-1);
+    }
+    .topbar #btn-refresh, .actions .btn-primary {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #E0F2FE;
+      font-weight: 600;
+    }
+    .topbar #btn-refresh:hover, .actions .btn-primary:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .container {
+      padding: 20px 28px 44px;
+      gap: 18px;
+    }
+    .desk-stack {
+      gap: 18px;
+    }
+
+    /* Segmented control elevation */
+    .seg-group {
+      background: rgba(12, 16, 23, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #E0F2FE;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Asymmetric Floating Bento KPI Hero */
+    .kpi-grid {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      background: transparent;
+      border: none;
+      gap: 14px;
+      overflow: visible;
+    }
+    .kpi-cell {
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.94) 0%, var(--bg-panel) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 24px rgba(0, 0, 0, 0.28);
+      min-height: 122px;
+    }
+    .kpi-cell.primary {
+      background:
+        radial-gradient(ellipse 90% 80% at 10% 0%, rgba(56, 189, 248, 0.11), transparent 65%),
+        linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, var(--bg-panel) 100%);
+      border-color: rgba(56, 189, 248, 0.28);
+      box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.22), 0 12px 30px rgba(0, 0, 0, 0.36);
+    }
+    .kpi-cell.primary::before {
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #A78BFA 65%, transparent);
+    }
+    .kpi-val {
+      font-size: 27px;
+      margin: 10px 0 8px;
+      letter-spacing: -0.025em;
+    }
+    .kpi-cell.primary .kpi-val {
+      font-size: 36px;
+      letter-spacing: -0.03em;
+      color: #F8FAFC;
+    }
+    .kpi-val-soft {
+      font-size: 24px;
+    }
+
+    /* Compact Inline Risk Banner */
+    .alert-strip {
+      background: linear-gradient(90deg, rgba(16, 22, 34, 0.94) 0%, var(--bg-panel) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-left: 3px solid var(--up);
+      padding: 9px 18px;
+      gap: 6px;
+    }
+    .alert-strip.warn {
+      border-left-color: var(--warn);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-panel) 45%);
+    }
+    .alert-strip.critical {
+      border-left-color: var(--down);
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.10) 0%, var(--bg-panel) 45%);
+    }
+
+    /* Elevated Panels & Chart Priority */
+    .panel, .alloc-bar-wrap {
+      background: linear-gradient(180deg, rgba(15, 21, 32, 0.94) 0%, var(--bg-panel) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+    .panel-head {
+      padding: 13px 18px;
+      background: rgba(17, 22, 33, 0.65);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+    }
+    .panel-head h2 {
+      font-size: 13.5px;
+      letter-spacing: 0.1px;
+    }
+    .chart-box-main {
+      height: 300px;
+    }
+    th {
+      padding: 10px 14px;
+      background: rgba(17, 22, 33, 0.55);
+    }
+    td {
+      padding: 11px 14px;
+    }
+
+    /* Subtle low-noise tags */
+    .badge {
+      padding: 2px 7px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+    }
+
+    /* Collapsible OKX Execution Log Drawer */
+    .okx-actions-drawer {
+      border-top: 1px solid rgba(148, 163, 184, 0.10);
+      background: rgba(7, 9, 13, 0.35);
+    }
+    .okx-actions-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      font-size: 12px;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .okx-actions-drawer > summary::-webkit-details-marker { display: none; }
+    .okx-actions-drawer > summary:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+    .okx-actions-drawer > summary::after {
+      content: "展开明细 ▾";
+      font-size: 11px;
+      color: var(--text-3);
+    }
+    .okx-actions-drawer[open] > summary::after {
+      content: "收起明细 ▴";
+    }
+    .okx-actions {
+      border-top: 1px solid var(--line-hair);
+      max-height: 180px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 620px) {
+      .kpi-grid { grid-template-columns: 1fr !important; }
+      .kpi-cell.primary .kpi-val { font-size: 30px; }
+      .container { padding: 14px 14px 32px; gap: 14px; }
+    }
+
     @media (max-width: 768px), (pointer: coarse) {
       button,
       .seg-btn,
@@ -619,7 +833,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">QUANT · v2</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <h1>Crypto AI Trader</h1>
       <span class="brand-sep">/</span>
       <span class="brand-desc">多策略组合风控终端</span>
@@ -695,43 +909,6 @@
         <span id="alert-macro-pill" class="badge b-neu">48H 无高影响宏观事件</span>
       </div>
       <div id="alert-items" class="alert-items" style="display:none;"></div>
-    </section>
-
-    <!-- OKX 统一全仓执行网关 -->
-    <section id="okx-gw-panel" class="panel">
-      <div class="panel-head">
-        <div class="panel-head-left">
-          <h2>OKX 统一全仓执行网关</h2>
-          <span class="panel-sub">单一全仓净持仓（Net Mode）· 策略子账本净额轧差与交易所端兜底止损</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="okx-gw-mode-badge" class="badge b-neu">--</span>
-          <span id="okx-gw-status-badge" class="badge badge-off">--</span>
-          <span id="okx-gw-sync-ts" class="num muted" style="font-size:11px;">--</span>
-        </div>
-      </div>
-      <div id="okx-gw-strip" class="okx-strip">
-        <div class="okx-cell"><span class="muted">LOADING OKX GATEWAY...</span></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">合约标的</th>
-              <th scope="col" class="r">目标净张数 / 名义</th>
-              <th scope="col" class="r">OKX 实持张数</th>
-              <th scope="col" class="r">开仓均价 / 标记价</th>
-              <th scope="col" class="r">未实现盈亏</th>
-              <th scope="col" class="r">交易所端条件止损</th>
-              <th scope="col">对账状态</th>
-            </tr>
-          </thead>
-          <tbody id="okx-gw-body">
-            <tr><td colspan="7" class="empty-row">LOADING OKX POSITIONS...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="okx-gw-actions" class="okx-actions"></div>
     </section>
 
     <!-- 组合目标配比条 (Allocation Strip) -->
@@ -830,6 +1007,47 @@
         </table>
       </div>
     </section>
+
+    <!-- OKX 统一全仓执行网关 -->
+    <section id="okx-gw-panel" class="panel">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <h2>OKX 统一全仓执行网关</h2>
+          <span class="panel-sub">单一全仓净持仓（Net Mode）· 策略子账本净额轧差与交易所端兜底止损</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="okx-gw-mode-badge" class="badge b-neu">--</span>
+          <span id="okx-gw-status-badge" class="badge badge-off">--</span>
+          <span id="okx-gw-sync-ts" class="num muted" style="font-size:11px;">--</span>
+        </div>
+      </div>
+      <div id="okx-gw-strip" class="okx-strip">
+        <div class="okx-cell"><span class="muted">LOADING OKX GATEWAY...</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">合约标的</th>
+              <th scope="col" class="r">目标净张数 / 名义</th>
+              <th scope="col" class="r">OKX 实持张数</th>
+              <th scope="col" class="r">开仓均价 / 标记价</th>
+              <th scope="col" class="r">未实现盈亏</th>
+              <th scope="col" class="r">交易所端条件止损</th>
+              <th scope="col">对账状态</th>
+            </tr>
+          </thead>
+          <tbody id="okx-gw-body">
+            <tr><td colspan="7" class="empty-row">LOADING OKX POSITIONS...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="okx-actions-drawer">
+        <summary>最近网关执行日志（OKX 订单 / 止损同步明细）</summary>
+        <div id="okx-gw-actions" class="okx-actions"></div>
+      </details>
+    </section>
+
 
     <!-- 组合风控红线 & 实跑 vs 回测基线对账 -->
     <section class="panel">
