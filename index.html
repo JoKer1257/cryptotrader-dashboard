@@ -10,14 +10,20 @@
       --bg-canvas: #07090D;
       --bg-panel: #0C1017;
       --bg-header: #111621;
-      --bg-hover: #161D2B;
-      --line-hair: #1B2230;
-      --line-focus: #2D374B;
+      --bg-hover: #172030;
+      --bg-input: #0A0E15;
+      --line-hair: #1E2738;
+      --line-focus: #334155;
 
-      /* 文字层级 */
+      /* 文字层级 (WCAG AA >= 4.5:1) */
       --text-1: #F1F5F9;
-      --text-2: #94A3B8;
-      --text-3: #475569;
+      --text-2: #A3B3C6;
+      --text-3: #8294AC;
+      --accent: #38BDF8;
+      --focus-ring: #38BDF8;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 160ms;
+      --dur-base: 200ms;
 
       /* 金融语义与策略专属色盘 (Allocation / Chart / Table 1:1 绑定) */
       --up: #10B981;
@@ -31,13 +37,13 @@
       --warn-bd: rgba(245, 158, 11, 0.26);
 
       --c-port: #F8FAFC;
-      --c-equal: #94A3B8;
+      --c-equal: #A3B3C6;
       --c-c5: #38BDF8;
       --c-s4: #A78BFA;
       --c-mr3: #34D399;
       --c-s6: #FBBF24;
       --c-s7: #FB923C;
-      --c-m4: #475569;
+      --c-m4: #7C8DA3;
 
       --radius: 4px;
       --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -45,8 +51,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      color-scheme: dark;
+      scrollbar-gutter: stable;
+    }
     body {
       background: var(--bg-canvas);
+      overflow-x: clip;
       color: var(--text-1);
       font-family: var(--font-sans);
       font-size: 13px;
@@ -136,13 +147,18 @@
       border-radius: var(--radius);
       font-size: 12px;
       font-weight: 500;
-      transition: all 0.14s ease;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     button:hover { background: var(--bg-hover); border-color: var(--c-c5); color: #fff; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.pill { font-family: var(--font-mono); font-weight: 500; }
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
 
     .container {
       max-width: 1440px;
@@ -171,11 +187,10 @@
       align-items: center;
       gap: 10px;
     }
-    .desk-kicker {
-      font-size: 11px;
+    .section-label {
+      font-size: 11.5px;
       font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.2px;
       color: var(--text-2);
     }
     .seg-group {
@@ -230,7 +245,6 @@
     .kpi-label {
       font-size: 11px;
       color: var(--text-2);
-      text-transform: uppercase;
       letter-spacing: 0.45px;
       display: flex;
       align-items: center;
@@ -264,8 +278,8 @@
       overflow: hidden;
       gap: 2px;
     }
-    .ls-bar-long { height: 100%; background: var(--up); transition: width 0.25s ease; }
-    .ls-bar-short { height: 100%; background: var(--down); transition: width 0.25s ease; }
+    .ls-bar-long { height: 100%; background: var(--up); transition: width var(--dur-base) var(--ease-out); }
+    .ls-bar-short { height: 100%; background: var(--down); transition: width var(--dur-base) var(--ease-out); }
 
     /* 3. 组合目标配比条 (Allocation Strip) */
     .alloc-bar-wrap {
@@ -295,7 +309,7 @@
       gap: 2px;
       background: var(--bg-header);
     }
-    .alloc-seg { height: 100%; transition: width 0.3s ease; }
+    .alloc-seg { height: 100%; transition: width var(--dur-base) var(--ease-out); }
 
     /* 4. 终端面板 (发丝边框 4px 微圆角) */
     .panel {
@@ -364,7 +378,7 @@
       align-items: center;
       padding: 4px 16px 2px;
       border-top: 1px solid var(--line-hair);
-      font-size: 10.5px;
+      font-size: 11px;
       font-family: var(--font-mono);
       color: var(--text-2);
       letter-spacing: 0.4px;
@@ -389,7 +403,7 @@
     .chart-tooltip.show { display: block; }
     .ct-time {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-2);
       padding-bottom: 5px;
       margin-bottom: 5px;
@@ -424,9 +438,9 @@
       flex-direction: column;
       gap: 2px;
     }
-    .qm-label { font-size: 10px; font-family: var(--font-mono); color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; }
+    .qm-label { font-size: 11px; font-family: var(--font-mono); color: var(--text-2); letter-spacing: 0.2px; }
     .qm-val { font-size: 14px; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .qm-sub { font-size: 10.5px; color: var(--text-3); font-family: var(--font-mono); }
+    .qm-sub { font-size: 11px; color: var(--text-3); font-family: var(--font-mono); }
 
     /* 5. 专业高密度数据表格 */
     .table-wrap { overflow-x: auto; }
@@ -440,7 +454,6 @@
       border-bottom: 1px solid var(--line-hair);
       background: rgba(17, 22, 33, 0.55);
       white-space: nowrap;
-      text-transform: uppercase;
       letter-spacing: 0.35px;
     }
     th.r, td.r { text-align: right; }
@@ -464,7 +477,7 @@
       gap: 4px;
       padding: 2px 6px;
       border-radius: 3px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       font-family: var(--font-mono);
       white-space: nowrap;
@@ -549,7 +562,7 @@
       overflow: hidden;
       border: 1px solid var(--line-hair);
     }
-    .dd-meter-fill { height: 100%; background: var(--up); transition: width 0.25s ease; }
+    .dd-meter-fill { height: 100%; background: var(--up); transition: width var(--dur-base) var(--ease-out); }
     .dd-meter-fill.warn { background: var(--warn); }
     .dd-meter-fill.critical { background: var(--down); }
 
@@ -579,6 +592,28 @@
       gap: 8px;
       border-top: 1px solid var(--line-hair);
     }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      button,
+      .seg-btn,
+      .legend-btn {
+        min-height: 48px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .seg-group {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -591,19 +626,19 @@
     </div>
     <div class="status-bar">
       <div id="pill-engines" class="pill"><i class="dot-live"></i><span class="num">ENGINE --/--</span></div>
-      <div id="pill-okx-gw" class="pill num" style="cursor:pointer;" onclick="setTotalMode('okx'); document.getElementById('okx-gw-panel')?.scrollIntoView({behavior:'smooth', block:'start'});"><span id="okx-gw-pill-text">OKX GW --</span></div>
-      <div id="pill-fresh" class="pill num"><span id="fresh-text">SYNC LOADING...</span></div>
-      <button id="btn-refresh" onclick="loadSnapshot(true)">↻ 刷新快照</button>
+      <button id="pill-okx-gw" type="button" class="pill num" onclick="setTotalMode('okx'); document.getElementById('okx-gw-panel')?.scrollIntoView({behavior:'smooth', block:'start'});"><span id="okx-gw-pill-text">OKX GW --</span></button>
+      <div id="pill-fresh" class="pill num" role="status" aria-live="polite"><span id="fresh-text">SYNC LOADING...</span></div>
+      <button type="button" id="btn-refresh" onclick="loadSnapshot(true)">↻ 刷新快照</button>
     </div>
   </header>
 
   <main class="container">
     <div class="desk-toolbar">
-      <span class="desk-kicker">PORTFOLIO RISK &amp; NAV TELEMETRY · 10M AUTO-SYNC</span>
-      <div class="seg-group" id="port-total-mode">
-        <button class="seg-btn active" data-mode="okx" onclick="setTotalMode('okx')">OKX 模拟实盘</button>
-        <button class="seg-btn" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (C5/S4/MR3)</button>
-        <button class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">模拟账户合计</button>
+      <span class="section-label">组合净值与风控遥测 · 每 10 分钟自动同步</span>
+      <div class="seg-group" id="port-total-mode" role="group" aria-label="总权益口径切换">
+        <button type="button" class="seg-btn active" data-mode="okx" onclick="setTotalMode('okx')">OKX 模拟实盘</button>
+        <button type="button" class="seg-btn" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (C5/S4/MR3)</button>
+        <button type="button" class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">模拟账户合计</button>
       </div>
     </div>
 
@@ -654,7 +689,7 @@
     <section id="alert-strip" class="alert-strip">
       <div class="alert-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="desk-kicker">HEALTH &amp; RISK MONITOR</span>
+          <span class="section-label">策略健康度与风险监控</span>
           <span id="alert-summary-text" style="font-size:12px; color:var(--text-1);">正在检查系统心跳与风控状态...</span>
         </div>
         <span id="alert-macro-pill" class="badge b-neu">48H 无高影响宏观事件</span>
@@ -682,13 +717,13 @@
         <table>
           <thead>
             <tr>
-              <th>合约标的</th>
-              <th class="r">目标净张数 / 名义</th>
-              <th class="r">OKX 实持张数</th>
-              <th class="r">开仓均价 / 标记价</th>
-              <th class="r">未实现盈亏</th>
-              <th class="r">交易所端条件止损</th>
-              <th>对账状态</th>
+              <th scope="col">合约标的</th>
+              <th scope="col" class="r">目标净张数 / 名义</th>
+              <th scope="col" class="r">OKX 实持张数</th>
+              <th scope="col" class="r">开仓均价 / 标记价</th>
+              <th scope="col" class="r">未实现盈亏</th>
+              <th scope="col" class="r">交易所端条件止损</th>
+              <th scope="col">对账状态</th>
             </tr>
           </thead>
           <tbody id="okx-gw-body">
@@ -702,7 +737,7 @@
     <!-- 组合目标配比条 (Allocation Strip) -->
     <section class="alloc-bar-wrap">
       <div class="alloc-meta">
-        <span class="desk-kicker">TARGET PORTFOLIO ALLOCATION · 推荐策略权重</span>
+        <span class="section-label">目标组合配置 · 推荐策略权重</span>
         <div id="alloc-items" class="alloc-items"></div>
       </div>
       <div id="alloc-track" class="alloc-track"></div>
@@ -716,8 +751,8 @@
           <span class="panel-sub">无新交易策略自动水平虚线延展至最新快照 · 悬停查看全策略对齐读数</span>
         </div>
         <div class="seg-group" id="port-chart-mode">
-          <button class="seg-btn active" data-mode="pct" onclick="setChartMode('pct')">收益率 (%)</button>
-          <button class="seg-btn" data-mode="usd" onclick="setChartMode('usd')">净值 (USDT)</button>
+          <button type="button" class="seg-btn active" data-mode="pct" onclick="setChartMode('pct')">收益率 (%)</button>
+          <button type="button" class="seg-btn" data-mode="usd" onclick="setChartMode('usd')">净值 (USDT)</button>
         </div>
       </div>
 
@@ -738,27 +773,27 @@
 
       <div class="quant-strip">
         <div class="quant-metric">
-          <span class="qm-label">PROFIT FACTOR · 盈亏比</span>
+          <span class="qm-label">盈亏比 (Profit Factor)</span>
           <span id="qm-pf" class="qm-val zero">--</span>
           <span id="qm-pf-sub" class="qm-sub">W/L 0 / 0</span>
         </div>
         <div class="quant-metric">
-          <span class="qm-label">EXPECTANCY · 单笔期望</span>
+          <span class="qm-label">单笔期望 (Expectancy)</span>
           <span id="qm-exp" class="qm-val zero">--</span>
           <span id="qm-exp-sub" class="qm-sub">基于已平仓样本</span>
         </div>
         <div class="quant-metric">
-          <span class="qm-label">WIN RATE · 历史胜率</span>
+          <span class="qm-label">历史胜率 (Win Rate)</span>
           <span id="qm-wr" class="qm-val zero">--</span>
           <span id="qm-wr-sub" class="qm-sub">净盈利 --</span>
         </div>
         <div class="quant-metric">
-          <span class="qm-label">PAYOFF RATIO · 均盈/均亏</span>
+          <span class="qm-label">均盈/均亏 (Payoff)</span>
           <span id="qm-payoff" class="qm-val zero">--</span>
           <span id="qm-payoff-sub" class="qm-sub">AvgW / AvgL</span>
         </div>
         <div class="quant-metric">
-          <span class="qm-label">EST. SHARPE · 夏普估算</span>
+          <span class="qm-label">夏普估算 (Est. Sharpe)</span>
           <span id="qm-sharpe" class="qm-val zero">--</span>
           <span id="qm-sharpe-sub" class="qm-sub">基于组合快照序列</span>
         </div>
@@ -778,15 +813,15 @@
         <table>
           <thead>
             <tr>
-              <th>策略 / 权重定位</th>
-              <th>心跳状态</th>
-              <th class="r">初始本金</th>
-              <th class="r">当前 MTM 净值</th>
-              <th class="r">累计收益</th>
-              <th class="r">浮动盈亏</th>
-              <th class="r">最大回撤</th>
-              <th class="r">持仓 / 平仓</th>
-              <th>最近成交通知</th>
+              <th scope="col">策略 / 权重定位</th>
+              <th scope="col">心跳状态</th>
+              <th scope="col" class="r">初始本金</th>
+              <th scope="col" class="r">当前 MTM 净值</th>
+              <th scope="col" class="r">累计收益</th>
+              <th scope="col" class="r">浮动盈亏</th>
+              <th scope="col" class="r">最大回撤</th>
+              <th scope="col" class="r">持仓 / 平仓</th>
+              <th scope="col">最近成交通知</th>
             </tr>
           </thead>
           <tbody id="strategies-body">
@@ -812,13 +847,13 @@
         <table>
           <thead>
             <tr>
-              <th>策略 / 回测样本</th>
-              <th>健康灯</th>
-              <th class="r">心跳延迟</th>
-              <th>回撤消耗 (实跑 / 回测 MDD)</th>
-              <th class="r">连亏 (当前/峰值/预警)</th>
-              <th class="r">实跑 PF · 胜率</th>
-              <th class="r">回测基线 (Sharpe · PF · 月频)</th>
+              <th scope="col">策略 / 回测样本</th>
+              <th scope="col">健康灯</th>
+              <th scope="col" class="r">心跳延迟</th>
+              <th scope="col">回撤消耗 (实跑 / 回测 MDD)</th>
+              <th scope="col" class="r">连亏 (当前/峰值/预警)</th>
+              <th scope="col" class="r">实跑 PF · 胜率</th>
+              <th scope="col" class="r">回测基线 (Sharpe · PF · 月频)</th>
             </tr>
           </thead>
           <tbody id="bench-body">
@@ -836,26 +871,26 @@
           <span class="panel-sub">实时标记价、名义敞口与止损保护</span>
         </div>
         <div class="filter-group" id="pos-filters">
-          <button class="filter-pill active" data-strategy="" onclick="setPosFilter('')">ALL</button>
-          <button class="filter-pill" data-strategy="C5" onclick="setPosFilter('C5')">C5</button>
-          <button class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
-          <button class="filter-pill" data-strategy="MR3" onclick="setPosFilter('MR3')">MR3</button>
-          <button class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
+          <button type="button" class="filter-pill active" data-strategy="" onclick="setPosFilter('')">ALL</button>
+          <button type="button" class="filter-pill" data-strategy="C5" onclick="setPosFilter('C5')">C5</button>
+          <button type="button" class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
+          <button type="button" class="filter-pill" data-strategy="MR3" onclick="setPosFilter('MR3')">MR3</button>
+          <button type="button" class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
         </div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>策略</th>
-              <th>标的</th>
-              <th>方向</th>
-              <th class="r">名义价值 / 数量</th>
-              <th class="r">开仓均价</th>
-              <th class="r">当前标记价</th>
-              <th class="r">未实现盈亏</th>
-              <th class="r">止损 / 保护模式</th>
-              <th class="r">开仓时间</th>
+              <th scope="col">策略</th>
+              <th scope="col">标的</th>
+              <th scope="col">方向</th>
+              <th scope="col" class="r">名义价值 / 数量</th>
+              <th scope="col" class="r">开仓均价</th>
+              <th scope="col" class="r">当前标记价</th>
+              <th scope="col" class="r">未实现盈亏</th>
+              <th scope="col" class="r">止损 / 保护模式</th>
+              <th scope="col" class="r">开仓时间</th>
             </tr>
           </thead>
           <tbody id="open-positions-body">
@@ -879,12 +914,12 @@
           <table>
             <thead>
               <tr>
-                <th>标的</th>
-                <th class="r">多头名义</th>
-                <th class="r">空头名义</th>
-                <th class="r">净敞口</th>
-                <th class="r">总敞口</th>
-                <th>来源策略</th>
+                <th scope="col">标的</th>
+                <th scope="col" class="r">多头名义</th>
+                <th scope="col" class="r">空头名义</th>
+                <th scope="col" class="r">净敞口</th>
+                <th scope="col" class="r">总敞口</th>
+                <th scope="col">来源策略</th>
               </tr>
             </thead>
             <tbody id="net-exposure-body">
@@ -906,12 +941,12 @@
           <table>
             <thead>
               <tr>
-                <th>平仓时间</th>
-                <th>策略 / 标的</th>
-                <th>方向</th>
-                <th class="r">入场 → 离场</th>
-                <th class="r">净盈亏</th>
-                <th>离场原因</th>
+                <th scope="col">平仓时间</th>
+                <th scope="col">策略 / 标的</th>
+                <th scope="col">方向</th>
+                <th scope="col" class="r">入场 → 离场</th>
+                <th scope="col" class="r">净盈亏</th>
+                <th scope="col">离场原因</th>
               </tr>
             </thead>
             <tbody id="closed-trades-body">
@@ -920,7 +955,7 @@
           </table>
         </div>
         <div class="panel-head" style="border-top:1px solid var(--line-hair); padding:8px 14px;">
-          <h2 style="font-size:11.5px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.4px;">CLOUD TELEMETRY LOG</h2>
+          <h2 style="font-size:12px; color:var(--text-2); letter-spacing:0.2px;">云端巡检遥测日志</h2>
         </div>
         <div id="events-list" class="event-list">
           <div class="empty-row">NO CLOUD EVENTS</div>
@@ -956,13 +991,13 @@
     /* 1:1 严格绑定 Allocation Strip / Chart / Table Swatches 的色盘 */
     const SERIES_META = [
       { key: 'combined_recommended', label: '推荐组合', shortLabel: '推荐组合', color: '#F8FAFC', width: 2.5, dash: '', isPrimary: true },
-      { key: 'combined_equal', label: '账户合计', shortLabel: '账户合计', color: '#94A3B8', width: 1.8, dash: '5,4', isPrimary: false },
+      { key: 'combined_equal', label: '账户合计', shortLabel: '账户合计', color: '#A3B3C6', width: 1.8, dash: '5,4', isPrimary: false },
       { key: 'C5', label: 'C5 点火', shortLabel: 'C5 点火', color: '#38BDF8', width: 2.0, dash: '' },
       { key: 'S4', label: 'S4 R2-nPOC', shortLabel: 'S4 卫星', color: '#A78BFA', width: 2.0, dash: '' },
       { key: 'MR3', label: 'MR3 震荡', shortLabel: 'MR3 震荡', color: '#34D399', width: 2.0, dash: '' },
       { key: 'S6', label: 'S6 趋势', shortLabel: 'S6 趋势', color: '#FBBF24', width: 2.0, dash: '' },
       { key: 'S7', label: 'S7 中性', shortLabel: 'S7 中性', color: '#FB923C', width: 1.8, dash: '' },
-      { key: 'M4', label: 'M4 (拟停)', shortLabel: 'M4 拟停', color: '#475569', width: 1.4, dash: '4,4' },
+      { key: 'M4', label: 'M4 (拟停)', shortLabel: 'M4 拟停', color: '#7C8DA3', width: 1.4, dash: '4,4' },
     ];
 
     const STRAT_COLORS = Object.fromEntries(SERIES_META.map(m => [m.key, m.color]));
@@ -1046,7 +1081,7 @@
 
     function stratColor(s) {
       const key = s === 'S4_R2_NPOC' ? 'S4' : s;
-      return STRAT_COLORS[key] || '#64748B';
+      return STRAT_COLORS[key] || '#8294AC';
     }
 
     function stratTag(s) {
@@ -1595,7 +1630,7 @@
                 <span class="num muted" style="font-size:11px;">上限 ${esc(m.cap)}</span>
               </div>
               <div class="dd-meter-track"><div class="dd-meter-fill ${fillCls}" style="width:${m.pct.toFixed(1)}%"></div></div>
-              <div class="num muted" style="font-size:10.5px;">${esc(m.sub)}</div>
+              <div class="num muted" style="font-size: 11px;">${esc(m.sub)}</div>
             </div>
           `;
         }).join('');
@@ -1851,13 +1886,13 @@
         const y = yFor(val);
         const isZero = isPct && Math.abs(val) < 1e-9;
         const lbl = isPct ? `${val > 0 ? '+' : ''}${val.toFixed(pctDigits)}%` : fmtNum(val, 0);
-        const stroke = isZero ? 'rgba(148, 163, 184, 0.45)' : '#1B2230';
+        const stroke = isZero ? 'rgba(148, 163, 184, 0.45)' : '#1E2738';
         const dash = isZero ? '5,4' : '2,4';
         const sw = isZero ? '1.2' : '1';
-        const txtFill = isZero ? '#CBD5E1' : '#475569';
+        const txtFill = isZero ? '#CBD5E1' : '#8294AC';
         return `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}" />
-          <text x="${padL - 9}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="${txtFill}" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(lbl)}</text>
+          <text x="${padL - 9}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="${txtFill}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(lbl)}</text>
         `;
       }).join('');
 
@@ -1912,7 +1947,7 @@
         const t = minT + frac * (maxT - minT);
         const x = padL + frac * plotW;
         const anchor = idx === 0 ? 'start' : (idx === 3 ? 'end' : 'middle');
-        return `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="${anchor}" fill="#475569" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(fmtBjtShort(t))}</text>`;
+        return `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="${anchor}" fill="#8294AC" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(fmtBjtShort(t))}</text>`;
       }).join('');
 
       const hoverDotsHtml = activeSeries.map(s =>
@@ -1984,10 +2019,10 @@
               <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.28" />
             </linearGradient>
           </defs>
-          <line x1="${padL}" y1="${ddPadT}" x2="${W - padR}" y2="${ddPadT}" stroke="#1B2230" stroke-width="1" />
-          <line x1="${padL}" y1="${ddH - ddPadB}" x2="${W - padR}" y2="${ddH - ddPadB}" stroke="#1B2230" stroke-dasharray="2,4" />
-          <text x="${padL - 9}" y="${ddPadT + 4}" text-anchor="end" fill="#475569" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0%</text>
-          <text x="${padL - 9}" y="${ddH - ddPadB + 3}" text-anchor="end" fill="#475569" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${ddFloor}%</text>
+          <line x1="${padL}" y1="${ddPadT}" x2="${W - padR}" y2="${ddPadT}" stroke="#1E2738" stroke-width="1" />
+          <line x1="${padL}" y1="${ddH - ddPadB}" x2="${W - padR}" y2="${ddH - ddPadB}" stroke="#1E2738" stroke-dasharray="2,4" />
+          <text x="${padL - 9}" y="${ddPadT + 4}" text-anchor="end" fill="#8294AC" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0%</text>
+          <text x="${padL - 9}" y="${ddH - ddPadB + 3}" text-anchor="end" fill="#8294AC" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${ddFloor}%</text>
           ${ddPathHtml}
           <line id="dd-crosshair" x1="${padL}" y1="${ddPadT}" x2="${padL}" y2="${ddH - ddPadB}" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1" stroke-dasharray="3,3" style="display:none;" />
         </svg>
@@ -2054,7 +2089,7 @@
             const mainTxt = isPct
               ? `${fmtSigned(sample.ret, '%', 2)} <span class="muted" style="font-weight:400;">($${fmtNum(sample.eq, 0)})</span>`
               : `$${fmtNum(sample.eq, 2)} <span class="${valCls}" style="font-weight:400;">(${fmtSigned(sample.ret, '%', 2)})</span>`;
-            const extTag = sample.isExtended ? ' <span class="zero" style="font-size:10px;">延展</span>' : '';
+            const extTag = sample.isExtended ? ' <span class="zero" style="font-size: 11px;">延展</span>' : '';
             return `
               <div class="ct-row">
                 <span class="ct-name"><i class="swatch" style="background:${meta.color}; height:10px;"></i>${esc(meta.shortLabel)}${extTag}</span>
@@ -2210,6 +2245,15 @@
 
     loadSnapshot(false);
     setInterval(() => loadSnapshot(false), 60000);
+
+    function syncPressedStates() {
+      document.querySelectorAll('.seg-btn, .legend-btn').forEach(btn => {
+        const isPressed = btn.classList.contains('active') || (btn.classList.contains('legend-btn') && !btn.classList.contains('muted-series'));
+        btn.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', () => requestAnimationFrame(syncPressedStates));
+    window.addEventListener('DOMContentLoaded', syncPressedStates);
   </script>
 </body>
 </html>
