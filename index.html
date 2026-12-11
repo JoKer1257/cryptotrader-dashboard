@@ -1033,7 +1033,7 @@
               <th scope="col" class="r">OKX 实持张数</th>
               <th scope="col" class="r">开仓均价 / 标记价</th>
               <th scope="col" class="r">未实现盈亏</th>
-              <th scope="col" class="r">交易所端条件止损</th>
+              <th scope="col" class="r">交易所止损 / 止盈挂单</th>
               <th scope="col">对账状态</th>
             </tr>
           </thead>
@@ -1085,8 +1085,8 @@
     <section class="panel">
       <div class="panel-head">
         <div class="panel-head-left">
-          <h2>全策略活跃持仓明细</h2>
-          <span class="panel-sub">实时标记价、名义敞口与止损保护</span>
+          <h2 id="pos-title">全策略活跃持仓明细</h2>
+          <span class="panel-sub" id="pos-sub">实时标记价、名义敞口与止损保护</span>
         </div>
         <div class="filter-group" id="pos-filters">
           <button type="button" class="filter-pill active" data-strategy="" onclick="setPosFilter('')">ALL</button>
@@ -1587,8 +1587,9 @@
           closedWrap.innerHTML = `日损 <span class="num">${fmtNum(cb.daily_loss_pct, 2)}%</span>`;
         }
         const stopsCnt = Number(gw.active_stops_count ?? 0);
+        const tpsCnt = Number(gw.active_tps_count ?? 0);
         const wrEl = document.getElementById('kpi-wr');
-        wrEl.textContent = `兜底止损 ${stopsCnt} 笔`;
+        wrEl.textContent = `止损 ${stopsCnt} · 止盈 ${tpsCnt}`;
         if (okxOpenCnt > 0 && stopsCnt >= okxOpenCnt) wrEl.className = 'num pos';
         else if (okxOpenCnt > 0) wrEl.className = 'num warn';
         else wrEl.className = 'num zero';
@@ -1970,8 +1971,8 @@
           <span class="qm-sub">MgnRatio ${esc(mgnTxt)}</span>
         </div>
         <div class="okx-cell">
-          <span class="qm-label">实持净仓 / 交易所兜底止损</span>
-          <span class="qm-val">${gw.open_positions_count ?? 0} 仓 / ${gw.active_stops_count ?? 0} 止损</span>
+          <span class="qm-label">实持净仓 / 止损 &amp; 止盈挂单</span>
+          <span class="qm-val">${gw.open_positions_count ?? 0} 仓 / ${gw.active_stops_count ?? 0} 止损 · ${gw.active_tps_count ?? 0} 止盈</span>
           <span class="qm-sub">Net Mode · Cross ${esc(levTxt)}</span>
         </div>
         <div class="okx-cell">
@@ -2004,7 +2005,10 @@
               <td class="r num" style="font-weight:700;">${esc(r.actual_contracts)} 张</td>
               <td class="r num">${r.avg_px ? fmtPrice(r.avg_px) : '--'} / ${r.mark_px ? fmtPrice(r.mark_px) : '--'}</td>
               <td class="r num ${pnlClass(r.upl)}">${fmtSigned(r.upl, ' U', 2)}</td>
-              <td class="r num ${r.stop_trigger_px ? 'neg' : 'zero'}">${esc(slTxt)}</td>
+              <td class="r num" style="font-size:12px;">
+                <div class="${r.stop_trigger_px ? 'neg' : 'zero'}">${r.stop_trigger_px ? `SL ${fmtPrice(r.stop_trigger_px)}` : '--'}</div>
+                <div class="${r.tp_px ? 'pos' : 'muted'}">${r.tp_px ? `TP ${fmtPrice(r.tp_px)} (限价)` : '--'}</div>
+              </td>
               <td>${syncBadge}</td>
             </tr>
           `;
@@ -2352,6 +2356,70 @@
     function renderPositions() {
       const p = state.data;
       const tbody = document.getElementById('open-positions-body');
+      const titleEl = document.getElementById('pos-title');
+      const subEl = document.getElementById('pos-sub');
+      const isOkx = state.totalMode === 'okx' && !!p.okx_gateway;
+      if (isOkx) {
+        const gw = p.okx_gateway;
+        const isLive = String(gw.mode || '').toUpperCase() === 'LIVE';
+        if (titleEl) titleEl.textContent = isLive ? 'OKX 实盘活跃持仓明细' : 'OKX 模拟实盘活跃持仓明细';
+        if (subEl) subEl.textContent = 'OKX 真实成交均价、实时浮盈与交易所端止损 / 止盈挂单';
+        const gwEq = Number(gw.account_equity_usdt || 0);
+        const stratPos = p.open_positions || [];
+        const liveRows = (Array.isArray(gw.positions) ? gw.positions : [])
+          .filter(r => Math.abs(Number(r.actual_contracts || 0)) > 1e-9)
+          .map(r => {
+            const sym = String(r.inst_id || '').replace(/-USDT-SWAP$/i, 'USDT');
+            const matched = stratPos.filter(sp => String(sp.symbol || '').toUpperCase() === sym.toUpperCase());
+            const strats = [...new Set(matched.map(sp => sp.strategy).filter(Boolean))];
+            return { r, sym, matched, strats };
+          })
+          .filter(item => !state.posFilter || item.strats.includes(state.posFilter));
+        if (!liveRows.length) {
+          tbody.innerHTML = '<tr><td colspan="9" class="empty-row">FLAT · 当前 OKX 实盘无活跃持仓</td></tr>';
+          return;
+        }
+        tbody.innerHTML = liveRows.map(({ r, sym, matched, strats }) => {
+          const actNum = Number(r.actual_contracts || 0);
+          const tgtNum = Number(r.target_contracts || 0);
+          const dir = actNum > 0 ? 'LONG' : 'SHORT';
+          const estNot = Math.abs(tgtNum) > 1e-9 ? Math.abs(Number(r.target_notional_usdt || 0) * (actNum / tgtNum)) : 0;
+          const weightPct = gwEq > 0 ? (estNot / gwEq) * 100 : 0;
+          const upnl = Number(r.upl || 0);
+          const upnlPct = estNot > 0 ? (upnl / estNot) * 100 : 0;
+          const lev = (gw.leverage_by_inst || {})[r.inst_id] || gw.target_leverage || 5;
+          const stratCell = strats.length
+            ? strats.map(s => stratTag(s)).join(' ')
+            : '<span class="badge badge-live">OKX</span>';
+          const openedAt = matched.map(sp => sp.opened_at).filter(Boolean).sort()[0] || gw.updated_at_utc;
+          return `
+            <tr>
+              <td>${stratCell}</td>
+              <td class="num" style="font-weight:700;">${esc(sym)}</td>
+              <td>${dirBadge(dir)}</td>
+              <td class="r num" style="font-size:12px;">
+                <div>$${fmtNum(estNot, 1)} <span class="muted">(${fmtNum(weightPct, 1)}%)</span></div>
+                <div class="muted">${esc(r.actual_contracts)} 张 · Cross ${esc(lev)}x</div>
+              </td>
+              <td class="r num">${r.avg_px ? fmtPrice(r.avg_px) : '--'}</td>
+              <td class="r num">${r.mark_px ? fmtPrice(r.mark_px) : '--'}</td>
+              <td class="r num ${pnlClass(upnl)}">
+                <div style="font-weight:600;">${fmtSigned(upnl, ' U', 2)}</div>
+                <div style="font-size:11px;">${fmtSigned(upnlPct, '%', 2)}</div>
+              </td>
+              <td class="r num" style="font-size:12px;">
+                <div class="${r.stop_trigger_px ? 'neg' : 'zero'}">${r.stop_trigger_px ? `SL ${fmtPrice(r.stop_trigger_px)}` : '无止损'}</div>
+                <div class="${r.tp_px ? 'pos' : 'muted'}">${r.tp_px ? `TP ${fmtPrice(r.tp_px)} (限价)` : '无挂单止盈'}</div>
+              </td>
+              <td class="r num muted" style="font-size:11.5px;">${esc(fmtBjt(openedAt))}</td>
+            </tr>
+          `;
+        }).join('');
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = '全策略信号持仓明细（模拟账本）';
+      if (subEl) subEl.textContent = '$10,000 基准策略信号源 · 标记价、名义敞口与止损 / 止盈';
       const list = (p.open_positions || []).filter(item =>
         !state.posFilter || item.strategy === state.posFilter
       );
@@ -2379,7 +2447,7 @@
             </td>
             <td class="r num" style="font-size:12px;">
               <div class="${pos.stop_loss ? 'neg' : 'zero'}">${pos.stop_loss ? `SL ${fmtPrice(pos.stop_loss)}` : '无止损'}</div>
-              <div class="muted">${esc(pos.stop_mode || '--')}</div>
+              <div class="${pos.take_profit ? 'pos' : 'muted'}">${pos.take_profit ? `TP ${fmtPrice(pos.take_profit)}` : esc(pos.stop_mode || '--')}</div>
             </td>
             <td class="r num muted" style="font-size:11.5px;">${esc(fmtBjt(pos.opened_at))}</td>
           </tr>
