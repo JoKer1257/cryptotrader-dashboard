@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:52:01+00:00",
+  "generated_at": "2026-12-11T03:02:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -20,7 +20,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T02:01:01+00:00",
+      "updated_at": "2026-12-11T03:01:01+00:00",
       "latest_event": null,
       "extra": {
         "cg_degraded_symbols": []
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.0,
+        "heartbeat_age_min": 1.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,7 +73,7 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T02:52:00+00:00",
+      "updated_at": "2026-12-11T03:02:01+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
       "benchmark": {
@@ -124,7 +124,7 @@
       "win_count": 1,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T02:00:30+00:00",
+      "updated_at": "2026-12-11T03:00:30+00:00",
       "latest_event": "[2026-12-09T20:00:00Z] CLOSE SOL SHORT (tp_mid20) @ 60.635 | PnL=+150.48 USDT (+3.31%)",
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.5,
+        "heartbeat_age_min": 1.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.6,
         "dd_status": "ok",
@@ -175,7 +175,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T02:00:54+00:00",
+      "updated_at": "2026-12-11T03:00:54+00:00",
       "latest_event": null,
       "extra": {},
       "benchmark": {
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.1,
+        "heartbeat_age_min": 1.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -789,6 +789,11 @@
         "recorded_at": "2026-12-11T02:01:01+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T03:01:01+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
       }
     ],
     "S4": [
@@ -818,7 +823,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-11T02:52:00+00:00",
+        "recorded_at": "2026-12-11T03:02:01+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -1273,6 +1278,11 @@
         "recorded_at": "2026-12-11T02:00:30+00:00",
         "equity_usdt": 10150.48,
         "return_pct": 1.5
+      },
+      {
+        "recorded_at": "2026-12-11T03:00:30+00:00",
+        "equity_usdt": 10150.48,
+        "return_pct": 1.5
       }
     ],
     "S6": [
@@ -1723,6 +1733,11 @@
       },
       {
         "recorded_at": "2026-12-11T02:00:54+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T03:00:54+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -3106,7 +3121,22 @@
         "return_pct": 2.25
       },
       {
-        "recorded_at": "2026-12-11T02:52:00+00:00",
+        "recorded_at": "2026-12-11T03:00:30+00:00",
+        "equity_usdt": 40901.73,
+        "return_pct": 2.25
+      },
+      {
+        "recorded_at": "2026-12-11T03:00:54+00:00",
+        "equity_usdt": 40901.73,
+        "return_pct": 2.25
+      },
+      {
+        "recorded_at": "2026-12-11T03:01:01+00:00",
+        "equity_usdt": 40901.73,
+        "return_pct": 2.25
+      },
+      {
+        "recorded_at": "2026-12-11T03:02:01+00:00",
         "equity_usdt": 40901.73,
         "return_pct": 2.25
       }
@@ -4488,7 +4518,22 @@
         "return_pct": 3.31
       },
       {
-        "recorded_at": "2026-12-11T02:52:00+00:00",
+        "recorded_at": "2026-12-11T03:00:30+00:00",
+        "equity_usdt": 10330.65,
+        "return_pct": 3.31
+      },
+      {
+        "recorded_at": "2026-12-11T03:00:54+00:00",
+        "equity_usdt": 10330.65,
+        "return_pct": 3.31
+      },
+      {
+        "recorded_at": "2026-12-11T03:01:01+00:00",
+        "equity_usdt": 10330.65,
+        "return_pct": 3.31
+      },
+      {
+        "recorded_at": "2026-12-11T03:02:01+00:00",
         "equity_usdt": 10330.65,
         "return_pct": 3.31
       }
@@ -4663,6 +4708,11 @@
         "recorded_at": "2026-12-11T02:29:29+00:00",
         "equity_usdt": 3004.14,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T02:59:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
       }
     ]
   },
@@ -4745,7 +4795,7 @@
   "okx_gateway": {
     "mode": "live",
     "status": "OK",
-    "updated_at_utc": "2026-12-11T02:51:29+00:00",
+    "updated_at_utc": "2026-12-11T03:01:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
@@ -4771,7 +4821,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 46802.0,
+        "mark_px": 46408.5,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -4786,7 +4836,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1448.01,
+        "mark_px": 1438.16,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -4801,7 +4851,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 57.88,
+        "mark_px": 57.47,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
