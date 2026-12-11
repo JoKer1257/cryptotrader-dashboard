@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:52:01+00:00",
+  "generated_at": "2026-12-11T05:02:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -20,7 +20,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T04:01:01+00:00",
+      "updated_at": "2026-12-11T05:01:01+00:00",
       "latest_event": null,
       "extra": {
         "cg_degraded_symbols": []
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.0,
+        "heartbeat_age_min": 1.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,7 +73,7 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T04:51:58+00:00",
+      "updated_at": "2026-12-11T05:01:58+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
       "benchmark": {
@@ -115,16 +115,16 @@
       "exchange": "OKX_PUBLIC_PAPER",
       "initial_equity": 10000.0,
       "realized_equity": 10146.92,
-      "equity_usdt": 10146.24,
-      "return_pct": 1.46,
-      "unrealized_pnl_usdt": -0.68,
+      "equity_usdt": 10144.19,
+      "return_pct": 1.44,
+      "unrealized_pnl_usdt": -2.73,
       "max_dd_pct": 0.07,
       "open_positions_count": 1,
       "closed_trades_count": 1,
       "win_count": 1,
       "loss_count": 0,
-      "gross_notional_usdt": 3953.25,
-      "updated_at": "2026-12-11T04:00:30+00:00",
+      "gross_notional_usdt": 3951.2,
+      "updated_at": "2026-12-11T05:00:30+00:00",
       "latest_event": "[2026-12-11T04:00:00Z] OPEN SOL LONG @ 57.940 | SL=56.453 | TP=60.415 | ADX=24.6 ER=0.11 | slip=-1.7bp | Not=$3,954",
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.5,
+        "heartbeat_age_min": 1.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.6,
         "dd_status": "ok",
@@ -175,7 +175,7 @@
       "win_count": 0,
       "loss_count": 0,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-11T04:00:55+00:00",
+      "updated_at": "2026-12-11T05:00:55+00:00",
       "latest_event": null,
       "extra": {},
       "benchmark": {
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 51.1,
+        "heartbeat_age_min": 1.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -261,15 +261,15 @@
       "symbol": "SOLUSDT",
       "direction": "LONG",
       "qty": 68.241779,
-      "notional_usdt": 3953.25,
+      "notional_usdt": 3951.2,
       "entry_price": 57.94,
-      "mark_price": 57.93,
-      "unrealized_pnl_usdt": -0.68,
-      "unrealized_pnl_pct": -0.02,
+      "mark_price": 57.9,
+      "unrealized_pnl_usdt": -2.73,
+      "unrealized_pnl_pct": -0.07,
       "stop_loss": 56.452571,
       "stop_mode": "PAPER_SERVER_MIRROR",
       "adds": 0,
-      "weight_pct": 38.96,
+      "weight_pct": 38.95,
       "opened_at": "2026-12-11T04:00:00+00:00"
     }
   ],
@@ -348,15 +348,15 @@
   "net_exposure": [
     {
       "symbol": "SOLUSDT",
-      "long_notional": 3953.25,
+      "long_notional": 3951.2,
       "short_notional": 0.0,
-      "net_notional": 3953.25,
-      "gross_notional": 3953.25,
+      "net_notional": 3951.2,
+      "gross_notional": 3951.2,
       "contributors": [
         {
           "strategy": "MR3",
           "direction": "LONG",
-          "notional_usdt": 3953.25
+          "notional_usdt": 3951.2
         }
       ]
     }
@@ -836,6 +836,11 @@
         "recorded_at": "2026-12-11T04:01:01+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:01+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
       }
     ],
     "S4": [
@@ -865,7 +870,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-11T04:51:58+00:00",
+        "recorded_at": "2026-12-11T05:01:58+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -1330,6 +1335,11 @@
         "recorded_at": "2026-12-11T04:00:30+00:00",
         "equity_usdt": 10146.24,
         "return_pct": 1.46
+      },
+      {
+        "recorded_at": "2026-12-11T05:00:30+00:00",
+        "equity_usdt": 10144.19,
+        "return_pct": 1.44
       }
     ],
     "S6": [
@@ -1790,6 +1800,11 @@
       },
       {
         "recorded_at": "2026-12-11T04:00:55+00:00",
+        "equity_usdt": 10000.0,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T05:00:55+00:00",
         "equity_usdt": 10000.0,
         "return_pct": 0.0
       }
@@ -3203,8 +3218,23 @@
         "return_pct": 2.24
       },
       {
-        "recorded_at": "2026-12-11T04:51:58+00:00",
-        "equity_usdt": 40897.49,
+        "recorded_at": "2026-12-11T05:00:30+00:00",
+        "equity_usdt": 40895.44,
+        "return_pct": 2.24
+      },
+      {
+        "recorded_at": "2026-12-11T05:00:55+00:00",
+        "equity_usdt": 40895.44,
+        "return_pct": 2.24
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:01+00:00",
+        "equity_usdt": 40895.44,
+        "return_pct": 2.24
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:58+00:00",
+        "equity_usdt": 40895.44,
         "return_pct": 2.24
       }
     ],
@@ -4615,9 +4645,24 @@
         "return_pct": 3.29
       },
       {
-        "recorded_at": "2026-12-11T04:51:58+00:00",
-        "equity_usdt": 10328.75,
-        "return_pct": 3.29
+        "recorded_at": "2026-12-11T05:00:30+00:00",
+        "equity_usdt": 10327.82,
+        "return_pct": 3.28
+      },
+      {
+        "recorded_at": "2026-12-11T05:00:55+00:00",
+        "equity_usdt": 10327.82,
+        "return_pct": 3.28
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:01+00:00",
+        "equity_usdt": 10327.82,
+        "return_pct": 3.28
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:58+00:00",
+        "equity_usdt": 10327.82,
+        "return_pct": 3.28
       }
     ],
     "okx_live": [
@@ -5060,6 +5105,56 @@
         "recorded_at": "2026-12-11T04:51:29+00:00",
         "equity_usdt": 3004.14,
         "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:52:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:53:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:54:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:55:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:56:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:57:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:58:28+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T04:59:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T05:00:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
+      },
+      {
+        "recorded_at": "2026-12-11T05:01:29+00:00",
+        "equity_usdt": 3004.14,
+        "return_pct": 0.0
       }
     ]
   },
@@ -5068,13 +5163,13 @@
     "total_strategies_count": 6,
     "equal": {
       "initial_equity": 40000.0,
-      "equity_usdt": 40897.49,
+      "equity_usdt": 40895.44,
       "return_pct": 2.24,
-      "unrealized_pnl_usdt": -0.68,
-      "long_notional_usdt": 3953.25,
+      "unrealized_pnl_usdt": -2.73,
+      "long_notional_usdt": 3951.2,
       "short_notional_usdt": 0,
-      "net_notional_usdt": 3953.25,
-      "gross_notional_usdt": 3953.25,
+      "net_notional_usdt": 3951.2,
+      "gross_notional_usdt": 3951.2,
       "open_positions_count": 1,
       "closed_trades_count": 5,
       "win_count": 4,
@@ -5088,13 +5183,13 @@
         "MR3": 45.0
       },
       "initial_equity": 10000.0,
-      "equity_usdt": 10328.75,
-      "return_pct": 3.29,
-      "unrealized_pnl_usdt": -0.31,
-      "long_notional_usdt": 1778.96,
+      "equity_usdt": 10327.82,
+      "return_pct": 3.28,
+      "unrealized_pnl_usdt": -1.23,
+      "long_notional_usdt": 1778.04,
       "short_notional_usdt": 0.0,
-      "net_notional_usdt": 1778.96,
-      "gross_notional_usdt": 1778.96,
+      "net_notional_usdt": 1778.04,
+      "gross_notional_usdt": 1778.04,
       "open_positions_count": 1,
       "closed_trades_count": 5,
       "max_drawdown_pct": 0.43
@@ -5151,7 +5246,7 @@
   "okx_gateway": {
     "mode": "live",
     "status": "DRIFT",
-    "updated_at_utc": "2026-12-11T04:51:29+00:00",
+    "updated_at_utc": "2026-12-11T05:01:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
@@ -5177,7 +5272,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 46723.4,
+        "mark_px": 46790.5,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -5192,7 +5287,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1452.97,
+        "mark_px": 1453.92,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -5205,9 +5300,9 @@
         "inst_id": "SOL-USDT-SWAP",
         "target_contracts": "9.09",
         "actual_contracts": "0",
-        "target_notional_usdt": 526.13,
+        "target_notional_usdt": 527.22,
         "avg_px": null,
-        "mark_px": 57.88,
+        "mark_px": 58.0,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
