@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:22:01+00:00",
+  "generated_at": "2026-12-13T23:32:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.0,
+        "heartbeat_age_min": 31.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,7 +73,7 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-13T23:21:57+00:00",
+      "updated_at": "2026-12-13T23:31:57+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
       "benchmark": {
@@ -144,7 +144,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.5,
+        "heartbeat_age_min": 31.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 12.6,
         "dd_status": "ok",
@@ -195,7 +195,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 21.1,
+        "heartbeat_age_min": 31.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -1223,7 +1223,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-13T23:21:57+00:00",
+        "recorded_at": "2026-12-13T23:31:57+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -5246,7 +5246,7 @@
         "return_pct": 2.06
       },
       {
-        "recorded_at": "2026-12-13T23:21:57+00:00",
+        "recorded_at": "2026-12-13T23:31:57+00:00",
         "equity_usdt": 40825.23,
         "return_pct": 2.06
       }
@@ -7668,7 +7668,7 @@
         "return_pct": 2.96
       },
       {
-        "recorded_at": "2026-12-13T23:21:57+00:00",
+        "recorded_at": "2026-12-13T23:31:57+00:00",
         "equity_usdt": 10296.23,
         "return_pct": 2.96
       }
@@ -11343,6 +11343,11 @@
         "recorded_at": "2026-12-13T22:52:29+00:00",
         "equity_usdt": 3001.76,
         "return_pct": -0.08
+      },
+      {
+        "recorded_at": "2026-12-13T23:22:29+00:00",
+        "equity_usdt": 3000.42,
+        "return_pct": -0.12
       }
     ]
   },
@@ -11425,23 +11430,23 @@
   "okx_gateway": {
     "mode": "live",
     "status": "OK",
-    "updated_at_utc": "2026-12-13T23:21:29+00:00",
+    "updated_at_utc": "2026-12-13T23:31:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
       "BTC-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 3000.35,
-    "avail_eq_usdt": 2919.31,
-    "u_pnl_usdt": 4.09,
-    "mgn_ratio": 1645.6162,
+    "account_equity_usdt": 3000.63,
+    "avail_eq_usdt": 2919.54,
+    "u_pnl_usdt": 4.37,
+    "mgn_ratio": 1644.6262,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "active_tps_count": 1,
     "circuit_breaker": {
-      "daily_loss_pct": 0.04,
-      "drawdown_pct": 0.25,
+      "daily_loss_pct": 0.03,
+      "drawdown_pct": 0.24,
       "halted": false,
       "reasons": []
     },
@@ -11452,7 +11457,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 47687.9,
+        "mark_px": 47734.7,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -11469,7 +11474,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1472.54,
+        "mark_px": 1472.17,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -11484,10 +11489,10 @@
         "inst_id": "SOL-USDT-SWAP",
         "target_contracts": "7.06",
         "actual_contracts": "7.05",
-        "target_notional_usdt": 405.81,
+        "target_notional_usdt": 406.02,
         "avg_px": 56.89,
-        "mark_px": 57.47,
-        "upl": 4.09,
+        "mark_px": 57.51,
+        "upl": 4.37,
         "mgn_mode": "cross",
         "stop_side": "sell",
         "stop_sz": "7.05",
@@ -11580,6 +11585,6 @@
     },
     "last_error": null,
     "live_initial_equity_usdt": 3004.14,
-    "live_return_pct": -0.08
+    "live_return_pct": -0.12
   }
 }
