@@ -852,7 +852,7 @@
       <div class="seg-group" id="port-total-mode" role="group" aria-label="总权益口径切换">
         <button type="button" class="seg-btn active" data-mode="okx" onclick="setTotalMode('okx')">OKX 实盘</button>
         <button type="button" class="seg-btn" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (C5/S4/MR3)</button>
-        <button type="button" class="seg-btn" data-mode="paper" onclick="setTotalMode('paper')">纯模拟盘 (S1/S6)</button>
+        <button type="button" class="seg-btn" data-mode="paper" onclick="setTotalMode('paper')">纯模拟盘</button>
         <button type="button" class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">全部合计</button>
       </div>
     </div>
@@ -1095,7 +1095,7 @@
           <button type="button" class="filter-pill" data-strategy="S4" onclick="setPosFilter('S4')">S4</button>
           <button type="button" class="filter-pill" data-strategy="MR3" onclick="setPosFilter('MR3')">MR3</button>
           <button type="button" class="filter-pill" data-strategy="S1S2" onclick="setPosFilter('S1S2')">S1S2</button>
-          <button type="button" class="filter-pill" data-strategy="S1" onclick="setPosFilter('S1')">S1</button>
+          <button type="button" class="filter-pill" data-strategy="C2" onclick="setPosFilter('C2')">C2</button>
           <button type="button" class="filter-pill" data-strategy="S6" onclick="setPosFilter('S6')">S6</button>
         </div>
       </div>
@@ -1186,7 +1186,7 @@
   </main>
 
   <footer>
-    <span>READ-ONLY STATIC SNAPSHOT · GITHUB PAGES · ZERO API KEYS OR CONTROL ENDPOINTS · C5 / S4 / MR3 / S6 / S7 / M4</span>
+    <span>READ-ONLY STATIC SNAPSHOT · GITHUB PAGES · ZERO API KEYS OR CONTROL ENDPOINTS · C5 / S4 / MR3 / S1S2 / C2 / S6 / S7 / M4</span>
     <span id="footer-ts">SNAPSHOT: --</span>
   </footer>
 
@@ -1205,7 +1205,7 @@
         S4: true,
         MR3: true,
         S1S2: true,
-        S1: true,
+        C2: true,
         S6: true,
         S7: false,
         M4: false,
@@ -1221,7 +1221,7 @@
       { key: 'S4', label: 'S4 R2-nPOC', shortLabel: 'S4 卫星', color: '#A78BFA', width: 2.0, dash: '' },
       { key: 'MR3', label: 'MR3 震荡', shortLabel: 'MR3 震荡', color: '#34D399', width: 2.0, dash: '' },
       { key: 'S1S2', label: 'S1S2 山寨组合', shortLabel: 'S1S2 组合', color: '#14B8A6', width: 2.2, dash: '' },
-      { key: 'S1', label: 'S1 山寨空', shortLabel: 'S1 山寨空', color: '#F97316', width: 2.0, dash: '' },
+      { key: 'C2', label: 'C2 多空相对价值', shortLabel: 'C2 多空', color: '#22D3EE', width: 2.2, dash: '' },
       { key: 'S6', label: 'S6 趋势', shortLabel: 'S6 趋势', color: '#FBBF24', width: 2.0, dash: '' },
       { key: 'S7', label: 'S7 中性', shortLabel: 'S7 中性', color: '#FB923C', width: 1.8, dash: '' },
       { key: 'M4', label: 'M4 (拟停)', shortLabel: 'M4 拟停', color: '#7C8DA3', width: 1.4, dash: '4,4' },
@@ -1234,7 +1234,7 @@
       S4_R2_NPOC: 'S4 R2-nPOC',
       MR3: 'MR3 震荡',
       S1S2: 'S1S2 山寨组合',
-      S1: 'S1 山寨空',
+      C2: 'C2 多空相对价值',
       S6: 'S6 趋势',
       S7: 'S7 中性',
       M4: 'M4 突破',
@@ -1376,7 +1376,7 @@
       const shortNot = positions.filter(pos => pos.direction === 'SHORT').reduce((acc, pos) => acc + Number(pos.notional_usdt || 0), 0);
       const closedCnt = strats.reduce((acc, s) => acc + Number(s.closed_trades_count || 0), 0);
       const wins = strats.reduce((acc, s) => acc + Number(s.win_count || 0), 0);
-      const maxDd = strats.reduce((m, s) => Math.max(m, Number(s.max_dd_pct || 0)), 0);
+      const maxDd = p.totals?.paper_max_drawdown_pct ?? strats.reduce((m, s) => Math.max(m, Number(s.max_dd_pct || 0)), 0);
       const retPct = initEq > 0 ? ((eq / initEq) - 1) * 100 : 0;
       return {
         initial_equity: initEq,
@@ -1580,9 +1580,11 @@
       const closedWrap = document.getElementById('kpi-closed-wrap');
 
       const primaryCurve = isPaper
-        ? ((p.equity_curves || {}).S1 || (p.equity_curves || {}).S6 || [])
+        ? (p.equity_curves?.combined_paper || [])
         : ((p.equity_curves || {})[isRec ? 'combined_recommended' : 'combined_equal'] || []);
-      const qm = computeQuantMetrics(p, primaryCurve);
+      const qm = computeQuantMetrics(isPaper
+        ? { closed_trades: (p.closed_trades || []).filter(t => scope.allowed.has(t.strategy)) }
+        : p, primaryCurve);
 
       if (effMode === 'okx' && p.okx_gateway) {
         const gw = p.okx_gateway;
@@ -1659,7 +1661,7 @@
         else wrEl.className = 'num zero';
       } else {
         document.getElementById('kpi-eq-label').textContent = isPaper
-          ? '纯模拟观察合计净值 (S1/S6)'
+          ? '纯模拟观察合计净值'
           : (isRec ? '组合归一化净值 (NAV)' : '全部账户合计净值 (NAV)');
         document.getElementById('kpi-equity').textContent = fmtNum(activeTotal.equity_usdt, 2);
         document.getElementById('kpi-init-label').textContent = '基准本金';
@@ -1786,7 +1788,10 @@
         const upnl = Number(s.unrealized_pnl_usdt || 0);
         const dd = Number(s.max_dd_pct || 0);
         const recPct = Math.round(Number(s.recommended_weight || 0) * 100);
-        const extraNote = s.strategy === 'S7' && s.extra && s.extra.rebalance_count !== undefined
+        const extraNote = s.strategy === 'C2'
+          ? (s.extra.rotations === 0 ? '等待首次调仓 · 每日 12:00' :
+            `持仓 ${s.extra.invested}/7 份 · 资金费 ${fmtSigned(s.extra.funding, 'U', 2)} · 成本 ${fmtNum(s.extra.fees, 2)}U`)
+          : s.strategy === 'S7' && s.extra && s.extra.rebalance_count !== undefined
           ? `调仓 ${s.extra.rebalance_count} 次 · 费 ${fmtSigned(s.extra.fee_pnl, 'U', 1)}`
           : (s.latest_event || '--');
         const noteCls = extraNote === '--' ? 'zero' : 'muted';
@@ -1795,7 +1800,7 @@
             <td>
               <div>
                 ${stratTag(s.strategy)}
-                <span class="meta-inline">${esc(s.role)}${recPct > 0 ? ` ${recPct}%` : ''} · ${esc(s.timeframe)}</span>
+                <span class="meta-inline">${s.strategy === 'C2' ? '模拟观察' : esc(s.role)}${recPct > 0 ? ` ${recPct}%` : ''} · ${esc(s.timeframe)}</span>
               </div>
             </td>
             <td>
@@ -1809,7 +1814,7 @@
             <td class="r num ${pnlClass(ret)}" style="font-weight:600;">${fmtSigned(ret, '%', 2)}</td>
             <td class="r num ${pnlClass(upnl)}">${fmtSigned(upnl, ' U', 2)}</td>
             <td class="r num ${ddClass(dd)}">${fmtNum(dd, 2)}%</td>
-            <td class="r num">${s.open_positions_count} / ${s.closed_trades_count}</td>
+            <td class="r num">${s.open_positions_count} / ${s.strategy === 'C2' ? '—' : s.closed_trades_count}</td>
             <td class="num ${noteCls}" style="font-size:11.5px; max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(extraNote)}">${esc(extraNote)}</td>
           </tr>
         `;
@@ -2115,7 +2120,7 @@
       const isPct = state.chartMode === 'pct';
       const scope = getViewScope(p);
       const scopedMeta = SERIES_META.filter(meta => {
-        if ((meta.key === 'S7' || meta.key === 'M4' || meta.key === 'okx_live') && (curves[meta.key] || []).length === 0) return false;
+        if ((meta.key === 'C2' || meta.key === 'S7' || meta.key === 'M4' || meta.key === 'okx_live') && (curves[meta.key] || []).length === 0) return false;
         if (scope.mode === 'paper') return scope.allowed.has(meta.key);
         if (scope.mode === 'okx' || scope.mode === 'recommended') {
           if (meta.key === 'combined_equal') return false;
@@ -2499,7 +2504,7 @@
       const scope = getViewScope(p);
       if (titleEl) {
         titleEl.textContent = scope.mode === 'paper'
-          ? '纯模拟盘活跃持仓明细 (S1/S6)'
+          ? '纯模拟盘活跃持仓明细'
           : (scope.mode === 'recommended' ? '推荐组合信号持仓明细 (C5/S4/MR3)' : '全策略信号持仓明细（模拟账本）');
       }
       if (subEl) {
