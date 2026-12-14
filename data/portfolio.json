@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T08:32:01+00:00",
+  "generated_at": "2026-12-14T08:42:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 31.0,
+        "heartbeat_age_min": 41.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,10 +73,10 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-14T08:32:01+00:00",
+      "updated_at": "2026-12-14T08:41:56+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
-      "process_heartbeat": "2026-12-14T08:32:01+00:00",
+      "process_heartbeat": "2026-12-14T08:41:56+00:00",
       "missed_scan_symbols": [],
       "benchmark": {
         "sample_label": "1Y 15m精确",
@@ -95,7 +95,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "in_process",
-        "heartbeat_age_min": 0.0,
+        "heartbeat_age_min": 0.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 17.3,
         "dd_status": "ok",
@@ -146,7 +146,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 31.5,
+        "heartbeat_age_min": 41.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 12.6,
         "dd_status": "ok",
@@ -206,7 +206,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 29.8,
+        "heartbeat_age_min": 39.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 7.9,
         "dd_status": "ok",
@@ -257,7 +257,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 31.1,
+        "heartbeat_age_min": 41.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -1434,7 +1434,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-14T08:32:01+00:00",
+        "recorded_at": "2026-12-14T08:41:56+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -5764,7 +5764,7 @@
         "return_pct": 1.54
       },
       {
-        "recorded_at": "2026-12-14T08:32:01+00:00",
+        "recorded_at": "2026-12-14T08:41:56+00:00",
         "equity_usdt": 50768.08,
         "return_pct": 1.54
       }
@@ -8361,7 +8361,7 @@
         "return_pct": 3.02
       },
       {
-        "recorded_at": "2026-12-14T08:32:01+00:00",
+        "recorded_at": "2026-12-14T08:41:56+00:00",
         "equity_usdt": 10302.24,
         "return_pct": 3.02
       }
@@ -12218,23 +12218,23 @@
   "okx_gateway": {
     "mode": "live",
     "status": "OK",
-    "updated_at_utc": "2026-12-14T08:31:29+00:00",
+    "updated_at_utc": "2026-12-14T08:41:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
       "BTC-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 3000.73,
-    "avail_eq_usdt": 2919.62,
-    "u_pnl_usdt": 4.44,
-    "mgn_ratio": 1644.3949,
+    "account_equity_usdt": 2999.32,
+    "avail_eq_usdt": 2918.5,
+    "u_pnl_usdt": 3.03,
+    "mgn_ratio": 1649.3572,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "active_tps_count": 1,
     "circuit_breaker": {
-      "daily_loss_pct": 0.03,
-      "drawdown_pct": 0.24,
+      "daily_loss_pct": 0.08,
+      "drawdown_pct": 0.28,
       "halted": false,
       "reasons": []
     },
@@ -12245,7 +12245,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 47074.9,
+        "mark_px": 46934.2,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -12265,7 +12265,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1476.62,
+        "mark_px": 1473.3,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -12283,10 +12283,10 @@
         "inst_id": "SOL-USDT-SWAP",
         "target_contracts": "7.06",
         "actual_contracts": "7.05",
-        "target_notional_usdt": 406.09,
+        "target_notional_usdt": 404.75,
         "avg_px": 56.89,
-        "mark_px": 57.52,
-        "upl": 4.44,
+        "mark_px": 57.32,
+        "upl": 3.03,
         "mgn_mode": "cross",
         "stop_side": "sell",
         "stop_sz": "7.05",
