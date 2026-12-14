@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T08:02:01+00:00",
+  "generated_at": "2026-12-14T08:12:01+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 1.0,
+        "heartbeat_age_min": 11.0,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,10 +73,10 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-14T08:02:01+00:00",
+      "updated_at": "2026-12-14T08:12:01+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
-      "process_heartbeat": "2026-12-14T08:02:01+00:00",
+      "process_heartbeat": "2026-12-14T08:12:01+00:00",
       "missed_scan_symbols": [],
       "benchmark": {
         "sample_label": "1Y 15m精确",
@@ -146,7 +146,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 1.5,
+        "heartbeat_age_min": 11.5,
         "heartbeat_status": "ok",
         "dd_usage_pct": 12.6,
         "dd_status": "ok",
@@ -168,26 +168,26 @@
       "exchange": "BINANCE_PUBLIC_PAPER_ISOLATED_2X",
       "initial_equity": 10000.0,
       "realized_equity": 9931.77,
-      "equity_usdt": 9917.64,
-      "return_pct": -0.82,
-      "unrealized_pnl_usdt": -14.13,
+      "equity_usdt": 9929.5,
+      "return_pct": -0.7,
+      "unrealized_pnl_usdt": -2.27,
       "max_dd_pct": 1.34,
       "open_positions_count": 2,
       "closed_trades_count": 1,
       "win_count": 0,
       "loss_count": 1,
       "gross_notional_usdt": 1786.78,
-      "updated_at": "2026-12-14T07:02:02+00:00",
+      "updated_at": "2026-12-14T08:02:11+00:00",
       "latest_event": "[2026-12-14T07:02:02Z] CLOSE SL TRUTHUSDT @ 0.00810249 | PnL=$-68.23 (Fund=$+0.02)",
       "extra": {
         "btc_regime": {
-          "bar_close_ts": 1797220800000,
-          "bar_close_utc": "2026-12-14 04:00 UTC",
-          "btc_close": 47342.0,
-          "btc_ema150": 54520.06,
+          "bar_close_ts": 1797235200000,
+          "bar_close_utc": "2026-12-14 08:00 UTC",
+          "btc_close": 47317.2,
+          "btc_ema150": 54425.79,
           "short_gate_open": true
         },
-        "last_scan_breadth": 4
+        "last_scan_breadth": 1
       },
       "benchmark": {
         "sample_label": "6M BN 504币 1H",
@@ -206,7 +206,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 60.0,
+        "heartbeat_age_min": 9.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 7.9,
         "dd_status": "ok",
@@ -257,7 +257,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 1.1,
+        "heartbeat_age_min": 11.1,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -343,13 +343,13 @@
       "qty": 31143.9341,
       "notional_usdt": 1084.36,
       "entry_price": 0.034818,
-      "mark_price": 0.03557,
-      "unrealized_pnl_usdt": -23.97,
-      "unrealized_pnl_pct": -2.21,
+      "mark_price": 0.03549,
+      "unrealized_pnl_usdt": -21.48,
+      "unrealized_pnl_pct": -1.98,
       "stop_loss": 0.03954,
       "stop_mode": "2x逐仓·3.5ATR追踪",
       "adds": 0,
-      "weight_pct": 10.93,
+      "weight_pct": 10.92,
       "opened_at": "2026-12-14T03:06:48+00:00"
     },
     {
@@ -360,13 +360,13 @@
       "qty": 46867.1028,
       "notional_usdt": 702.42,
       "entry_price": 0.014987,
-      "mark_price": 0.01477,
-      "unrealized_pnl_usdt": 9.84,
-      "unrealized_pnl_pct": 1.4,
+      "mark_price": 0.01457,
+      "unrealized_pnl_usdt": 19.22,
+      "unrealized_pnl_pct": 2.74,
       "stop_loss": 0.018158,
       "stop_mode": "2x逐仓·3.5ATR追踪",
       "adds": 0,
-      "weight_pct": 7.08,
+      "weight_pct": 7.07,
       "opened_at": "2026-12-14T04:02:12+00:00"
     }
   ],
@@ -1434,7 +1434,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-14T08:02:01+00:00",
+        "recorded_at": "2026-12-14T08:12:01+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -2321,6 +2321,11 @@
         "recorded_at": "2026-12-14T07:02:02+00:00",
         "equity_usdt": 9917.64,
         "return_pct": -0.82
+      },
+      {
+        "recorded_at": "2026-12-14T08:02:11+00:00",
+        "equity_usdt": 9929.5,
+        "return_pct": -0.71
       }
     ],
     "S6": [
@@ -5754,9 +5759,14 @@
         "return_pct": 1.51
       },
       {
-        "recorded_at": "2026-12-14T08:02:01+00:00",
-        "equity_usdt": 50756.22,
-        "return_pct": 1.51
+        "recorded_at": "2026-12-14T08:02:11+00:00",
+        "equity_usdt": 50768.08,
+        "return_pct": 1.54
+      },
+      {
+        "recorded_at": "2026-12-14T08:12:01+00:00",
+        "equity_usdt": 50768.08,
+        "return_pct": 1.54
       }
     ],
     "combined_recommended": [
@@ -8346,7 +8356,12 @@
         "return_pct": 3.02
       },
       {
-        "recorded_at": "2026-12-14T08:02:01+00:00",
+        "recorded_at": "2026-12-14T08:02:11+00:00",
+        "equity_usdt": 10302.24,
+        "return_pct": 3.02
+      },
+      {
+        "recorded_at": "2026-12-14T08:12:01+00:00",
         "equity_usdt": 10302.24,
         "return_pct": 3.02
       }
@@ -12124,9 +12139,9 @@
     "total_strategies_count": 7,
     "equal": {
       "initial_equity": 50000.0,
-      "equity_usdt": 50756.22,
-      "return_pct": 1.51,
-      "unrealized_pnl_usdt": 34.19,
+      "equity_usdt": 50768.08,
+      "return_pct": 1.54,
+      "unrealized_pnl_usdt": 46.05,
       "long_notional_usdt": 3034.08,
       "short_notional_usdt": 1786.78,
       "net_notional_usdt": 1247.3,
@@ -12198,23 +12213,23 @@
   "okx_gateway": {
     "mode": "live",
     "status": "OK",
-    "updated_at_utc": "2026-12-14T08:01:29+00:00",
+    "updated_at_utc": "2026-12-14T08:11:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
       "BTC-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 3003.13,
-    "avail_eq_usdt": 2921.54,
-    "u_pnl_usdt": 6.84,
-    "mgn_ratio": 1636.0379,
+    "account_equity_usdt": 3002.28,
+    "avail_eq_usdt": 2920.87,
+    "u_pnl_usdt": 5.99,
+    "mgn_ratio": 1638.9762,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "active_tps_count": 1,
     "circuit_breaker": {
       "daily_loss_pct": 0.0,
-      "drawdown_pct": 0.16,
+      "drawdown_pct": 0.18,
       "halted": false,
       "reasons": []
     },
@@ -12225,7 +12240,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 47329.9,
+        "mark_px": 47294.7,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -12245,7 +12260,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1486.3,
+        "mark_px": 1486.17,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -12261,12 +12276,12 @@
       },
       {
         "inst_id": "SOL-USDT-SWAP",
-        "target_contracts": "7.07",
+        "target_contracts": "7.06",
         "actual_contracts": "7.05",
-        "target_notional_usdt": 409.07,
+        "target_notional_usdt": 407.64,
         "avg_px": 56.89,
-        "mark_px": 57.86,
-        "upl": 6.84,
+        "mark_px": 57.74,
+        "upl": 5.99,
         "mgn_mode": "cross",
         "stop_side": "sell",
         "stop_sz": "7.05",
