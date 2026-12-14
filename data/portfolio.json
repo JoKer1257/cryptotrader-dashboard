@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:12:01+00:00",
+  "generated_at": "2026-12-14T03:18:16+00:00",
   "strategies": [
     {
       "strategy": "C5",
@@ -42,7 +42,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 11.0,
+        "heartbeat_age_min": 17.3,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -73,10 +73,10 @@
       "win_count": 3,
       "loss_count": 1,
       "gross_notional_usdt": 0.0,
-      "updated_at": "2026-12-14T03:12:00+00:00",
+      "updated_at": "2026-12-14T03:18:15+00:00",
       "latest_event": "CLOSE ETHUSDT SHORT -117.41U",
       "extra": {},
-      "process_heartbeat": "2026-12-14T03:12:00+00:00",
+      "process_heartbeat": "2026-12-14T03:18:15+00:00",
       "missed_scan_symbols": [],
       "benchmark": {
         "sample_label": "1Y 15m精确",
@@ -146,7 +146,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 11.5,
+        "heartbeat_age_min": 17.8,
         "heartbeat_status": "ok",
         "dd_usage_pct": 12.6,
         "dd_status": "ok",
@@ -155,6 +155,66 @@
         "streak_status": "ok",
         "live_win_rate_pct": 50.0,
         "live_pf": 1.39,
+        "cg_degraded_symbols": []
+      }
+    },
+    {
+      "strategy": "S1",
+      "label": "S1 山寨破位空",
+      "timeframe": "4H / 500币全市场",
+      "role": "做空观察",
+      "recommended_weight": 0.0,
+      "present": true,
+      "exchange": "BINANCE_PUBLIC_PAPER_ISOLATED_2X",
+      "initial_equity": 10000.0,
+      "realized_equity": 10000.0,
+      "equity_usdt": 9989.5,
+      "return_pct": -0.1,
+      "unrealized_pnl_usdt": -10.5,
+      "max_dd_pct": 0.11,
+      "open_positions_count": 2,
+      "closed_trades_count": 0,
+      "win_count": 0,
+      "loss_count": 0,
+      "gross_notional_usdt": 1542.7,
+      "updated_at": "2026-12-14T03:18:13+00:00",
+      "latest_event": "[2026-12-14T03:06:48Z] OPEN SHORT ZAMAUSDT (2x iso) $1,084 (Mgn=$542) @ 0.0348177 (spd=2.9bps) | SL=0.0395399",
+      "extra": {
+        "btc_regime": {
+          "bar_close_ts": 1797206400000,
+          "bar_close_utc": "2026-12-14 00:00 UTC",
+          "btc_close": 47575.1,
+          "btc_ema150": 54618.35,
+          "short_gate_open": true
+        },
+        "last_scan_breadth": 2
+      },
+      "benchmark": {
+        "sample_label": "6M BN 504币 1H",
+        "backtest_return_pct": 68.1,
+        "backtest_mdd_pct": 16.9,
+        "backtest_sharpe": 1.85,
+        "backtest_pf": 1.52,
+        "backtest_win_rate_pct": 55.7,
+        "backtest_trades_per_month": 27.8,
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_warn_min": 75.0,
+        "heartbeat_crit_min": 150.0,
+        "consec_loss_warn": 6,
+        "consec_loss_crit": 10
+      },
+      "health": {
+        "status": "ok",
+        "heartbeat_mode": "hourly_cron",
+        "heartbeat_age_min": 0.1,
+        "heartbeat_status": "ok",
+        "dd_usage_pct": 0.7,
+        "dd_status": "ok",
+        "current_consec_losses": 0,
+        "max_consec_losses": 0,
+        "streak_status": "ok",
+        "live_win_rate_pct": null,
+        "live_pf": null,
         "cg_degraded_symbols": []
       }
     },
@@ -197,7 +257,7 @@
       "health": {
         "status": "ok",
         "heartbeat_mode": "hourly_cron",
-        "heartbeat_age_min": 11.1,
+        "heartbeat_age_min": 17.4,
         "heartbeat_status": "ok",
         "dd_usage_pct": 0.0,
         "dd_status": "ok",
@@ -274,6 +334,40 @@
       "adds": 0,
       "weight_pct": 30.05,
       "opened_at": "2026-12-11T16:00:00+00:00"
+    },
+    {
+      "strategy": "S1",
+      "strategy_label": "S1 山寨破位空",
+      "symbol": "ZAMAUSDT",
+      "direction": "SHORT",
+      "qty": 31143.9341,
+      "notional_usdt": 1084.36,
+      "entry_price": 0.034818,
+      "mark_price": 0.03511,
+      "unrealized_pnl_usdt": -9.65,
+      "unrealized_pnl_pct": -0.89,
+      "stop_loss": 0.03954,
+      "stop_mode": "2x逐仓·3.5ATR追踪",
+      "adds": 0,
+      "weight_pct": 10.85,
+      "opened_at": "2026-12-14T03:06:48+00:00"
+    },
+    {
+      "strategy": "S1",
+      "strategy_label": "S1 山寨破位空",
+      "symbol": "TRUTHUSDT",
+      "direction": "SHORT",
+      "qty": 64935.4283,
+      "notional_usdt": 458.34,
+      "entry_price": 0.007058,
+      "mark_price": 0.007068,
+      "unrealized_pnl_usdt": -0.85,
+      "unrealized_pnl_pct": -0.19,
+      "stop_loss": 0.009347,
+      "stop_mode": "2x逐仓·3.5ATR追踪",
+      "adds": 0,
+      "weight_pct": 4.59,
+      "opened_at": "2026-12-14T03:06:48+00:00"
     }
   ],
   "closed_trades": [
@@ -376,6 +470,34 @@
           "notional_usdt": 3029.36
         }
       ]
+    },
+    {
+      "symbol": "ZAMAUSDT",
+      "long_notional": 0.0,
+      "short_notional": 1084.36,
+      "net_notional": -1084.36,
+      "gross_notional": 1084.36,
+      "contributors": [
+        {
+          "strategy": "S1",
+          "direction": "SHORT",
+          "notional_usdt": 1084.36
+        }
+      ]
+    },
+    {
+      "symbol": "TRUTHUSDT",
+      "long_notional": 0.0,
+      "short_notional": 458.34,
+      "net_notional": -458.34,
+      "gross_notional": 458.34,
+      "contributors": [
+        {
+          "strategy": "S1",
+          "direction": "SHORT",
+          "notional_usdt": 458.34
+        }
+      ]
     }
   ],
   "recent_events": [
@@ -398,6 +520,14 @@
     {
       "strategy": "MR3",
       "message": "[2026-12-09T16:00:00Z] OPEN SOL SHORT @ 62.780 | SL=64.160 | TP=60.635 | ADX=31.8 ER=0.23 | slip=-6.4bp | Not=$4,550"
+    },
+    {
+      "strategy": "S1",
+      "message": "[2026-12-14T03:06:48Z] OPEN SHORT ZAMAUSDT (2x iso) $1,084 (Mgn=$542) @ 0.0348177 (spd=2.9bps) | SL=0.0395399"
+    },
+    {
+      "strategy": "S1",
+      "message": "[2026-12-14T03:06:48Z] OPEN SHORT TRUTHUSDT (2x iso) $458 (Mgn=$229) @ 0.0070584 (spd=17.0bps) | SL=0.00934727"
     }
   ],
   "equity_curves": {
@@ -1245,7 +1375,7 @@
         "return_pct": 7.51
       },
       {
-        "recorded_at": "2026-12-14T03:12:00+00:00",
+        "recorded_at": "2026-12-14T03:18:15+00:00",
         "equity_usdt": 10751.25,
         "return_pct": 7.51
       }
@@ -2072,6 +2202,13 @@
         "return_pct": 0.82
       }
     ],
+    "S1": [
+      {
+        "recorded_at": "2026-12-14T03:18:13+00:00",
+        "equity_usdt": 9989.5,
+        "return_pct": -0.1
+      }
+    ],
     "S6": [
       {
         "recorded_at": "2026-12-07T09:05:28+00:00",
@@ -2894,2483 +3031,2488 @@
     "combined_equal": [
       {
         "recorded_at": "2026-12-03T02:31:25+00:00",
-        "equity_usdt": 40000.0,
+        "equity_usdt": 50000.0,
         "return_pct": 0.0
       },
       {
         "recorded_at": "2026-12-03T10:02:30+00:00",
-        "equity_usdt": 40116.89,
-        "return_pct": 0.29
+        "equity_usdt": 50116.89,
+        "return_pct": 0.23
       },
       {
         "recorded_at": "2026-12-03T10:03:31+00:00",
-        "equity_usdt": 40264.86,
-        "return_pct": 0.66
+        "equity_usdt": 50264.86,
+        "return_pct": 0.53
       },
       {
         "recorded_at": "2026-12-04T22:49:31+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T09:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T09:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T10:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T10:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T11:04:00+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T11:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T11:36:05+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T12:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T12:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T12:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T13:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T13:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T13:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T14:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T14:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T14:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T15:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T15:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T15:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T16:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T16:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T16:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T17:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T17:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T17:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T18:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T18:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T18:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T19:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T19:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T19:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T20:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T20:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T20:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T21:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T21:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T21:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T22:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T22:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T22:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T23:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T23:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-07T23:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T00:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T00:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T00:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T01:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T01:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T01:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T02:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T02:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T02:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T03:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T03:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T03:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T04:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T04:05:29+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T04:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T05:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T05:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T05:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T06:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T06:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T06:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T07:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T07:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T07:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T08:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T08:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T08:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T09:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T09:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T09:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T10:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T10:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T10:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T11:03:59+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T11:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T11:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T12:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T12:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T12:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T13:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T13:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T13:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T14:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T14:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T14:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T15:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T15:05:28+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T15:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T16:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T16:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T16:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T17:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T17:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T17:07:10+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T18:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T18:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T18:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T19:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T19:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T19:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T20:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T20:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T20:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T21:03:54+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T21:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T21:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T22:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T22:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T22:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T23:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T23:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-08T23:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T00:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T00:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T00:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T01:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T01:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T01:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T02:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T02:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T02:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T03:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T03:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T03:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T04:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T04:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T04:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T05:04:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T05:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T05:07:12+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T06:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T06:04:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T06:05:27+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T06:40:16+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T07:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T07:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T08:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T08:00:51+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T08:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T09:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T09:00:54+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T09:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T10:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T10:00:54+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T10:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T11:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T11:00:54+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T11:01:02+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T12:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T12:00:55+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T12:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T13:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T13:00:55+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T13:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T14:00:30+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T14:00:55+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T14:01:01+00:00",
-        "equity_usdt": 40868.65,
-        "return_pct": 2.17
+        "equity_usdt": 50868.65,
+        "return_pct": 1.74
       },
       {
         "recorded_at": "2026-12-09T14:39:05+00:00",
-        "equity_usdt": 40751.25,
-        "return_pct": 1.88
+        "equity_usdt": 50751.25,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-09T15:00:30+00:00",
-        "equity_usdt": 40751.25,
-        "return_pct": 1.88
+        "equity_usdt": 50751.25,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-09T15:00:55+00:00",
-        "equity_usdt": 40751.25,
-        "return_pct": 1.88
+        "equity_usdt": 50751.25,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-09T15:01:01+00:00",
-        "equity_usdt": 40751.25,
-        "return_pct": 1.88
+        "equity_usdt": 50751.25,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-09T16:00:30+00:00",
-        "equity_usdt": 40744.26,
-        "return_pct": 1.86
+        "equity_usdt": 50744.26,
+        "return_pct": 1.49
       },
       {
         "recorded_at": "2026-12-09T16:00:54+00:00",
-        "equity_usdt": 40744.26,
-        "return_pct": 1.86
+        "equity_usdt": 50744.26,
+        "return_pct": 1.49
       },
       {
         "recorded_at": "2026-12-09T16:01:01+00:00",
-        "equity_usdt": 40744.26,
-        "return_pct": 1.86
+        "equity_usdt": 50744.26,
+        "return_pct": 1.49
       },
       {
         "recorded_at": "2026-12-09T17:00:30+00:00",
-        "equity_usdt": 40803.68,
-        "return_pct": 2.01
+        "equity_usdt": 50803.68,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T17:00:54+00:00",
-        "equity_usdt": 40803.68,
-        "return_pct": 2.01
+        "equity_usdt": 50803.68,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T17:01:01+00:00",
-        "equity_usdt": 40803.68,
-        "return_pct": 2.01
+        "equity_usdt": 50803.68,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T18:00:30+00:00",
-        "equity_usdt": 40809.48,
-        "return_pct": 2.02
+        "equity_usdt": 50809.48,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-09T18:00:54+00:00",
-        "equity_usdt": 40809.48,
-        "return_pct": 2.02
+        "equity_usdt": 50809.48,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-09T18:01:01+00:00",
-        "equity_usdt": 40809.48,
-        "return_pct": 2.02
+        "equity_usdt": 50809.48,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-09T19:00:30+00:00",
-        "equity_usdt": 40805.86,
-        "return_pct": 2.01
+        "equity_usdt": 50805.86,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T19:00:54+00:00",
-        "equity_usdt": 40805.86,
-        "return_pct": 2.01
+        "equity_usdt": 50805.86,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T19:01:01+00:00",
-        "equity_usdt": 40805.86,
-        "return_pct": 2.01
+        "equity_usdt": 50805.86,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-09T19:59:00+00:00",
-        "equity_usdt": 40751.25,
-        "return_pct": 1.88
+        "equity_usdt": 50751.25,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-09T20:00:00+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T20:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T20:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T20:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T21:00:32+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T21:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T21:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T22:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T22:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T22:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T23:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T23:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-09T23:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T00:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T00:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T00:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T01:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T01:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T01:01:02+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T02:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T02:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T02:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T03:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T03:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T03:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T04:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T04:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T04:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T05:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T05:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T05:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T06:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T06:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T06:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T07:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T07:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T07:01:02+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T08:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T08:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T08:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T09:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T09:00:52+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T09:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T10:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T10:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T10:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T11:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T11:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T11:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T12:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T12:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T12:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T13:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T13:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T13:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T14:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T14:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T14:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T15:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T15:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T15:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T16:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T16:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T16:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T17:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T17:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T17:01:02+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T18:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T18:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T18:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T19:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T19:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T19:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T20:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T20:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T20:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T21:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T21:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T21:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T22:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T22:00:55+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T22:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T23:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T23:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-10T23:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T00:00:32+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T00:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T00:01:02+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T01:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T01:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T01:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T02:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T02:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T02:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T03:00:30+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T03:00:54+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T03:01:01+00:00",
-        "equity_usdt": 40901.73,
-        "return_pct": 2.25
+        "equity_usdt": 50901.73,
+        "return_pct": 1.8
       },
       {
         "recorded_at": "2026-12-11T04:00:30+00:00",
-        "equity_usdt": 40897.49,
-        "return_pct": 2.24
+        "equity_usdt": 50897.49,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T04:00:55+00:00",
-        "equity_usdt": 40897.49,
-        "return_pct": 2.24
+        "equity_usdt": 50897.49,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T04:01:01+00:00",
-        "equity_usdt": 40897.49,
-        "return_pct": 2.24
+        "equity_usdt": 50897.49,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T05:00:30+00:00",
-        "equity_usdt": 40895.44,
-        "return_pct": 2.24
+        "equity_usdt": 50895.44,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T05:00:55+00:00",
-        "equity_usdt": 40895.44,
-        "return_pct": 2.24
+        "equity_usdt": 50895.44,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T05:01:01+00:00",
-        "equity_usdt": 40895.44,
-        "return_pct": 2.24
+        "equity_usdt": 50895.44,
+        "return_pct": 1.79
       },
       {
         "recorded_at": "2026-12-11T06:00:30+00:00",
-        "equity_usdt": 40866.1,
-        "return_pct": 2.17
+        "equity_usdt": 50866.1,
+        "return_pct": 1.73
       },
       {
         "recorded_at": "2026-12-11T06:00:54+00:00",
-        "equity_usdt": 40866.1,
-        "return_pct": 2.17
+        "equity_usdt": 50866.1,
+        "return_pct": 1.73
       },
       {
         "recorded_at": "2026-12-11T06:01:02+00:00",
-        "equity_usdt": 40866.1,
-        "return_pct": 2.17
+        "equity_usdt": 50866.1,
+        "return_pct": 1.73
       },
       {
         "recorded_at": "2026-12-11T07:00:30+00:00",
-        "equity_usdt": 40876.33,
-        "return_pct": 2.19
+        "equity_usdt": 50876.33,
+        "return_pct": 1.75
       },
       {
         "recorded_at": "2026-12-11T07:00:54+00:00",
-        "equity_usdt": 40876.33,
-        "return_pct": 2.19
+        "equity_usdt": 50876.33,
+        "return_pct": 1.75
       },
       {
         "recorded_at": "2026-12-11T07:01:01+00:00",
-        "equity_usdt": 40876.33,
-        "return_pct": 2.19
+        "equity_usdt": 50876.33,
+        "return_pct": 1.75
       },
       {
         "recorded_at": "2026-12-11T08:00:30+00:00",
-        "equity_usdt": 40810.03,
-        "return_pct": 2.03
+        "equity_usdt": 50810.03,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-11T08:00:55+00:00",
-        "equity_usdt": 40810.03,
-        "return_pct": 2.03
+        "equity_usdt": 50810.03,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-11T08:01:01+00:00",
-        "equity_usdt": 40810.03,
-        "return_pct": 2.03
+        "equity_usdt": 50810.03,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-11T09:00:30+00:00",
-        "equity_usdt": 40816.85,
-        "return_pct": 2.04
+        "equity_usdt": 50816.85,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-11T09:00:55+00:00",
-        "equity_usdt": 40816.85,
-        "return_pct": 2.04
+        "equity_usdt": 50816.85,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-11T09:01:02+00:00",
-        "equity_usdt": 40816.85,
-        "return_pct": 2.04
+        "equity_usdt": 50816.85,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-11T10:00:32+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T10:00:54+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T10:01:01+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T11:00:30+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T11:00:54+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T11:01:01+00:00",
-        "equity_usdt": 40853.7,
-        "return_pct": 2.13
+        "equity_usdt": 50853.7,
+        "return_pct": 1.71
       },
       {
         "recorded_at": "2026-12-11T12:00:30+00:00",
-        "equity_usdt": 40860.53,
-        "return_pct": 2.15
+        "equity_usdt": 50860.53,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-11T12:00:55+00:00",
-        "equity_usdt": 40860.53,
-        "return_pct": 2.15
+        "equity_usdt": 50860.53,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-11T12:01:01+00:00",
-        "equity_usdt": 40860.53,
-        "return_pct": 2.15
+        "equity_usdt": 50860.53,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-11T13:00:30+00:00",
-        "equity_usdt": 40850.97,
-        "return_pct": 2.13
+        "equity_usdt": 50850.97,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-11T13:00:54+00:00",
-        "equity_usdt": 40850.97,
-        "return_pct": 2.13
+        "equity_usdt": 50850.97,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-11T13:01:01+00:00",
-        "equity_usdt": 40850.97,
-        "return_pct": 2.13
+        "equity_usdt": 50850.97,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-11T14:00:30+00:00",
-        "equity_usdt": 40825.04,
-        "return_pct": 2.06
+        "equity_usdt": 50825.04,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-11T14:00:54+00:00",
-        "equity_usdt": 40825.04,
-        "return_pct": 2.06
+        "equity_usdt": 50825.04,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-11T14:01:01+00:00",
-        "equity_usdt": 40825.04,
-        "return_pct": 2.06
+        "equity_usdt": 50825.04,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-11T15:00:00+00:00",
-        "equity_usdt": 40793.09,
-        "return_pct": 1.98
+        "equity_usdt": 50793.09,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T15:00:30+00:00",
-        "equity_usdt": 40793.09,
-        "return_pct": 1.98
+        "equity_usdt": 50793.09,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T15:00:54+00:00",
-        "equity_usdt": 40793.09,
-        "return_pct": 1.98
+        "equity_usdt": 50793.09,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T15:01:01+00:00",
-        "equity_usdt": 40793.09,
-        "return_pct": 1.98
+        "equity_usdt": 50793.09,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T16:00:30+00:00",
-        "equity_usdt": 40788.83,
-        "return_pct": 1.97
+        "equity_usdt": 50788.83,
+        "return_pct": 1.58
       },
       {
         "recorded_at": "2026-12-11T16:00:54+00:00",
-        "equity_usdt": 40788.83,
-        "return_pct": 1.97
+        "equity_usdt": 50788.83,
+        "return_pct": 1.58
       },
       {
         "recorded_at": "2026-12-11T16:01:01+00:00",
-        "equity_usdt": 40788.83,
-        "return_pct": 1.97
+        "equity_usdt": 50788.83,
+        "return_pct": 1.58
       },
       {
         "recorded_at": "2026-12-11T17:00:30+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T17:00:54+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T17:01:01+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T18:00:30+00:00",
-        "equity_usdt": 40795.13,
-        "return_pct": 1.99
+        "equity_usdt": 50795.13,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T18:00:54+00:00",
-        "equity_usdt": 40795.13,
-        "return_pct": 1.99
+        "equity_usdt": 50795.13,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T18:01:01+00:00",
-        "equity_usdt": 40795.13,
-        "return_pct": 1.99
+        "equity_usdt": 50795.13,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T19:00:30+00:00",
-        "equity_usdt": 40777.27,
-        "return_pct": 1.94
+        "equity_usdt": 50777.27,
+        "return_pct": 1.55
       },
       {
         "recorded_at": "2026-12-11T19:00:54+00:00",
-        "equity_usdt": 40777.27,
-        "return_pct": 1.94
+        "equity_usdt": 50777.27,
+        "return_pct": 1.55
       },
       {
         "recorded_at": "2026-12-11T19:01:01+00:00",
-        "equity_usdt": 40777.27,
-        "return_pct": 1.94
+        "equity_usdt": 50777.27,
+        "return_pct": 1.55
       },
       {
         "recorded_at": "2026-12-11T20:00:30+00:00",
-        "equity_usdt": 40751.54,
-        "return_pct": 1.88
+        "equity_usdt": 50751.54,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T20:00:54+00:00",
-        "equity_usdt": 40751.54,
-        "return_pct": 1.88
+        "equity_usdt": 50751.54,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T20:01:01+00:00",
-        "equity_usdt": 40751.54,
-        "return_pct": 1.88
+        "equity_usdt": 50751.54,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T21:00:30+00:00",
-        "equity_usdt": 40748.39,
-        "return_pct": 1.87
+        "equity_usdt": 50748.39,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T21:00:54+00:00",
-        "equity_usdt": 40748.39,
-        "return_pct": 1.87
+        "equity_usdt": 50748.39,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T21:01:01+00:00",
-        "equity_usdt": 40748.39,
-        "return_pct": 1.87
+        "equity_usdt": 50748.39,
+        "return_pct": 1.5
       },
       {
         "recorded_at": "2026-12-11T22:00:30+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T22:00:54+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T22:01:01+00:00",
-        "equity_usdt": 40793.55,
-        "return_pct": 1.98
+        "equity_usdt": 50793.55,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-11T23:00:30+00:00",
-        "equity_usdt": 40805.11,
-        "return_pct": 2.01
+        "equity_usdt": 50805.11,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-11T23:00:54+00:00",
-        "equity_usdt": 40805.11,
-        "return_pct": 2.01
+        "equity_usdt": 50805.11,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-11T23:01:01+00:00",
-        "equity_usdt": 40805.11,
-        "return_pct": 2.01
+        "equity_usdt": 50805.11,
+        "return_pct": 1.61
       },
       {
         "recorded_at": "2026-12-12T00:00:30+00:00",
-        "equity_usdt": 40811.67,
-        "return_pct": 2.03
+        "equity_usdt": 50811.67,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-12T00:00:55+00:00",
-        "equity_usdt": 40811.67,
-        "return_pct": 2.03
+        "equity_usdt": 50811.67,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-12T00:01:01+00:00",
-        "equity_usdt": 40811.67,
-        "return_pct": 2.03
+        "equity_usdt": 50811.67,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-12T01:00:30+00:00",
-        "equity_usdt": 40823.22,
-        "return_pct": 2.06
+        "equity_usdt": 50823.22,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T01:00:54+00:00",
-        "equity_usdt": 40823.22,
-        "return_pct": 2.06
+        "equity_usdt": 50823.22,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T01:01:02+00:00",
-        "equity_usdt": 40823.22,
-        "return_pct": 2.06
+        "equity_usdt": 50823.22,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T02:00:30+00:00",
-        "equity_usdt": 40833.2,
-        "return_pct": 2.08
+        "equity_usdt": 50833.2,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T02:00:54+00:00",
-        "equity_usdt": 40833.2,
-        "return_pct": 2.08
+        "equity_usdt": 50833.2,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T02:01:01+00:00",
-        "equity_usdt": 40833.2,
-        "return_pct": 2.08
+        "equity_usdt": 50833.2,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T03:00:30+00:00",
-        "equity_usdt": 40823.74,
-        "return_pct": 2.06
+        "equity_usdt": 50823.74,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T03:00:54+00:00",
-        "equity_usdt": 40823.74,
-        "return_pct": 2.06
+        "equity_usdt": 50823.74,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T03:01:01+00:00",
-        "equity_usdt": 40823.74,
-        "return_pct": 2.06
+        "equity_usdt": 50823.74,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T04:00:30+00:00",
-        "equity_usdt": 40834.77,
-        "return_pct": 2.09
+        "equity_usdt": 50834.77,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T04:00:54+00:00",
-        "equity_usdt": 40834.77,
-        "return_pct": 2.09
+        "equity_usdt": 50834.77,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T04:01:01+00:00",
-        "equity_usdt": 40834.77,
-        "return_pct": 2.09
+        "equity_usdt": 50834.77,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T05:00:30+00:00",
-        "equity_usdt": 40843.7,
-        "return_pct": 2.11
+        "equity_usdt": 50843.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T05:00:54+00:00",
-        "equity_usdt": 40843.7,
-        "return_pct": 2.11
+        "equity_usdt": 50843.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T05:01:01+00:00",
-        "equity_usdt": 40843.7,
-        "return_pct": 2.11
+        "equity_usdt": 50843.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T06:00:30+00:00",
-        "equity_usdt": 40842.13,
-        "return_pct": 2.11
+        "equity_usdt": 50842.13,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T06:00:55+00:00",
-        "equity_usdt": 40842.13,
-        "return_pct": 2.11
+        "equity_usdt": 50842.13,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T06:01:01+00:00",
-        "equity_usdt": 40842.13,
-        "return_pct": 2.11
+        "equity_usdt": 50842.13,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T07:00:30+00:00",
-        "equity_usdt": 40844.23,
-        "return_pct": 2.11
+        "equity_usdt": 50844.23,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T07:00:54+00:00",
-        "equity_usdt": 40844.23,
-        "return_pct": 2.11
+        "equity_usdt": 50844.23,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T07:01:01+00:00",
-        "equity_usdt": 40844.23,
-        "return_pct": 2.11
+        "equity_usdt": 50844.23,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T08:00:30+00:00",
-        "equity_usdt": 40843.21,
-        "return_pct": 2.11
+        "equity_usdt": 50843.21,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T08:00:55+00:00",
-        "equity_usdt": 40843.21,
-        "return_pct": 2.11
+        "equity_usdt": 50843.21,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T08:01:01+00:00",
-        "equity_usdt": 40843.21,
-        "return_pct": 2.11
+        "equity_usdt": 50843.21,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T09:00:30+00:00",
-        "equity_usdt": 40837.96,
-        "return_pct": 2.09
+        "equity_usdt": 50837.96,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T09:00:54+00:00",
-        "equity_usdt": 40837.96,
-        "return_pct": 2.09
+        "equity_usdt": 50837.96,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T09:01:01+00:00",
-        "equity_usdt": 40837.96,
-        "return_pct": 2.09
+        "equity_usdt": 50837.96,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T10:00:30+00:00",
-        "equity_usdt": 40839.01,
-        "return_pct": 2.1
+        "equity_usdt": 50839.01,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T10:00:54+00:00",
-        "equity_usdt": 40839.01,
-        "return_pct": 2.1
+        "equity_usdt": 50839.01,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T10:01:01+00:00",
-        "equity_usdt": 40839.01,
-        "return_pct": 2.1
+        "equity_usdt": 50839.01,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-12T11:00:30+00:00",
-        "equity_usdt": 40846.36,
-        "return_pct": 2.12
+        "equity_usdt": 50846.36,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T11:00:55+00:00",
-        "equity_usdt": 40846.36,
-        "return_pct": 2.12
+        "equity_usdt": 50846.36,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T11:01:01+00:00",
-        "equity_usdt": 40846.36,
-        "return_pct": 2.12
+        "equity_usdt": 50846.36,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T12:00:30+00:00",
-        "equity_usdt": 40849.51,
-        "return_pct": 2.12
+        "equity_usdt": 50849.51,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T12:00:55+00:00",
-        "equity_usdt": 40849.51,
-        "return_pct": 2.12
+        "equity_usdt": 50849.51,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T12:01:01+00:00",
-        "equity_usdt": 40849.51,
-        "return_pct": 2.12
+        "equity_usdt": 50849.51,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T13:00:30+00:00",
-        "equity_usdt": 40844.26,
-        "return_pct": 2.11
+        "equity_usdt": 50844.26,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T13:00:54+00:00",
-        "equity_usdt": 40844.26,
-        "return_pct": 2.11
+        "equity_usdt": 50844.26,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T13:01:01+00:00",
-        "equity_usdt": 40844.26,
-        "return_pct": 2.11
+        "equity_usdt": 50844.26,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T14:00:30+00:00",
-        "equity_usdt": 40850.56,
-        "return_pct": 2.13
+        "equity_usdt": 50850.56,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T14:00:54+00:00",
-        "equity_usdt": 40850.56,
-        "return_pct": 2.13
+        "equity_usdt": 50850.56,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T14:01:02+00:00",
-        "equity_usdt": 40850.56,
-        "return_pct": 2.13
+        "equity_usdt": 50850.56,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-12T15:00:30+00:00",
-        "equity_usdt": 40845.83,
-        "return_pct": 2.11
+        "equity_usdt": 50845.83,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T15:00:54+00:00",
-        "equity_usdt": 40845.83,
-        "return_pct": 2.11
+        "equity_usdt": 50845.83,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T15:01:01+00:00",
-        "equity_usdt": 40845.83,
-        "return_pct": 2.11
+        "equity_usdt": 50845.83,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T16:00:30+00:00",
-        "equity_usdt": 40846.38,
-        "return_pct": 2.12
+        "equity_usdt": 50846.38,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T16:00:54+00:00",
-        "equity_usdt": 40846.38,
-        "return_pct": 2.12
+        "equity_usdt": 50846.38,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T16:01:01+00:00",
-        "equity_usdt": 40846.38,
-        "return_pct": 2.12
+        "equity_usdt": 50846.38,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T17:00:30+00:00",
-        "equity_usdt": 40842.7,
-        "return_pct": 2.11
+        "equity_usdt": 50842.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T17:00:54+00:00",
-        "equity_usdt": 40842.7,
-        "return_pct": 2.11
+        "equity_usdt": 50842.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T17:01:01+00:00",
-        "equity_usdt": 40842.7,
-        "return_pct": 2.11
+        "equity_usdt": 50842.7,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-12T18:00:30+00:00",
-        "equity_usdt": 40835.35,
-        "return_pct": 2.09
+        "equity_usdt": 50835.35,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T18:00:54+00:00",
-        "equity_usdt": 40835.35,
-        "return_pct": 2.09
+        "equity_usdt": 50835.35,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T18:01:01+00:00",
-        "equity_usdt": 40835.35,
-        "return_pct": 2.09
+        "equity_usdt": 50835.35,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-12T19:00:30+00:00",
-        "equity_usdt": 40818.02,
-        "return_pct": 2.05
+        "equity_usdt": 50818.02,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-12T19:00:54+00:00",
-        "equity_usdt": 40818.02,
-        "return_pct": 2.05
+        "equity_usdt": 50818.02,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-12T19:01:01+00:00",
-        "equity_usdt": 40818.02,
-        "return_pct": 2.05
+        "equity_usdt": 50818.02,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-12T20:00:30+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-12T20:00:54+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-12T20:01:01+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-12T21:00:30+00:00",
-        "equity_usdt": 40823.79,
-        "return_pct": 2.06
+        "equity_usdt": 50823.79,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T21:00:54+00:00",
-        "equity_usdt": 40823.79,
-        "return_pct": 2.06
+        "equity_usdt": 50823.79,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T21:01:01+00:00",
-        "equity_usdt": 40823.79,
-        "return_pct": 2.06
+        "equity_usdt": 50823.79,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T22:00:30+00:00",
-        "equity_usdt": 40826.94,
-        "return_pct": 2.07
+        "equity_usdt": 50826.94,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T22:00:54+00:00",
-        "equity_usdt": 40826.94,
-        "return_pct": 2.07
+        "equity_usdt": 50826.94,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T22:01:01+00:00",
-        "equity_usdt": 40826.94,
-        "return_pct": 2.07
+        "equity_usdt": 50826.94,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-12T23:00:30+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-12T23:00:54+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-12T23:01:01+00:00",
-        "equity_usdt": 40830.1,
-        "return_pct": 2.08
+        "equity_usdt": 50830.1,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T00:00:30+00:00",
-        "equity_usdt": 40801.12,
-        "return_pct": 2.0
+        "equity_usdt": 50801.12,
+        "return_pct": 1.6
       },
       {
         "recorded_at": "2026-12-13T00:00:54+00:00",
-        "equity_usdt": 40801.12,
-        "return_pct": 2.0
+        "equity_usdt": 50801.12,
+        "return_pct": 1.6
       },
       {
         "recorded_at": "2026-12-13T00:01:01+00:00",
-        "equity_usdt": 40801.12,
-        "return_pct": 2.0
+        "equity_usdt": 50801.12,
+        "return_pct": 1.6
       },
       {
         "recorded_at": "2026-12-13T01:00:30+00:00",
-        "equity_usdt": 40810.57,
-        "return_pct": 2.03
+        "equity_usdt": 50810.57,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-13T01:00:54+00:00",
-        "equity_usdt": 40810.57,
-        "return_pct": 2.03
+        "equity_usdt": 50810.57,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-13T01:01:01+00:00",
-        "equity_usdt": 40810.57,
-        "return_pct": 2.03
+        "equity_usdt": 50810.57,
+        "return_pct": 1.62
       },
       {
         "recorded_at": "2026-12-13T02:00:30+00:00",
-        "equity_usdt": 40821.6,
-        "return_pct": 2.05
+        "equity_usdt": 50821.6,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T02:00:54+00:00",
-        "equity_usdt": 40821.6,
-        "return_pct": 2.05
+        "equity_usdt": 50821.6,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T02:01:02+00:00",
-        "equity_usdt": 40821.6,
-        "return_pct": 2.05
+        "equity_usdt": 50821.6,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T03:00:30+00:00",
-        "equity_usdt": 40830.53,
-        "return_pct": 2.08
+        "equity_usdt": 50830.53,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T03:00:54+00:00",
-        "equity_usdt": 40830.53,
-        "return_pct": 2.08
+        "equity_usdt": 50830.53,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T03:01:01+00:00",
-        "equity_usdt": 40830.53,
-        "return_pct": 2.08
+        "equity_usdt": 50830.53,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T04:00:30+00:00",
-        "equity_usdt": 40826.33,
-        "return_pct": 2.07
+        "equity_usdt": 50826.33,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T04:00:54+00:00",
-        "equity_usdt": 40826.33,
-        "return_pct": 2.07
+        "equity_usdt": 50826.33,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T04:01:01+00:00",
-        "equity_usdt": 40826.33,
-        "return_pct": 2.07
+        "equity_usdt": 50826.33,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T05:00:30+00:00",
-        "equity_usdt": 40844.19,
-        "return_pct": 2.11
+        "equity_usdt": 50844.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T05:00:55+00:00",
-        "equity_usdt": 40844.19,
-        "return_pct": 2.11
+        "equity_usdt": 50844.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T05:01:02+00:00",
-        "equity_usdt": 40844.19,
-        "return_pct": 2.11
+        "equity_usdt": 50844.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T06:00:30+00:00",
-        "equity_usdt": 40852.06,
-        "return_pct": 2.13
+        "equity_usdt": 50852.06,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T06:00:54+00:00",
-        "equity_usdt": 40852.06,
-        "return_pct": 2.13
+        "equity_usdt": 50852.06,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T06:01:01+00:00",
-        "equity_usdt": 40852.06,
-        "return_pct": 2.13
+        "equity_usdt": 50852.06,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T07:00:30+00:00",
-        "equity_usdt": 40842.61,
-        "return_pct": 2.11
+        "equity_usdt": 50842.61,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T07:00:54+00:00",
-        "equity_usdt": 40842.61,
-        "return_pct": 2.11
+        "equity_usdt": 50842.61,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T07:01:01+00:00",
-        "equity_usdt": 40842.61,
-        "return_pct": 2.11
+        "equity_usdt": 50842.61,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T08:00:30+00:00",
-        "equity_usdt": 40860.8,
-        "return_pct": 2.15
+        "equity_usdt": 50860.8,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-13T08:00:54+00:00",
-        "equity_usdt": 40860.8,
-        "return_pct": 2.15
+        "equity_usdt": 50860.8,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-13T08:01:02+00:00",
-        "equity_usdt": 40860.8,
-        "return_pct": 2.15
+        "equity_usdt": 50860.8,
+        "return_pct": 1.72
       },
       {
         "recorded_at": "2026-12-13T09:00:30+00:00",
-        "equity_usdt": 40838.74,
-        "return_pct": 2.1
+        "equity_usdt": 50838.74,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T09:00:54+00:00",
-        "equity_usdt": 40838.74,
-        "return_pct": 2.1
+        "equity_usdt": 50838.74,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T09:01:01+00:00",
-        "equity_usdt": 40838.74,
-        "return_pct": 2.1
+        "equity_usdt": 50838.74,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T10:00:30+00:00",
-        "equity_usdt": 40848.72,
-        "return_pct": 2.12
+        "equity_usdt": 50848.72,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T10:00:54+00:00",
-        "equity_usdt": 40848.72,
-        "return_pct": 2.12
+        "equity_usdt": 50848.72,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T10:01:01+00:00",
-        "equity_usdt": 40848.72,
-        "return_pct": 2.12
+        "equity_usdt": 50848.72,
+        "return_pct": 1.7
       },
       {
         "recorded_at": "2026-12-13T11:00:30+00:00",
-        "equity_usdt": 40823.51,
-        "return_pct": 2.06
+        "equity_usdt": 50823.51,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T11:00:54+00:00",
-        "equity_usdt": 40823.51,
-        "return_pct": 2.06
+        "equity_usdt": 50823.51,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T11:01:02+00:00",
-        "equity_usdt": 40823.51,
-        "return_pct": 2.06
+        "equity_usdt": 50823.51,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T12:00:30+00:00",
-        "equity_usdt": 40816.68,
-        "return_pct": 2.04
+        "equity_usdt": 50816.68,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T12:00:55+00:00",
-        "equity_usdt": 40816.68,
-        "return_pct": 2.04
+        "equity_usdt": 50816.68,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T12:01:01+00:00",
-        "equity_usdt": 40816.68,
-        "return_pct": 2.04
+        "equity_usdt": 50816.68,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T13:00:30+00:00",
-        "equity_usdt": 40824.03,
-        "return_pct": 2.06
+        "equity_usdt": 50824.03,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T13:00:55+00:00",
-        "equity_usdt": 40824.03,
-        "return_pct": 2.06
+        "equity_usdt": 50824.03,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T13:01:01+00:00",
-        "equity_usdt": 40824.03,
-        "return_pct": 2.06
+        "equity_usdt": 50824.03,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T14:00:30+00:00",
-        "equity_usdt": 40816.16,
-        "return_pct": 2.04
+        "equity_usdt": 50816.16,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T14:00:55+00:00",
-        "equity_usdt": 40816.16,
-        "return_pct": 2.04
+        "equity_usdt": 50816.16,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T14:01:02+00:00",
-        "equity_usdt": 40816.16,
-        "return_pct": 2.04
+        "equity_usdt": 50816.16,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-13T15:00:30+00:00",
-        "equity_usdt": 40831.39,
-        "return_pct": 2.08
+        "equity_usdt": 50831.39,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T15:00:54+00:00",
-        "equity_usdt": 40831.39,
-        "return_pct": 2.08
+        "equity_usdt": 50831.39,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T15:01:01+00:00",
-        "equity_usdt": 40831.39,
-        "return_pct": 2.08
+        "equity_usdt": 50831.39,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T16:00:30+00:00",
-        "equity_usdt": 40832.06,
-        "return_pct": 2.08
+        "equity_usdt": 50832.06,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T16:00:54+00:00",
-        "equity_usdt": 40832.06,
-        "return_pct": 2.08
+        "equity_usdt": 50832.06,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T16:01:01+00:00",
-        "equity_usdt": 40832.06,
-        "return_pct": 2.08
+        "equity_usdt": 50832.06,
+        "return_pct": 1.66
       },
       {
         "recorded_at": "2026-12-13T17:00:30+00:00",
-        "equity_usdt": 40818.93,
-        "return_pct": 2.05
+        "equity_usdt": 50818.93,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T17:00:54+00:00",
-        "equity_usdt": 40818.93,
-        "return_pct": 2.05
+        "equity_usdt": 50818.93,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T17:01:02+00:00",
-        "equity_usdt": 40818.93,
-        "return_pct": 2.05
+        "equity_usdt": 50818.93,
+        "return_pct": 1.64
       },
       {
         "recorded_at": "2026-12-13T18:00:30+00:00",
-        "equity_usdt": 40839.41,
-        "return_pct": 2.1
+        "equity_usdt": 50839.41,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T18:00:55+00:00",
-        "equity_usdt": 40839.41,
-        "return_pct": 2.1
+        "equity_usdt": 50839.41,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T18:01:01+00:00",
-        "equity_usdt": 40839.41,
-        "return_pct": 2.1
+        "equity_usdt": 50839.41,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T19:00:30+00:00",
-        "equity_usdt": 40835.73,
-        "return_pct": 2.09
+        "equity_usdt": 50835.73,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T19:00:54+00:00",
-        "equity_usdt": 40835.73,
-        "return_pct": 2.09
+        "equity_usdt": 50835.73,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T19:01:01+00:00",
-        "equity_usdt": 40835.73,
-        "return_pct": 2.09
+        "equity_usdt": 50835.73,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T20:00:30+00:00",
-        "equity_usdt": 40841.51,
-        "return_pct": 2.1
+        "equity_usdt": 50841.51,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T20:00:54+00:00",
-        "equity_usdt": 40841.51,
-        "return_pct": 2.1
+        "equity_usdt": 50841.51,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T20:01:02+00:00",
-        "equity_usdt": 40841.51,
-        "return_pct": 2.1
+        "equity_usdt": 50841.51,
+        "return_pct": 1.68
       },
       {
         "recorded_at": "2026-12-13T21:00:30+00:00",
-        "equity_usdt": 40845.19,
-        "return_pct": 2.11
+        "equity_usdt": 50845.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T21:00:54+00:00",
-        "equity_usdt": 40845.19,
-        "return_pct": 2.11
+        "equity_usdt": 50845.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T21:01:01+00:00",
-        "equity_usdt": 40845.19,
-        "return_pct": 2.11
+        "equity_usdt": 50845.19,
+        "return_pct": 1.69
       },
       {
         "recorded_at": "2026-12-13T22:00:30+00:00",
-        "equity_usdt": 40836.78,
-        "return_pct": 2.09
+        "equity_usdt": 50836.78,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T22:00:54+00:00",
-        "equity_usdt": 40836.78,
-        "return_pct": 2.09
+        "equity_usdt": 50836.78,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T22:01:01+00:00",
-        "equity_usdt": 40836.78,
-        "return_pct": 2.09
+        "equity_usdt": 50836.78,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-13T23:00:30+00:00",
-        "equity_usdt": 40825.23,
-        "return_pct": 2.06
+        "equity_usdt": 50825.23,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T23:00:54+00:00",
-        "equity_usdt": 40825.23,
-        "return_pct": 2.06
+        "equity_usdt": 50825.23,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-13T23:01:02+00:00",
-        "equity_usdt": 40825.23,
-        "return_pct": 2.06
+        "equity_usdt": 50825.23,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-14T00:00:30+00:00",
-        "equity_usdt": 40816.93,
-        "return_pct": 2.04
+        "equity_usdt": 50816.93,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-14T00:00:55+00:00",
-        "equity_usdt": 40816.93,
-        "return_pct": 2.04
+        "equity_usdt": 50816.93,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-14T00:01:01+00:00",
-        "equity_usdt": 40816.93,
-        "return_pct": 2.04
+        "equity_usdt": 50816.93,
+        "return_pct": 1.63
       },
       {
         "recorded_at": "2026-12-14T01:00:30+00:00",
-        "equity_usdt": 40827.44,
-        "return_pct": 2.07
+        "equity_usdt": 50827.44,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-14T01:00:54+00:00",
-        "equity_usdt": 40827.44,
-        "return_pct": 2.07
+        "equity_usdt": 50827.44,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-14T01:01:01+00:00",
-        "equity_usdt": 40827.44,
-        "return_pct": 2.07
+        "equity_usdt": 50827.44,
+        "return_pct": 1.65
       },
       {
         "recorded_at": "2026-12-14T02:00:30+00:00",
-        "equity_usdt": 40796.45,
-        "return_pct": 1.99
+        "equity_usdt": 50796.45,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-14T02:00:54+00:00",
-        "equity_usdt": 40796.45,
-        "return_pct": 1.99
+        "equity_usdt": 50796.45,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-14T02:01:02+00:00",
-        "equity_usdt": 40796.45,
-        "return_pct": 1.99
+        "equity_usdt": 50796.45,
+        "return_pct": 1.59
       },
       {
         "recorded_at": "2026-12-14T03:00:30+00:00",
-        "equity_usdt": 40833.74,
-        "return_pct": 2.08
+        "equity_usdt": 50833.74,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-14T03:00:55+00:00",
-        "equity_usdt": 40833.74,
-        "return_pct": 2.08
+        "equity_usdt": 50833.74,
+        "return_pct": 1.67
       },
       {
         "recorded_at": "2026-12-14T03:01:01+00:00",
-        "equity_usdt": 40833.74,
-        "return_pct": 2.08
+        "equity_usdt": 50833.74,
+        "return_pct": 1.67
       },
       {
-        "recorded_at": "2026-12-14T03:12:00+00:00",
-        "equity_usdt": 40833.74,
-        "return_pct": 2.08
+        "recorded_at": "2026-12-14T03:18:13+00:00",
+        "equity_usdt": 50823.24,
+        "return_pct": 1.65
+      },
+      {
+        "recorded_at": "2026-12-14T03:18:15+00:00",
+        "equity_usdt": 50823.24,
+        "return_pct": 1.65
       }
     ],
     "combined_recommended": [
@@ -7850,7 +7992,12 @@
         "return_pct": 3.0
       },
       {
-        "recorded_at": "2026-12-14T03:12:00+00:00",
+        "recorded_at": "2026-12-14T03:18:13+00:00",
+        "equity_usdt": 10300.06,
+        "return_pct": 3.0
+      },
+      {
+        "recorded_at": "2026-12-14T03:18:15+00:00",
         "equity_usdt": 10300.06,
         "return_pct": 3.0
       }
@@ -11569,22 +11716,22 @@
     ]
   },
   "totals": {
-    "active_strategies_count": 4,
-    "total_strategies_count": 6,
+    "active_strategies_count": 5,
+    "total_strategies_count": 7,
     "equal": {
-      "initial_equity": 40000.0,
-      "equity_usdt": 40833.74,
-      "return_pct": 2.08,
-      "unrealized_pnl_usdt": 43.59,
+      "initial_equity": 50000.0,
+      "equity_usdt": 50823.24,
+      "return_pct": 1.65,
+      "unrealized_pnl_usdt": 33.09,
       "long_notional_usdt": 3029.36,
-      "short_notional_usdt": 0,
-      "net_notional_usdt": 3029.36,
-      "gross_notional_usdt": 3029.36,
-      "open_positions_count": 1,
+      "short_notional_usdt": 1542.7,
+      "net_notional_usdt": 1486.66,
+      "gross_notional_usdt": 4572.06,
+      "open_positions_count": 3,
       "closed_trades_count": 6,
       "win_count": 4,
       "loss_count": 2,
-      "max_drawdown_pct": 0.37
+      "max_drawdown_pct": 0.3
     },
     "recommended": {
       "weights_pct": {
@@ -11626,10 +11773,10 @@
       "overall_status": "ok"
     },
     "equal": {
-      "gross_leverage": 0.07,
-      "max_coin_net_leverage": 0.07,
+      "gross_leverage": 0.09,
+      "max_coin_net_leverage": 0.06,
       "max_coin_symbol": "SOLUSDT",
-      "portfolio_dd_pct": 0.37,
+      "portfolio_dd_pct": 0.3,
       "gross_status": "ok",
       "coin_net_status": "ok",
       "dd_status": "ok",
@@ -11647,23 +11794,23 @@
   "okx_gateway": {
     "mode": "live",
     "status": "OK",
-    "updated_at_utc": "2026-12-14T03:11:29+00:00",
+    "updated_at_utc": "2026-12-14T03:17:29+00:00",
     "target_leverage": 5,
     "leverage_by_inst": {
       "SOL-USDT-SWAP": 5,
       "BTC-USDT-SWAP": 5,
       "ETH-USDT-SWAP": 5
     },
-    "account_equity_usdt": 3002.62,
-    "avail_eq_usdt": 2921.13,
-    "u_pnl_usdt": 6.34,
-    "mgn_ratio": 1637.7423,
+    "account_equity_usdt": 3001.63,
+    "avail_eq_usdt": 2920.34,
+    "u_pnl_usdt": 5.36,
+    "mgn_ratio": 1641.1798,
     "open_positions_count": 1,
     "active_stops_count": 1,
     "active_tps_count": 1,
     "circuit_breaker": {
       "daily_loss_pct": 0.0,
-      "drawdown_pct": 0.17,
+      "drawdown_pct": 0.21,
       "halted": false,
       "reasons": []
     },
@@ -11674,7 +11821,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 47630.1,
+        "mark_px": 47526.6,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -11694,7 +11841,7 @@
         "actual_contracts": "0",
         "target_notional_usdt": 0.0,
         "avg_px": null,
-        "mark_px": 1479.27,
+        "mark_px": 1475.51,
         "upl": 0.0,
         "mgn_mode": "cross",
         "stop_side": null,
@@ -11712,10 +11859,10 @@
         "inst_id": "SOL-USDT-SWAP",
         "target_contracts": "7.06",
         "actual_contracts": "7.05",
-        "target_notional_usdt": 408.07,
+        "target_notional_usdt": 407.01,
         "avg_px": 56.89,
-        "mark_px": 57.79,
-        "upl": 6.34,
+        "mark_px": 57.65,
+        "upl": 5.36,
         "mgn_mode": "cross",
         "stop_side": "sell",
         "stop_sz": "7.05",
