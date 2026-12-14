@@ -850,9 +850,10 @@
     <div class="desk-toolbar">
       <span class="section-label">组合净值与风控遥测 · 每 10 分钟自动同步</span>
       <div class="seg-group" id="port-total-mode" role="group" aria-label="总权益口径切换">
-        <button type="button" class="seg-btn active" data-mode="okx" onclick="setTotalMode('okx')">OKX 模拟实盘</button>
+        <button type="button" class="seg-btn active" data-mode="okx" onclick="setTotalMode('okx')">OKX 实盘</button>
         <button type="button" class="seg-btn" data-mode="recommended" onclick="setTotalMode('recommended')">推荐配比 (C5/S4/MR3)</button>
-        <button type="button" class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">模拟账户合计</button>
+        <button type="button" class="seg-btn" data-mode="paper" onclick="setTotalMode('paper')">纯模拟盘 (S1/S6)</button>
+        <button type="button" class="seg-btn" data-mode="equal" onclick="setTotalMode('equal')">全部合计</button>
       </div>
     </div>
 
@@ -1341,10 +1342,52 @@
     function setTotalMode(mode) {
       state.userSelectedMode = true;
       state.totalMode = mode;
+      state.posFilter = '';
+      document.querySelectorAll('#pos-filters .filter-pill').forEach(el => {
+        el.classList.toggle('active', el.dataset.strategy === '');
+      });
       document.querySelectorAll('#port-total-mode .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.mode === mode);
       });
       renderAll();
+    }
+
+    function getViewScope(p) {
+      const effMode = (state.totalMode === 'okx' && !p?.okx_gateway) ? 'recommended' : state.totalMode;
+      const allStrats = p?.strategies || [];
+      const liveSet = new Set(allStrats.filter(s => Number(s.recommended_weight || 0) > 0).map(s => s.strategy));
+      const paperSet = new Set(allStrats.filter(s => Number(s.recommended_weight || 0) <= 0).map(s => s.strategy));
+      if (effMode === 'paper') return { mode: 'paper', allowed: paperSet, showOkxGw: false };
+      if (effMode === 'okx' || effMode === 'recommended') return { mode: effMode, allowed: liveSet, showOkxGw: true };
+      return { mode: 'equal', allowed: null, showOkxGw: true };
+    }
+
+    function computePaperTotals(p, paperSet) {
+      const strats = (p?.strategies || []).filter(s => paperSet.has(s.strategy) && s.present);
+      const positions = (p?.open_positions || []).filter(pos => paperSet.has(pos.strategy));
+      const initEq = strats.reduce((acc, s) => acc + Number(s.initial_equity || 0), 0);
+      const eq = strats.reduce((acc, s) => acc + Number(s.equity_usdt || 0), 0);
+      const upnl = strats.reduce((acc, s) => acc + Number(s.unrealized_pnl_usdt || 0), 0);
+      const longNot = positions.filter(pos => pos.direction === 'LONG').reduce((acc, pos) => acc + Number(pos.notional_usdt || 0), 0);
+      const shortNot = positions.filter(pos => pos.direction === 'SHORT').reduce((acc, pos) => acc + Number(pos.notional_usdt || 0), 0);
+      const closedCnt = strats.reduce((acc, s) => acc + Number(s.closed_trades_count || 0), 0);
+      const wins = strats.reduce((acc, s) => acc + Number(s.win_count || 0), 0);
+      const maxDd = strats.reduce((m, s) => Math.max(m, Number(s.max_dd_pct || 0)), 0);
+      const retPct = initEq > 0 ? ((eq / initEq) - 1) * 100 : 0;
+      return {
+        initial_equity: initEq,
+        equity_usdt: eq,
+        return_pct: retPct,
+        unrealized_pnl_usdt: upnl,
+        open_positions_count: positions.length,
+        long_notional_usdt: longNot,
+        short_notional_usdt: shortNot,
+        net_notional_usdt: longNot - shortNot,
+        gross_notional_usdt: longNot + shortNot,
+        max_drawdown_pct: maxDd,
+        closed_trades_count: closedCnt,
+        win_rate_pct: closedCnt > 0 ? (wins / closedCnt) * 100 : null,
+      };
     }
 
     function computeOkxExposure(gw) {
@@ -1511,17 +1554,30 @@
           okxBtn.textContent = String(p.okx_gateway.mode || 'demo').toUpperCase() === 'LIVE' ? 'OKX 实盘' : 'OKX 模拟实盘';
         }
       }
-      const effMode = (state.totalMode === 'okx' && !p.okx_gateway) ? 'recommended' : state.totalMode;
+      const scope = getViewScope(p);
+      const effMode = scope.mode;
       document.querySelectorAll('#port-total-mode .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.mode === effMode);
       });
+      const gwPanel = document.getElementById('okx-gw-panel');
+      if (gwPanel) gwPanel.style.display = scope.showOkxGw ? '' : 'none';
+      document.querySelectorAll('#pos-filters .filter-pill').forEach(el => {
+        const s = el.dataset.strategy || '';
+        el.style.display = (!s || !scope.allowed || scope.allowed.has(s)) ? '' : 'none';
+      });
 
       const isRec = effMode === 'recommended' || effMode === 'okx';
-      const activeTotal = (effMode === 'equal' ? totals.equal : totals.recommended) || {};
-      const latestUpdates = (p.strategies || []).map(s => s.updated_at).filter(Boolean).sort();
+      const isPaper = effMode === 'paper';
+      const activeTotal = isPaper
+        ? computePaperTotals(p, scope.allowed)
+        : ((effMode === 'equal' ? totals.equal : totals.recommended) || {});
+      const scopedStrats = (p.strategies || []).filter(s => !scope.allowed || scope.allowed.has(s.strategy));
+      const latestUpdates = scopedStrats.map(s => s.updated_at).filter(Boolean).sort();
       const closedWrap = document.getElementById('kpi-closed-wrap');
 
-      const primaryCurve = (p.equity_curves || {})[isRec ? 'combined_recommended' : 'combined_equal'] || [];
+      const primaryCurve = isPaper
+        ? ((p.equity_curves || {}).S1 || (p.equity_curves || {}).S6 || [])
+        : ((p.equity_curves || {})[isRec ? 'combined_recommended' : 'combined_equal'] || []);
       const qm = computeQuantMetrics(p, primaryCurve);
 
       if (effMode === 'okx' && p.okx_gateway) {
@@ -1598,9 +1654,9 @@
         else if (okxOpenCnt > 0) wrEl.className = 'num warn';
         else wrEl.className = 'num zero';
       } else {
-        document.getElementById('kpi-eq-label').textContent = isRec
-          ? '组合归一化净值 (NAV)'
-          : '模拟账户合计净值 (NAV)';
+        document.getElementById('kpi-eq-label').textContent = isPaper
+          ? '纯模拟观察合计净值 (S1/S6)'
+          : (isRec ? '组合归一化净值 (NAV)' : '全部账户合计净值 (NAV)');
         document.getElementById('kpi-equity').textContent = fmtNum(activeTotal.equity_usdt, 2);
         document.getElementById('kpi-init-label').textContent = '基准本金';
         document.getElementById('kpi-init').textContent = fmtNum(activeTotal.initial_equity, 2);
@@ -1651,10 +1707,11 @@
         if (closedWrap) {
           closedWrap.innerHTML = `累计平仓 <span id="kpi-closed" class="num">${closedCountVal}</span> 笔`;
         }
+        const wrVal = isPaper ? activeTotal.win_rate_pct : qm.winRate;
         const wrEl = document.getElementById('kpi-wr');
-        if (qm.winRate !== null) {
-          wrEl.textContent = `胜率 ${fmtNum(qm.winRate, 0)}%`;
-          wrEl.className = `num ${qm.winRate >= 50 ? 'pos' : 'neg'}`;
+        if (wrVal !== null && wrVal !== undefined) {
+          wrEl.textContent = `胜率 ${fmtNum(wrVal, 0)}%`;
+          wrEl.className = `num ${wrVal >= 50 ? 'pos' : 'neg'}`;
         } else {
           wrEl.textContent = '胜率 --';
           wrEl.className = 'num zero';
@@ -1716,7 +1773,10 @@
     function renderStrategies(refMs) {
       const p = state.data;
       const tbody = document.getElementById('strategies-body');
-      const list = (p.strategies || []).filter(s => s.present || Number(s.recommended_weight || 0) > 0);
+      const scope = getViewScope(p);
+      const list = (p.strategies || [])
+        .filter(s => s.present || Number(s.recommended_weight || 0) > 0)
+        .filter(s => !scope.allowed || scope.allowed.has(s.strategy));
       tbody.innerHTML = list.map(s => {
         const ret = Number(s.return_pct || 0);
         const upnl = Number(s.unrealized_pnl_usdt || 0);
@@ -2049,9 +2109,19 @@
 
       const curves = p.equity_curves;
       const isPct = state.chartMode === 'pct';
+      const scope = getViewScope(p);
+      const scopedMeta = SERIES_META.filter(meta => {
+        if ((meta.key === 'S7' || meta.key === 'M4' || meta.key === 'okx_live') && (curves[meta.key] || []).length === 0) return false;
+        if (scope.mode === 'paper') return scope.allowed.has(meta.key);
+        if (scope.mode === 'okx' || scope.mode === 'recommended') {
+          if (meta.key === 'combined_equal') return false;
+          if (meta.key === 'combined_recommended' || meta.key === 'okx_live') return true;
+          return scope.allowed.has(meta.key);
+        }
+        return true;
+      });
 
-      legend.innerHTML = SERIES_META
-        .filter(meta => !((meta.key === 'S7' || meta.key === 'M4' || meta.key === 'okx_live') && (curves[meta.key] || []).length === 0))
+      legend.innerHTML = scopedMeta
         .map(meta => {
           const pts = curves[meta.key] || [];
           const lastPt = pts.length ? pts[pts.length - 1] : null;
@@ -2069,7 +2139,7 @@
           `;
         }).join('');
 
-      const activeSeries = SERIES_META
+      const activeSeries = scopedMeta
         .filter(meta => state.visibleSeries[meta.key] && (curves[meta.key] || []).length > 0)
         .map(meta => ({
           ...meta,
@@ -2422,11 +2492,20 @@
         return;
       }
 
-      if (titleEl) titleEl.textContent = '全策略信号持仓明细（模拟账本）';
-      if (subEl) subEl.textContent = '$10,000 基准策略信号源 · 标记价、名义敞口与止损 / 止盈';
-      const list = (p.open_positions || []).filter(item =>
-        !state.posFilter || item.strategy === state.posFilter
-      );
+      const scope = getViewScope(p);
+      if (titleEl) {
+        titleEl.textContent = scope.mode === 'paper'
+          ? '纯模拟盘活跃持仓明细 (S1/S6)'
+          : (scope.mode === 'recommended' ? '推荐组合信号持仓明细 (C5/S4/MR3)' : '全策略信号持仓明细（模拟账本）');
+      }
+      if (subEl) {
+        subEl.textContent = scope.mode === 'paper'
+          ? '独立模拟观察账本 · 与 OKX 实盘完全物理隔离'
+          : '$10,000 基准策略信号源 · 标记价、名义敞口与止损 / 止盈';
+      }
+      const list = (p.open_positions || [])
+        .filter(item => !scope.allowed || scope.allowed.has(item.strategy))
+        .filter(item => !state.posFilter || item.strategy === state.posFilter);
       if (!list.length) {
         tbody.innerHTML = '<tr><td colspan="9" class="empty-row">FLAT · 当前筛选条件下无活跃持仓</td></tr>';
         return;
@@ -2462,7 +2541,15 @@
     function renderNetExposure() {
       const p = state.data;
       const tbody = document.getElementById('net-exposure-body');
-      const rows = p.net_exposure || [];
+      const scope = getViewScope(p);
+      const rawRows = p.net_exposure || [];
+      const rows = !scope.allowed ? rawRows : rawRows.map(r => {
+        const contribs = (r.contributors || []).filter(c => scope.allowed.has(c.strategy));
+        if (!contribs.length) return null;
+        const longN = contribs.filter(c => c.direction === 'LONG').reduce((a, c) => a + Number(c.notional_usdt || 0), 0);
+        const shortN = contribs.filter(c => c.direction === 'SHORT').reduce((a, c) => a + Number(c.notional_usdt || 0), 0);
+        return { symbol: r.symbol, long_notional: longN, short_notional: shortN, net_notional: longN - shortN, gross_notional: longN + shortN, contributors: contribs };
+      }).filter(Boolean);
       if (!rows.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="empty-row">NO ACTIVE EXPOSURE</td></tr>';
         return;
@@ -2487,8 +2574,11 @@
 
     function renderClosedAndEvents() {
       const p = state.data;
+      const scope = getViewScope(p);
       const closedBody = document.getElementById('closed-trades-body');
-      const trades = (p.closed_trades || []).slice(0, 20);
+      const trades = (p.closed_trades || [])
+        .filter(tr => !scope.allowed || scope.allowed.has(tr.strategy))
+        .slice(0, 20);
       if (!trades.length) {
         closedBody.innerHTML = '<tr><td colspan="6" class="empty-row">NO CLOSED TRADES</td></tr>';
       } else {
@@ -2508,7 +2598,7 @@
       }
 
       const evBox = document.getElementById('events-list');
-      const events = p.recent_events || [];
+      const events = (p.recent_events || []).filter(ev => !scope.allowed || scope.allowed.has(ev.strategy));
       if (!events.length) {
         evBox.innerHTML = '<div class="empty-row">NO CLOUD EVENTS</div>';
       } else {
